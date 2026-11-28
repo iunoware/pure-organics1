@@ -1,6 +1,6 @@
-import React from "react";
-import { Star } from "lucide-react";
+import { Star, ShieldCheck } from "lucide-react";
 import { useStore } from "../context/storecontext";
+import SectionHeading from "./SectionHeading";
 
 const DEFAULT_TESTIMONIALS = [
   {
@@ -67,10 +67,27 @@ const DEFAULT_TESTIMONIALS = [
 
 export default function CustomerTestimonials() {
   const store = useStore?.() || {};
-  const activeTestimonials =
-    store.testimonials && store.testimonials.length > 0
+  const { cmsData } = store;
+
+  const heading =
+    cmsData?.testimonialsSection?.heading || "What People Are Saying";
+
+  const rawTestimonials =
+    cmsData?.testimonials && cmsData.testimonials.length > 0
+      ? cmsData.testimonials
+      : store.testimonials && store.testimonials.length > 0
       ? store.testimonials
       : DEFAULT_TESTIMONIALS;
+
+  const activeTestimonials = (rawTestimonials || []).map((t, idx) => ({
+    id: t.id || idx + 1,
+    rating: t.rating || 5,
+    headline: t.headline || t.title || "Authentic quality & taste",
+    review: t.review || t.comment || t.feedback || "",
+    name: t.name || t.author || "Verified Buyer",
+    location: t.location || "Tamil Nadu",
+    product: t.product || "Native Cold-Pressed Harvest",
+  }));
 
   const loopList = [
     ...activeTestimonials,
@@ -79,69 +96,77 @@ export default function CustomerTestimonials() {
   ];
 
   return (
-    <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#FAF9F5] border-y border-stone-200 py-16 sm:py-20 overflow-hidden select-none m-0 font-sans">
-      <style>{`
-        @keyframes scrollMarquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-33.333%); }
-        }
-        .testimonial-marquee-track {
-          display: flex;
-          width: max-content;
-          animation: scrollMarquee 50s linear infinite;
-        }
-        .testimonial-marquee-track:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
+    <>
+      <section className="w-full relative bg-[var(--color-canvas)] py-16 sm:py-20 overflow-hidden select-none m-0 font-sans">
+        <style>{`
+          @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-33.333%); }
+          }
+          .testimonial-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scrollMarquee 50s linear infinite;
+          }
+          .testimonial-marquee-track:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
 
-      {/* Main Section Headline using standard system typography */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-10 sm:mb-14 text-left">
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-stone-900 tracking-tight leading-tight">
-          What People Are Saying
-        </h2>
-      </div>
+        {/* Main Section Headline with Micro-Interactions */}
+        <SectionHeading
+          eyebrow="Community Voices & Reviews"
+          title={heading}
+          highlight="Are Saying."
+          subtext="Honest kitchen stories and authentic experiences from families across Tamil Nadu."
+          className="mb-12 sm:mb-16"
+        />
 
-      {/* Edge gradient masks */}
-      <div className="pointer-events-none absolute left-0 top-36 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#FAF9F5] to-transparent z-10" />
-      <div className="pointer-events-none absolute right-0 top-36 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#FAF9F5] to-transparent z-10" />
+        {/* Edge gradient masks */}
+        <div className="pointer-events-none absolute left-0 top-36 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[var(--color-canvas)] to-transparent z-10" />
+        <div className="pointer-events-none absolute right-0 top-36 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[var(--color-canvas)] to-transparent z-10" />
 
-      {/* Looping Marquee Track */}
-      <div className="w-full overflow-hidden flex">
-        <div className="testimonial-marquee-track gap-10 sm:gap-14 lg:gap-16 py-2 px-6">
-          {loopList.map((item, index) => (
-            <div
-              key={`${item.id}-${index}`}
-              className="w-[310px] sm:w-[380px] md:w-[420px] shrink-0 text-left flex flex-col justify-between space-y-3 cursor-grab active:cursor-grabbing"
-            >
-              {/* Star Rating */}
-              <div className="flex items-center gap-1.5">
-                {[...Array(item.rating || 5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-5 h-5 sm:w-6 sm:h-6 fill-[#D97706] text-[#D97706]"
-                  />
-                ))}
+        {/* Looping Marquee Track */}
+        <div className="w-full overflow-hidden flex">
+          <div className="testimonial-marquee-track gap-10 sm:gap-14 lg:gap-16 py-2 px-6">
+            {loopList.map((item, index) => (
+              <div
+                key={`${item.id}-${index}`}
+                className="w-[310px] sm:w-[380px] md:w-[420px] shrink-0 text-left flex flex-col justify-between space-y-3 cursor-grab active:cursor-grabbing bg-white/70 backdrop-blur-xs p-5 rounded-2xl border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-[#008000]/60 transition-all"
+              >
+                {/* Star Rating */}
+                <div className="flex items-center gap-1">
+                  {[...Array(item.rating || 5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-[#008000] text-[#008000]"
+                    />
+                  ))}
+                </div>
+
+                {/* Headline */}
+                <h3 className="text-base sm:text-lg font-bold text-stone-950 tracking-tight leading-snug">
+                  {item.headline}
+                </h3>
+
+                {/* Review Text */}
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed font-normal italic">
+                  "{item.review}"
+                </p>
+
+                {/* Footer Meta */}
+                <div className="pt-2 flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-wider text-stone-500 uppercase border-t border-stone-100">
+                  <span>{item.name}, {item.location}</span>
+                  <span className="text-[#008000] font-bold flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-[#008000]" />
+                    Verified
+                  </span>
+                </div>
               </div>
-
-              {/* Headline */}
-              <h3 className="text-base sm:text-lg lg:text-xl font-bold text-stone-950 tracking-tight leading-snug">
-                {item.headline || "Authentic quality & taste"}
-              </h3>
-
-              {/* Review Text */}
-              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed font-normal italic">
-                "{item.review}"
-              </p>
-
-              {/* Footer Meta */}
-              <div className="pt-2 text-[10px] sm:text-[11px] font-mono tracking-widest text-stone-500 uppercase">
-                {item.name}, {item.location} – {item.product}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

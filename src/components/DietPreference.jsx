@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag, ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
 import { useStore } from "../context/storecontext";
-
-// Image imports matching the double .png.png file names in your folder
-import DP1 from "../assets/image/Dp1.png.png";
-import DP2 from "../assets/image/Dp2.png.png";
-import DP3 from "../assets/image/Dp3.png.png";
+import { resolveImageUrl } from "../utils/resolveImage";
+import SectionHeading from "./SectionHeading";
+import { getTamilName } from "./ProductCard";
 
 const DIET_PILLARS = [
   {
@@ -51,73 +50,136 @@ const DIET_PILLARS = [
 ];
 
 export default function DietPreferences() {
-  const { products, addToCart } = useStore();
+  const { products, addToCart, cmsData } = useStore();
   const [addedItem, setAddedItem] = useState(null);
 
-  const handleQuickAdd = (product) => {
-    addToCart(product);
-    setAddedItem(product.id);
+  const handleQuickAdd = (p) => {
+    const activeVariant = (p.variants && p.variants.length > 0) ? p.variants[0] : null;
+    const fallbackPrice = p.category?.toLowerCase().includes("oil") ? 290 : (p.category?.toLowerCase().includes("honey") ? 340 : 140);
+    const rawPrice = Number(p.starting_price || p.price || activeVariant?.price);
+    const price = (rawPrice && !isNaN(rawPrice) && rawPrice > 0) ? rawPrice : fallbackPrice;
+    const strikePrice = Number(activeVariant?.strike_price || p.strike_price) || Math.round(price * 1.15);
+    const volume = activeVariant?.variant_name || p.unit || p.volume || (p.category?.toLowerCase().includes("oil") ? "1 Litre" : "500g");
+
+    const payload = {
+      id: activeVariant?.id || p.id,
+      product_id: p.id,
+      name: p.name,
+      variant_name: activeVariant?.variant_name || volume,
+      price: price,
+      strike_price: strikePrice,
+      originalPrice: strikePrice,
+      sku: activeVariant?.sku || "",
+      image: p.image,
+      quantity: 1,
+    };
+
+    addToCart(payload);
+    setAddedItem(p.id);
     setTimeout(() => setAddedItem(null), 1400);
   };
 
+  const headingText = cmsData?.dietConcern?.heading || "Shop by Diet & Lifestyle Concern";
+  const subtextText =
+    cmsData?.dietConcern?.subtext ||
+    "Every harvest is crushed fresh in traditional Vaagai wooden pestles, delivering honest native staples directly to your kitchen.";
+
+  const pillars = DIET_PILLARS.map((p, idx) => {
+    const custom = cmsData?.dietConcern?.cards?.[idx];
+    return {
+      ...p,
+      title: custom?.title ? custom.title.toUpperCase() : p.title,
+      summary: custom?.desc || p.summary,
+    };
+  });
+
+  const rawImg1 = cmsData?.dietConcern?.cards?.[0]?.image;
+  const rawImg2 = cmsData?.dietConcern?.cards?.[1]?.image;
+  const rawImg3 = cmsData?.dietConcern?.cards?.[2]?.image;
+
+  const img1 = rawImg1 ? resolveImageUrl(rawImg1) : "";
+  const img2 = rawImg2 ? resolveImageUrl(rawImg2) : "";
+  const img3 = rawImg3 ? resolveImageUrl(rawImg3) : "";
+
   return (
-    <section className="relative w-screen -ml-[50vw] left-1/2 right-1/2 m-0 p-0 bg-[#EFE9DD] text-stone-900 pt-28 sm:pt-32 pb-16 sm:pb-24 border-y border-stone-300/80 overflow-x-clip select-none font-editorial">
+    <section className="relative w-full m-0 p-0 bg-[var(--color-canvas)] text-stone-900 pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-x-clip select-none font-editorial">
       {/* =========================================================================
-          SCREEN-EDGE BOTANICALS (PINNED DIRECTLY TO BROWSER FRAME BORDERS)
+          SCREEN-EDGE BOTANICALS (PINNED DIRECTLY TO BROWSER FRAME BORDERS WITH 3D AMBIENT FLOAT)
          ========================================================================= */}
 
       {/* 01: Flush Right Browser Edge */}
-      <div className="absolute right-0 top-[20%] translate-x-[20%] pointer-events-none z-10 select-none">
-        <img
-          src={DP1}
-          alt="South Indian Harvest"
-          className="w-28 xs:w-36 sm:w-48 md:w-60 lg:w-72 xl:w-80 h-auto object-contain opacity-95 drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]"
-          loading="lazy"
-        />
-      </div>
+      {img1 && (
+        <motion.div
+          animate={{ y: [0, -12, 0], rotate: [0, 1.2, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-0 top-[20%] translate-x-[20%] pointer-events-none z-10 select-none will-change-transform"
+        >
+          <img
+            src={img1}
+            alt="South Indian Harvest"
+            className="w-28 xs:w-36 sm:w-48 md:w-60 lg:w-72 xl:w-80 h-auto object-contain opacity-95 drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        </motion.div>
+      )}
 
       {/* 02: Flush Left Browser Edge */}
-      <div className="absolute left-0 top-[50%] -translate-x-[20%] pointer-events-none z-10 select-none">
-        <img
-          src={DP2}
-          alt="Ancestral Grains"
-          className="w-32 xs:w-40 sm:w-52 md:w-64 lg:w-76 xl:w-88 h-auto object-contain opacity-100 drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]"
-          loading="lazy"
-        />
-      </div>
+      {img2 && (
+        <motion.div
+          animate={{ y: [0, 14, 0], rotate: [0, -1.2, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute left-0 top-[50%] -translate-x-[20%] pointer-events-none z-10 select-none will-change-transform"
+        >
+          <img
+            src={img2}
+            alt="Ancestral Grains"
+            className="w-32 xs:w-40 sm:w-52 md:w-64 lg:w-76 xl:w-88 h-auto object-contain opacity-100 drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        </motion.div>
+      )}
 
       {/* 03: Flush Right Browser Edge */}
-      <div className="absolute right-0 top-[80%] translate-x-[20%] pointer-events-none z-10 select-none">
-        <img
-          src={DP3}
-          alt="Fresh Botanical Foliage"
-          className="w-32 xs:w-40 sm:w-52 md:w-64 lg:w-76 xl:w-88 h-auto object-contain opacity-100 drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]"
-          loading="lazy"
-        />
-      </div>
+      {img3 && (
+        <motion.div
+          animate={{ y: [0, -10, 0], rotate: [0, 1, 0] }}
+          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-0 top-[80%] translate-x-[20%] pointer-events-none z-10 select-none will-change-transform"
+        >
+          <img
+            src={img3}
+            alt="Fresh Botanical Foliage"
+            className="w-32 xs:w-40 sm:w-52 md:w-64 lg:w-76 xl:w-88 h-auto object-contain opacity-100 drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        </motion.div>
+      )}
 
       {/* =========================================================================
           MAIN EDITORIAL CANVAS
          ========================================================================= */}
       <div className="relative w-full max-w-5xl mx-auto px-6 sm:px-12 md:px-16 z-20">
-        {/* SECTION HEADER: CLEARS FLOATING NAVBAR */}
-        <div className="text-center mb-12 sm:mb-16">
-          <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.25em] text-[#D97706] mb-2 block">
-            Healthy Inside, Happy Outside
-          </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
-            Shop by Diet &{" "}
-            <span className="text-[#D97706] italic">Lifestyle Concern</span>
-          </h2>
-          <p className="font-editorial italic mt-2 text-xs sm:text-sm text-stone-600 max-w-md sm:max-w-lg mx-auto leading-relaxed">
-            Every harvest is crushed fresh in traditional Vaagai wooden pestles,
-            delivering honest native staples directly to your kitchen.
-          </p>
-        </div>
+        {/* SECTION HEADER WITH MICRO-INTERACTIONS */}
+        <SectionHeading
+          eyebrow="Healthy Inside, Happy Outside"
+          title={headingText.includes("Concern") || headingText.includes("Diet") ? "Shop by Diet & Lifestyle Concern" : headingText}
+          highlight="Lifestyle Concern"
+          subtext={subtextText}
+          className="mb-12 sm:mb-16"
+        />
 
         {/* 3 BALANCED STAGGERED PILLARS (01 LEFT, 02 RIGHT, 03 LEFT) */}
         <div className="space-y-12 sm:space-y-16 md:space-y-20">
-          {DIET_PILLARS.map((pillar) => {
+          {pillars.map((pillar) => {
             const isRight = pillar.align === "right";
             const categoryProducts = (products || [])
               .filter(pillar.filterFn)
@@ -135,7 +197,7 @@ export default function DietPreferences() {
                 {/* Content Block */}
                 <div className="w-full sm:max-w-md lg:max-w-lg space-y-2.5">
                   {/* Big Number */}
-                  <div className="font-editorial text-6xl sm:text-7xl lg:text-8xl font-light text-[#D97706] leading-none select-none">
+                  <div className="font-editorial text-6xl sm:text-7xl lg:text-8xl font-light text-[#008000] leading-none select-none">
                     {pillar.step}
                   </div>
 
@@ -144,86 +206,123 @@ export default function DietPreferences() {
                     {pillar.title}
                   </div>
 
-                  {/* Narrative Body */}
-                  <p className="font-editorial text-xs sm:text-sm text-stone-700 leading-relaxed font-normal">
+                  {/* Summary */}
+                  <p className="font-editorial text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
                     {pillar.summary}
                   </p>
 
-                  {/* Usage Tag */}
+                  {/* Product Cards Grid: Staggered Right to Center Flow */}
                   <div
-                    className={`pt-0.5 flex ${
-                      isRight ? "sm:justify-end justify-start" : "justify-start"
-                    }`}
+                    className={`grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-3.5 ${
+                      isRight ? "justify-end ml-auto" : "justify-start mr-auto"
+                    } max-w-md`}
                   >
-                    <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs text-stone-700 bg-stone-300/50 px-3 py-1 rounded-full font-sans">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
-                      <span>{pillar.schedule}</span>
-                    </div>
-                  </div>
+                    {categoryProducts.map((p) => {
+                      const isAdded = addedItem === p.id;
+                      const activeVariant = (p.variants && p.variants.length > 0) ? p.variants[0] : null;
+                      const fallbackPrice = p.category?.toLowerCase().includes("oil") ? 290 : (p.category?.toLowerCase().includes("honey") ? 340 : 140);
+                      const rawPrice = Number(p.starting_price || p.price || activeVariant?.price);
+                      const price = (rawPrice && !isNaN(rawPrice) && rawPrice > 0) ? rawPrice : fallbackPrice;
+                      const strikePrice = Number(activeVariant?.strike_price || p.strike_price) || (price > 0 ? Math.round(price * 1.15) : 0);
+                      const rawVolume = activeVariant?.variant_name || p.unit || p.volume;
+                      const volume = (rawVolume && String(rawVolume).trim() && rawVolume !== "Standard Pack") ? rawVolume : (p.category?.toLowerCase().includes("oil") ? "1 Litre" : "500g");
+                      const tamilName = getTamilName(p);
+                      const discountPercent = strikePrice > price ? Math.round(((strikePrice - price) / strikePrice) * 100) : 0;
+                      const savings = Math.max(0, strikePrice - price);
 
-                  {/* Horizontal Side-by-Side Micro Products */}
-                  {categoryProducts.length > 0 && (
-                    <div
-                      className={`pt-2 flex flex-col sm:flex-row flex-wrap gap-2.5 ${
-                        isRight
-                          ? "sm:justify-end justify-start"
-                          : "justify-start"
-                      }`}
-                    >
-                      {categoryProducts.map((product) => (
+                      return (
                         <div
-                          key={product.id}
-                          className="bg-white/95 border border-stone-300/80 rounded-xl p-2 sm:p-2.5 flex items-center justify-between sm:justify-start gap-2.5 shadow-2xs hover:shadow-xs transition-shadow w-full sm:w-auto min-w-[200px]"
+                          key={p.id}
+                          className="group relative bg-white p-2.5 sm:p-3 rounded-2xl border border-stone-200/90 hover:border-[#008000] transition-all duration-300 hover:shadow-md flex flex-col justify-between text-left max-w-[210px] w-full"
                         >
-                          <div className="flex items-center gap-2">
-                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-stone-100/70 flex items-center justify-center p-1 shrink-0 overflow-hidden">
+                          {/* Compact Rectangular Image Well */}
+                          <div className="h-20 sm:h-22 w-full rounded-xl bg-stone-50 overflow-hidden mb-2 relative flex items-center justify-center p-1.5">
+                            <div
+                              className="w-full h-full flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-105"
+                              style={{
+                                transform: `scale(${Number(p.image_scale || p.image_zoom || 1)})`,
+                                transformOrigin: "center center",
+                              }}
+                            >
                               <img
-                                src={product.image}
-                                alt={product.name}
-                                className="w-full h-full object-contain"
+                                src={resolveImageUrl(p.image)}
+                                alt={p.name}
+                                className="max-h-full max-w-full w-auto h-auto object-contain"
                                 loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.style.opacity = '0.3';
+                                }}
                               />
                             </div>
-                            <div className="text-left min-w-[85px] max-w-[120px]">
-                              <h4 className="font-editorial font-bold text-xs text-stone-900 truncate">
-                                {product.name}
-                              </h4>
-                              <span className="font-mono text-[10px] sm:text-[11px] font-bold text-stone-700 block">
-                                ₹{product.price}
+                            {p.badge ? (
+                              <span className="absolute top-1 left-1 bg-[#008000] text-white text-[8px] font-mono px-1.5 py-0.5 rounded-full shadow-xs">
+                                {p.badge}
+                              </span>
+                            ) : discountPercent > 0 ? (
+                              <span className="absolute top-1 left-1 bg-emerald-700 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full shadow-xs">
+                                {discountPercent}% OFF
+                              </span>
+                            ) : null}
+                          </div>
+
+                          {/* Product Details: Tamil Subtitle, Clean English Name, Pack Pill */}
+                          <div className="space-y-0.5">
+                            <p className="text-[10px] font-medium text-[#008000] truncate leading-tight">
+                              {tamilName}
+                            </p>
+                            <h4 className="text-xs sm:text-[13px] font-bold text-stone-900 truncate leading-snug" title={p.name}>
+                              {p.name}
+                            </h4>
+                            <div className="pt-0.5">
+                              <span className="inline-block px-2 py-0.5 rounded-md border border-stone-200/90 text-[9px] sm:text-[10px] text-stone-600 bg-stone-50/90 font-medium truncate max-w-full">
+                                {volume}
                               </span>
                             </div>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => handleQuickAdd(product)}
-                            disabled={product.inStock === false}
-                            className={`px-3 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider font-sans transition-all cursor-pointer shrink-0 ${
-                              addedItem === product.id
-                                ? "bg-emerald-700 text-white"
-                                : "bg-stone-900 hover:bg-[#D97706] text-white hover:text-stone-950"
-                            }`}
-                          >
-                            {addedItem === product.id ? "Added" : "Add"}
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                          {/* Price & Action: Real Price with Currency, Strike-through, and Green + Add */}
+                          <div className="flex items-center justify-between mt-2 pt-2 border-t border-stone-100">
+                            <div className="flex flex-col">
+                              <div className="flex items-baseline gap-1">
+                                <span className="text-xs sm:text-sm font-extrabold text-[#008000]">
+                                  ₹{price}
+                                </span>
+                                {strikePrice > price && (
+                                  <span className="text-[10px] text-stone-400 line-through">
+                                    ₹{strikePrice}
+                                  </span>
+                                )}
+                              </div>
+                              {savings > 0 && (
+                                <span className="text-[8px] font-semibold text-emerald-800">
+                                  Save ₹{savings}
+                                </span>
+                              )}
+                            </div>
 
-                  {/* Shop Direct Link */}
-                  <div
-                    className={`pt-1 ${
-                      isRight ? "sm:text-right text-left" : "text-left"
-                    }`}
-                  >
-                    <Link
-                      to="/shop"
-                      className="inline-flex items-center gap-1.5 font-editorial font-bold text-xs uppercase tracking-wider text-stone-900 hover:text-[#D97706] transition-colors group cursor-pointer"
-                    >
-                      <span>Explore Staples</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                            <button
+                              type="button"
+                              onClick={() => handleQuickAdd(p)}
+                              className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition-all flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 ${
+                                isAdded
+                                  ? "bg-emerald-700 text-white"
+                                  : "bg-[#008000] hover:bg-[#006400] text-white"
+                              }`}
+                              aria-label="Add to cart"
+                            >
+                              {isAdded ? (
+                                <>
+                                  <CheckCircle2 size={11} />
+                                  <span>Added</span>
+                                </>
+                              ) : (
+                                <span>+ Add</span>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -231,14 +330,14 @@ export default function DietPreferences() {
           })}
         </div>
 
-        {/* BOTTOM CTA BUTTON */}
-        <div className="text-center mt-12 sm:mt-16">
+        {/* BOTTOM CALLOUT */}
+        <div className="text-center mt-16 sm:mt-24 pt-8 border-t border-stone-300/80">
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-stone-900 hover:bg-[#D97706] text-white hover:text-stone-950 text-xs font-bold uppercase tracking-wider font-sans transition-all shadow-2xs hover:shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-stone-900 hover:text-[#008000] transition-colors group cursor-pointer"
           >
-            <span>Explore All Cold-Pressed Staples</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>Explore Complete Native Pantry</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#008000]" />
           </Link>
         </div>
       </div>

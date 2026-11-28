@@ -2,18 +2,21 @@ import React, { useState } from "react";
 import {
   Lock,
   User,
-  ShieldCheck,
   Eye,
   EyeOff,
   AlertCircle,
   Loader2,
-  Store,
+  ArrowRight,
+  ShieldCheck,
 } from "lucide-react";
 import { useStore } from "../../context/storecontext";
 import AdminDashboard from "./Admindashboard";
+import { resolveImageUrl } from "../../utils/resolveImage";
 
 export default function AdminLogin() {
-  const { currentAdmin, loginAdmin, logoutAdmin } = useStore();
+  const { currentAdmin, loginAdmin, logoutAdmin, cmsData, settings } = useStore();
+  const rawLogo = cmsData?.navbar?.logo || settings?.logoUrl || "";
+  const logo = rawLogo ? resolveImageUrl(rawLogo) : "";
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +24,7 @@ export default function AdminLogin() {
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // If logged in, show Dashboard
+  // If already logged in, navigate straight to Dashboard
   if (currentAdmin) {
     return (
       <AdminDashboard
@@ -33,7 +36,7 @@ export default function AdminLogin() {
   }
 
   const handleLogin = async (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
 
     if (!username.trim() || !password) {
       setErrorMsg("Please enter both username and password.");
@@ -57,49 +60,67 @@ export default function AdminLogin() {
       );
       setLoading(false);
     } catch (err) {
-      console.error(err);
-      setErrorMsg(
-        "Unable to reach the server. Please check your backend connection.",
-      );
+      console.error("Admin login error:", err);
+      setErrorMsg("Unable to reach the authentication service.");
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-stone-100 text-stone-900 flex flex-col items-center justify-center p-4 sm:p-6 select-none font-sans">
-      <div className="w-full max-w-sm bg-white rounded-3xl border border-stone-200 shadow-xl p-8 sm:p-10 space-y-7">
-        <div className="text-center space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#D97706] mx-auto shadow-xs">
-            <Store className="w-6 h-6" />
-          </div>
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#F4F8F4] via-[#ECF5EC] to-[#F4F8F4] text-[#070D09] flex items-center justify-center p-4 sm:p-6 font-sans select-none">
+      {/* Soft Ambient Sage & Pistachio Glow Orbs */}
+      <div className="absolute -top-36 -left-36 w-96 h-96 bg-emerald-200/45 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-36 -right-36 w-96 h-96 bg-emerald-100/60 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-emerald-300/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-[#D97706] block">
-              Pure Organics
-            </span>
-            <h1 className="text-2xl font-bold text-stone-900 tracking-tight">
-              Admin Login
+      {/* Main Frosted Glass Card */}
+      <div className="relative z-10 w-full max-w-[440px] bg-white/85 backdrop-blur-xl border border-white/90 shadow-[0_25px_60px_-15px_rgba(20,60,30,0.08)] rounded-[2.5rem] p-8 sm:p-10 space-y-6 transition-all before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white before:to-transparent">
+        {/* Big Brand Logo Header */}
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center justify-center p-3 sm:p-4 rounded-3xl bg-white/80 border border-white/90 shadow-2xs backdrop-blur-md mx-auto transition-transform hover:scale-[1.02] duration-300">
+            {logo ? (
+              <img
+                src={logo}
+                alt="Valam"
+                className="h-16 sm:h-20 w-auto max-w-[240px] object-contain mix-blend-multiply transition-transform hover:scale-105 duration-300 drop-shadow-xs"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+            ) : (
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#008000] to-emerald-950 flex items-center justify-center text-white shadow-md">
+                <ShieldCheck className="w-7 h-7 text-emerald-300" />
+              </div>
+            )}
+          </div>
+          <div className="space-y-0.5">
+            <h1 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+              Admin Sign In
             </h1>
-            <p className="text-xs text-stone-500">
-              Sign in to manage catalog, orders, and stock
+            <p className="text-xs text-stone-500 font-medium">
+              Store Operations & Governance Portal
             </p>
           </div>
         </div>
 
+        {/* Error Alert Display */}
         {errorMsg && (
-          <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-2xl flex items-center gap-2.5">
+          <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5 animate-shake">
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-            <span className="font-semibold leading-relaxed">{errorMsg}</span>
+            <span className="leading-snug">{errorMsg}</span>
           </div>
         )}
 
+        {/* Clean Login Form */}
         <form onSubmit={handleLogin} className="space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-stone-700 mb-1.5">
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-emerald-950/80 pl-1">
               Username
             </label>
             <div className="relative">
-              <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-700">
+                <User size={16} />
+              </span>
               <input
                 type="text"
                 required
@@ -110,17 +131,19 @@ export default function AdminLogin() {
                   setErrorMsg("");
                 }}
                 placeholder="Enter username"
-                className="w-full pl-10 pr-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#D97706] transition-all"
+                className="w-full pl-11 pr-4 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#008000)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
               />
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-stone-700 mb-1.5">
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-emerald-950/80 pl-1">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-700">
+                <Lock size={16} />
+              </span>
               <input
                 type={showPassword ? "text" : "password"}
                 required
@@ -130,47 +153,46 @@ export default function AdminLogin() {
                   setPassword(e.target.value);
                   setErrorMsg("");
                 }}
-                placeholder="Enter password"
-                className="w-full pl-10 pr-10 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#D97706] transition-all"
+                placeholder="••••••••"
+                className="w-full pl-11 pr-11 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#008000)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-900 p-1 transition-colors cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800 p-1 transition-colors cursor-pointer"
                 title={showPassword ? "Hide password" : "Show password"}
                 tabIndex="-1"
               >
-                {showPassword ? (
-                  <EyeOff className="w-4 h-4" />
-                ) : (
-                  <Eye className="w-4 h-4" />
-                )}
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
           </div>
 
+          {/* Deep Forest Green Action Button */}
           <button
             type="submit"
             disabled={loading}
-            className={`w-full py-3 bg-stone-900 hover:bg-[#D97706] hover:text-black text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs cursor-pointer active:scale-98 flex items-center justify-center gap-2 ${
-              loading ? "opacity-70 cursor-not-allowed" : ""
-            }`}
+            className="w-full py-4 mt-2 bg-[var(--color-primary-dark,#003403)] hover:bg-[var(--color-primary,#008000)] text-white font-bold text-xs uppercase tracking-wider rounded-2xl shadow-md transition-all active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Signing in...</span>
+                <Loader2 size={16} className="animate-spin text-white" />
+                <span>Verifying Credentials...</span>
               </>
             ) : (
-              <span>Sign In</span>
+              <>
+                <span>Sign In to Dashboard</span>
+                <ArrowRight size={15} />
+              </>
             )}
           </button>
         </form>
 
-        <div className="pt-1 text-center">
-          <p className="text-[11px] text-stone-400 flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#D97706]" />
-            Pure Organics Store Management
+        {/* Security Badge Footer */}
+        <div className="pt-2 text-center">
+          <p className="text-[11px] text-stone-400 flex items-center justify-center gap-1.5 font-medium">
+            <ShieldCheck size={14} className="text-emerald-700" />
+            <span>256-Bit SSL Encrypted Admin Portal</span>
           </p>
         </div>
       </div>

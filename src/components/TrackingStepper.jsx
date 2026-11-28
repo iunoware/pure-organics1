@@ -2,8 +2,18 @@ import React from "react";
 import { Check } from "lucide-react";
 
 export default function TrackingStepper({ currentStatus = "Placed" }) {
-  const steps = ["Placed", "Packed", "Shipped", "Delivered"];
-  const currentStepIndex = steps.indexOf(currentStatus);
+  const steps = ["Placed", "Packed", "Dispatched", "Delivered"];
+  const norm = String(currentStatus || "").toLowerCase().trim();
+  let currentStepIndex = 0;
+  if (norm === "delivered") {
+    currentStepIndex = 3;
+  } else if (norm === "shipped" || norm === "dispatched" || norm === "out for delivery" || norm === "out_for_delivery") {
+    currentStepIndex = 2;
+  } else if (norm === "packed" || norm === "processing") {
+    currentStepIndex = 1;
+  } else {
+    currentStepIndex = 0;
+  }
 
   return (
     <div className="w-full py-5 font-sans select-none">
@@ -11,9 +21,9 @@ export default function TrackingStepper({ currentStatus = "Placed" }) {
         {/* Background track line */}
         <div className="absolute left-8 right-8 top-4 h-1 bg-stone-200 z-0" />
 
-        {/* Warm amber active progress line - NO GREEN */}
+        {/* Brand green active progress line */}
         <div
-          className="absolute left-8 top-4 h-1 bg-[#D97706] transition-all duration-500 ease-in-out z-0"
+          className="absolute left-8 top-4 h-1 bg-[#008000] transition-all duration-500 ease-in-out z-0"
           style={{
             width: `${Math.max(
               0,
@@ -34,7 +44,7 @@ export default function TrackingStepper({ currentStatus = "Placed" }) {
               <div
                 className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all duration-300 ring-4 ring-white ${
                   isDone
-                    ? "bg-[#D97706] text-black shadow-xs font-extrabold"
+                    ? "bg-[#008000] text-white shadow-xs font-extrabold"
                     : "bg-white text-stone-400 border border-stone-300"
                 }`}
               >
@@ -45,7 +55,7 @@ export default function TrackingStepper({ currentStatus = "Placed" }) {
                   isCurrent
                     ? "text-stone-900 font-bold"
                     : isDone
-                      ? "text-[#D97706] font-semibold"
+                      ? "text-[#008000] font-semibold"
                       : "text-stone-400"
                 }`}
               >

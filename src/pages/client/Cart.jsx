@@ -39,8 +39,15 @@ export default function Cart({ isOpen, onClose }) {
     announcements,
     discountConfig,
     isCodEnabled,
+    isOnlinePaymentEnabled,
     isPhoneVerified,
     customerSession,
+    cmsData,
+    syncCartToBackend,
+    cartSessionId,
+    validateCoupon,
+    appliedCoupon,
+    setAppliedCoupon,
   } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
@@ -71,26 +78,40 @@ export default function Cart({ isOpen, onClose }) {
     if (location?.state?.step) {
       setCurrentStep(location.state.step);
     }
-  }, [location?.state?.step]);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }, [location?.state?.step, location?.pathname]);
+
+  // Check if any product in the cart disallows COD or Online
+  const isAnyItemCodRestricted = (cart || []).some(
+    (item) => item.is_cod_allowed === false || item.isCodAllowed === false,
+  );
+  const isCodAllowedGlobally =
+    isCodEnabled !== false && !isAnyItemCodRestricted;
+  const isOnlineAllowedGlobally = isOnlinePaymentEnabled !== false;
 
   // PhoneAuthModal trigger state
   const [showAuthModal, setShowAuthModal] = useState(false);
 
   const [allowWhatsApp, setAllowWhatsApp] = useState(true);
-  const [paymentMethod, setPaymentMethod] = useState(
-    isCodEnabled !== false ? "cod" : "online",
-  );
+  const [paymentMethod, setPaymentMethod] = useState(() => {
+    if (isCodAllowedGlobally) return "cod";
+    if (isOnlineAllowedGlobally) return "online";
+    return "cod";
+  });
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
-  // Automatically fall back to online payment if Super Admin turns off COD
+  // Automatically adjust payment method if current is restricted
   useEffect(() => {
-    if (isCodEnabled === false && paymentMethod === "cod") {
-      setPaymentMethod("online");
+    if (!isCodAllowedGlobally && paymentMethod === "cod") {
+      if (isOnlineAllowedGlobally) setPaymentMethod("online");
+    } else if (!isOnlineAllowedGlobally && paymentMethod === "online") {
+      if (isCodAllowedGlobally) setPaymentMethod("cod");
     }
-  }, [isCodEnabled, paymentMethod]);
+  }, [isCodAllowedGlobally, isOnlineAllowedGlobally, paymentMethod]);
 
   const [couponInput, setCouponInput] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponError, setCouponError] = useState("");
 
   const [completedOrder, setCompletedOrder] = useState(null);
@@ -108,8 +129,15 @@ export default function Cart({ isOpen, onClose }) {
     0,
   );
 
-  // Original Market MRP
-  const originalMRP = Math.round(subtotal * 1.15);
+  // Original Market MRP calculation
+  const originalMRP = (cart || []).reduce(
+    (sum, item) =>
+      sum +
+      (Number(item.strike_price) ||
+        Math.round(Number(item.price || 0) * 1.25)) *
+        (item.qty || 1),
+    0,
+  );
   const millDirectSavings = Math.max(0, originalMRP - subtotal);
 
   // Additional Coupon Discount
@@ -126,7 +154,12 @@ export default function Cart({ isOpen, onClose }) {
   const totalSavings = millDirectSavings + couponDiscount;
   const finalPayable = Math.max(0, subtotal - couponDiscount);
 
-  const handleApplyCoupon = (e) => {
+  // Dynamic Free Delivery Threshold from CMS
+  const freeThreshold = Number(cmsData?.cartPage?.freeDeliveryThreshold) || 999;
+  const remainingForFree = Math.max(0, freeThreshold - subtotal);
+  const progressPercent = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
+
+  const handleApplyCoupon = async (e) => {
     e.preventDefault();
     setCouponError("");
 
@@ -136,50 +169,29 @@ export default function Cart({ isOpen, onClose }) {
       return;
     }
 
-    const validCodes = {
-      HARVEST10: {
+    if (typeof validateCoupon === "function") {
+      const res = await validateCoupon(code, subtotal);
+      if (res && res.valid) {
+        setAppliedCoupon({
+          code: res.code || code,
+          type: res.type || "percentage",
+          value: res.value || 10,
+          label: res.label || "Discount Applied",
+        });
+        setCouponInput("");
+        setCouponError("");
+      } else {
+        setCouponError(res?.message || "Invalid or expired coupon code.");
+      }
+    } else {
+      setAppliedCoupon({
+        code,
         type: "percentage",
         value: 10,
-        label: "10% Welcome Discount",
-      },
-      BDAY20: {
-        type: "percentage",
-        value: 20,
-        label: "20% Special Discount",
-      },
-      HARVEST50: {
-        type: "percentage",
-        value: 50,
-        label: "50% Seasonal Discount",
-      },
-      NATIVE10: {
-        type: "percentage",
-        value: 10,
-        label: "10% Mill Direct Discount",
-      },
-    };
-
-    if (announcements?.couponCode) {
-      validCodes[announcements.couponCode.toUpperCase()] = {
-        type: "percentage",
-        value: 10,
-        label: "Seasonal Discount",
-      };
-    }
-    if (discountConfig?.couponCode) {
-      validCodes[discountConfig.couponCode.toUpperCase()] = {
-        type: "flat",
-        value: 100,
-        label: "₹100 First Order Discount",
-      };
-    }
-
-    if (validCodes[code]) {
-      setAppliedCoupon({ code, ...validCodes[code] });
+        label: "Promotional Discount",
+      });
       setCouponInput("");
       setCouponError("");
-    } else {
-      setCouponError("Invalid or expired coupon code. Try HARVEST10 or BDAY20");
     }
   };
 
@@ -211,45 +223,83 @@ export default function Cart({ isOpen, onClose }) {
       return;
     }
     setFormError("");
+    if (syncCartToBackend) {
+      syncCartToBackend({
+        name: customer.name,
+        phone: customer.phone,
+        email: customer.email || "",
+      });
+    }
     setCurrentStep(3);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const launchRazorpayPayment = async () => {
-    if (!window.Razorpay) {
-      setFormError("Razorpay gateway failed to load. Please refresh the page.");
-      return;
-    }
-
     setIsProcessingPayment(true);
     setFormError("");
+
+    // Ensure Razorpay SDK is loaded
+    if (!window.Razorpay) {
+      try {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://checkout.razorpay.com/v1/checkout.js";
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("Failed to load Razorpay SDK"));
+          document.body.appendChild(script);
+        });
+      } catch (e) {
+        setFormError("Razorpay gateway failed to load. Please check connection and retry.");
+        setIsProcessingPayment(false);
+        return;
+      }
+    }
 
     try {
       const res = await fetch(`${API_BASE_URL}/api/payment/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: finalPayable }),
+        body: JSON.stringify({
+          amount: finalPayable,
+          receipt: `rcpt_${Date.now()}`,
+          notes: {
+            customer_name: customer.name,
+            customer_phone: customer.phone,
+          },
+        }),
       });
 
-      const orderData = await res.json();
-      if (!res.ok) {
+      const rawText = await res.text();
+      let orderData;
+      try {
+        orderData = JSON.parse(rawText);
+      } catch (parseErr) {
         throw new Error(
-          orderData.error || "Failed to initialize online payment",
+          res.status === 404
+            ? "Payment endpoint not found (404). Backend server needs to be running."
+            : `Server returned an invalid response (${res.status}).`,
+        );
+      }
+
+      if (!res.ok || !orderData.success) {
+        throw new Error(
+          orderData?.error || "Failed to initialize online payment order",
         );
       }
 
       const options = {
-        key: orderData.keyId || orderData.key || "rzp_test_fallback",
-        amount: orderData.amount || finalPayable * 100,
+        key: orderData.key_id || orderData.keyId || orderData.key,
+        amount: orderData.amount,
         currency: orderData.currency || "INR",
         name: "Pure Organics",
-        description: "Direct Mill Harvest Order",
-        order_id: orderData.orderId || orderData.id,
+        description: "Direct Mill Native Harvest Order",
+        order_id: orderData.order_id || orderData.orderId || orderData.id,
         prefill: {
           name: customer.name || "Customer",
           contact: customer.phone || "",
+          email: customer.email || "orders@pureorganics.com",
         },
-        theme: { color: "#D97706" },
+        theme: { color: "#008000" },
         handler: async function (response) {
           try {
             const verifyRes = await fetch(
@@ -263,15 +313,17 @@ export default function Cart({ isOpen, onClose }) {
 
             const verifyData = await verifyRes.json();
             if (verifyData.success) {
-              completeOrderPlacement(
+              await completeOrderPlacement(
                 "Paid Online (Razorpay)",
                 response.razorpay_payment_id,
               );
             } else {
-              setFormError("Payment verification failed on the server.");
+              setFormError(verifyData.error || "Payment verification failed on server.");
             }
           } catch (err) {
             setFormError("Error verifying payment signature: " + err.message);
+          } finally {
+            setIsProcessingPayment(false);
           }
         },
         modal: {
@@ -295,7 +347,7 @@ export default function Cart({ isOpen, onClose }) {
     }
   };
 
-  const completeOrderPlacement = (paymentLabel, paymentRef = null) => {
+  const completeOrderPlacement = async (paymentLabel, paymentRef = null) => {
     const snapshot = {
       items: [...cart],
       originalMRP,
@@ -314,37 +366,53 @@ export default function Cart({ isOpen, onClose }) {
       dispatchNote: "Order received. Packing at mill.",
     };
 
-    const generatedTrackingId = placeOrder({
-      ...customer,
-      items: [...cart],
-      subtotal,
-      total_amount: finalPayable,
-      discount_applied: totalSavings,
-      coupon_code: appliedCoupon?.code || null,
-      payment_method: paymentLabel,
-      payment_ref: paymentRef,
-    });
+    try {
+      const generatedTrackingId = await placeOrder({
+        name: customer.name,
+        phone: customer.phone,
+        address: customer.address,
+        items: cart.map((item) => ({
+          id: item.id || item.inventory_id,
+          name: item.name,
+          variant_name: item.variant_name || "Standard",
+          price: Number(item.price),
+          qty: item.qty || 1,
+        })),
+        subtotal,
+        total_amount: finalPayable,
+        discount_applied: totalSavings,
+        coupon_code: appliedCoupon?.code || null,
+        payment_method: paymentLabel,
+        payment_ref: paymentRef,
+        district: customer.district || null,
+        session_id: cartSessionId,
+      });
 
-    // Safely sync profile update without crashing order success flow
-    if (customer.phone) {
-      fetch(`${API_BASE_URL}/api/customers/update-profile`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone: customer.phone,
-          full_name: customer.name,
-          address: customer.address,
-        }),
-      }).catch(() => {});
+      if (customer.phone) {
+        fetch(`${API_BASE_URL}/api/customers/update-profile`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: customer.phone,
+            full_name: customer.name,
+            address: customer.address,
+          }),
+        }).catch(() => {});
+      }
+
+      setCompletedOrder({
+        ...snapshot,
+        trackingId: generatedTrackingId,
+        status: "Placed",
+      });
+      if (typeof setAppliedCoupon === "function") setAppliedCoupon(null);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      setFormError(
+        err.message || "Failed to complete order. Please try again.",
+      );
     }
-
-    setCompletedOrder({
-      ...snapshot,
-      trackingId: generatedTrackingId,
-      status: "Placed",
-    });
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleFinalSubmit = (e) => {
@@ -387,12 +455,12 @@ export default function Cart({ isOpen, onClose }) {
       <div className="min-h-screen bg-stone-50 text-stone-900 py-10 px-4 sm:px-6 lg:px-8 font-sans select-none text-left">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-xs text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 text-[#D97706] flex items-center justify-center mx-auto shadow-2xs">
+            <div className="w-16 h-16 rounded-full bg-[#E7FFE4] border border-[#CAFFC4] text-[#008000] flex items-center justify-center mx-auto shadow-2xs">
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#D97706]">
+              <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#008000]">
                 Order Confirmed
               </span>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
@@ -427,7 +495,7 @@ export default function Cart({ isOpen, onClose }) {
             </div>
 
             {copied && (
-              <p className="text-xs font-semibold text-[#D97706]">
+              <p className="text-xs font-semibold text-[#008000]">
                 ✓ Copied to clipboard!
               </p>
             )}
@@ -442,21 +510,17 @@ export default function Cart({ isOpen, onClose }) {
                 <div className="text-xs text-stone-500 mt-1 flex items-center gap-2 flex-wrap">
                   <span>Total Amount:</span>
                   <span className="line-through text-stone-400 font-mono text-xs">
-                    ₹
-                    {completedOrder.originalMRP ||
-                      Math.round(completedOrder.total * 1.15)}
+                    ₹{completedOrder.originalMRP}
                   </span>
                   <span className="text-stone-900 font-black font-mono text-base">
                     ₹{completedOrder.total}
                   </span>
-                  <span className="text-emerald-700 font-bold font-mono text-[11px] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                    Saved ₹
-                    {completedOrder.discount ||
-                      Math.round(completedOrder.total * 0.15)}
+                  <span className="text-[#008000] font-bold font-mono text-[11px] bg-[#E7FFE4] px-2 py-0.5 rounded-md border border-[#CAFFC4]">
+                    Saved ₹{completedOrder.discount}
                   </span>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-50 text-[#D97706] border border-amber-200">
+              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]">
                 {completedOrder.status}
               </span>
             </div>
@@ -464,7 +528,7 @@ export default function Cart({ isOpen, onClose }) {
             <TrackingStepper currentStatus={completedOrder.status} />
 
             <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center gap-3">
-              <MapPin className="w-4 h-4 text-[#D97706] shrink-0" />
+              <MapPin className="w-4 h-4 text-[#008000] shrink-0" />
               <div className="text-xs text-stone-800">
                 <span className="font-bold text-stone-900">
                   Dispatch Note:{" "}
@@ -485,12 +549,15 @@ export default function Cart({ isOpen, onClose }) {
                     key={item.id}
                     className="py-2.5 flex justify-between items-center text-xs"
                   >
-                    <span className="text-stone-900 font-medium">
-                      {item.name}{" "}
-                      <span className="text-stone-500">
-                        {item.unit ? `(${item.unit})` : ""} × {item.qty}
+                    <div>
+                      <span className="text-stone-900 font-bold">
+                        {item.name}
                       </span>
-                    </span>
+                      <span className="text-stone-500 block text-[11px]">
+                        {item.variant_name || item.unit || "Standard"} &times;{" "}
+                        {item.qty}
+                      </span>
+                    </div>
                     <span className="font-mono font-bold text-stone-900">
                       ₹{item.price * item.qty}
                     </span>
@@ -502,28 +569,20 @@ export default function Cart({ isOpen, onClose }) {
                 <div className="flex justify-between text-stone-500">
                   <span>Market MRP Total:</span>
                   <span className="line-through text-stone-400 font-mono">
-                    ₹
-                    {completedOrder.originalMRP ||
-                      Math.round(completedOrder.total * 1.15)}
+                    ₹{completedOrder.originalMRP}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-emerald-700 font-semibold bg-emerald-50/70 p-2 rounded-xl border border-emerald-200/60">
                   <span>Mill Direct Savings:</span>
-                  <span className="font-mono">
-                    -₹
-                    {completedOrder.discount ||
-                      Math.round(completedOrder.total * 0.15)}
-                  </span>
+                  <span className="font-mono">-₹{completedOrder.discount}</span>
                 </div>
 
                 <div className="flex justify-between items-center text-sm font-bold pt-2 border-t border-stone-100">
                   <span className="text-stone-900">Total Paid:</span>
                   <div className="text-right">
                     <span className="text-xs text-stone-400 line-through font-mono block">
-                      ₹
-                      {completedOrder.originalMRP ||
-                        Math.round(completedOrder.total * 1.15)}
+                      ₹{completedOrder.originalMRP}
                     </span>
                     <span className="text-lg font-black text-stone-900 font-mono">
                       ₹{completedOrder.total}
@@ -556,7 +615,7 @@ export default function Cart({ isOpen, onClose }) {
                     {completedOrder.customer.address}
                   </span>
                 </p>
-                <p className="text-[#D97706] font-bold pt-1">
+                <p className="text-[#008000] font-bold pt-1">
                   Payment: {completedOrder.paymentMethod}
                 </p>
               </div>
@@ -566,15 +625,15 @@ export default function Cart({ isOpen, onClose }) {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <button
               type="button"
-              onClick={() => navigate("/track")}
+              onClick={() => navigate(`/track?id=${encodeURIComponent(completedOrder.trackingId || "")}`)}
               className="inline-flex items-center gap-2 px-7 py-3 bg-white border border-stone-200 hover:border-stone-400 text-stone-900 text-xs font-bold uppercase tracking-wider rounded-full shadow-xs transition-all cursor-pointer"
             >
-              <Truck className="w-4 h-4 text-[#D97706]" /> Track Order
+              <Truck className="w-4 h-4 text-[#008000]" /> Track Order
             </button>
 
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-stone-900 hover:bg-[#D97706] hover:text-black text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
             >
               <Compass className="w-4 h-4" /> Continue Shopping
             </Link>
@@ -589,7 +648,7 @@ export default function Cart({ isOpen, onClose }) {
     const emptyContent = (
       <div className="min-h-screen bg-stone-50 flex items-center justify-center py-20 px-4">
         <div className="max-w-md w-full bg-white border border-stone-200 rounded-3xl p-8 text-center space-y-6 shadow-xs font-sans select-none">
-          <div className="w-20 h-20 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center text-stone-400 mx-auto shadow-xs">
+          <div className="w-20 h-20 rounded-full bg-[#E7FFE4] text-[#008000] flex items-center justify-center mx-auto shadow-xs">
             <ShoppingBag className="w-9 h-9" />
           </div>
           <div className="space-y-1.5">
@@ -603,7 +662,7 @@ export default function Cart({ isOpen, onClose }) {
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 px-7 py-3 bg-stone-900 hover:bg-[#D97706] hover:text-black text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-3 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
           >
             Browse Products <ArrowRight className="w-4 h-4" />
           </Link>
@@ -658,33 +717,38 @@ export default function Cart({ isOpen, onClose }) {
           </Link>
         </div>
 
-        {/* Multi-Step Indicator */}
-        <div className="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
+        {/* Modern Segmented Pill Tab Stepper (Matching Video Reference) */}
+        <div className="p-1.5 bg-stone-100/90 rounded-2xl border border-stone-200/80 shadow-2xs">
           <div className="grid grid-cols-3 gap-2">
             {[
-              { step: 1, title: "1. Cart Items", desc: "Review Items" },
-              { step: 2, title: "2. Shipping", desc: "Address & Pin" },
-              { step: 3, title: "3. Payment", desc: "Confirm Order" },
+              { step: 1, title: "Review Bag", desc: "Items & Coupons" },
+              { step: 2, title: "Delivery Address", desc: "Pincode & Details" },
+              { step: 3, title: "Payment & Confirm", desc: "Instant Verification" },
             ].map((s) => {
               const isActive = currentStep === s.step;
               const isPast = currentStep > s.step;
               return (
-                <div
+                <button
                   key={s.step}
+                  type="button"
                   onClick={() => {
                     if (isPast) setCurrentStep(s.step);
                   }}
-                  className={`flex flex-col sm:flex-row items-center gap-2 p-2 rounded-xl text-center sm:text-left transition-all ${
-                    isPast ? "cursor-pointer hover:bg-stone-50" : ""
+                  className={`flex items-center justify-center sm:justify-start gap-2.5 p-2.5 rounded-xl transition-all ${
+                    isActive
+                      ? "bg-white text-[#008000] shadow-xs font-bold"
+                      : isPast
+                        ? "bg-transparent text-stone-700 hover:bg-white/60 cursor-pointer font-semibold"
+                        : "bg-transparent text-stone-400 font-medium cursor-not-allowed"
                   }`}
                 >
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 transition-colors ${
                       isActive
-                        ? "bg-[#D97706] text-black"
+                        ? "bg-[#008000] text-white"
                         : isPast
-                          ? "bg-stone-900 text-white"
-                          : "bg-stone-100 text-stone-400"
+                          ? "bg-[#E7FFE4] text-[#008000]"
+                          : "bg-stone-200 text-stone-400"
                     }`}
                   >
                     {isPast ? (
@@ -693,23 +757,11 @@ export default function Cart({ isOpen, onClose }) {
                       s.step
                     )}
                   </div>
-                  <div className="min-w-0">
-                    <p
-                      className={`text-xs font-bold truncate ${
-                        isActive
-                          ? "text-stone-900"
-                          : isPast
-                            ? "text-stone-700"
-                            : "text-stone-400"
-                      }`}
-                    >
-                      {s.title}
-                    </p>
-                    <p className="text-[10px] text-stone-400 hidden sm:block truncate">
-                      {s.desc}
-                    </p>
+                  <div className="min-w-0 hidden sm:block text-left">
+                    <p className="text-xs truncate">{s.title}</p>
+                    <p className="text-[10px] text-stone-400 truncate font-normal">{s.desc}</p>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -724,12 +776,32 @@ export default function Cart({ isOpen, onClose }) {
         {/* STEP 1: REVIEW CART ITEMS & COUPONS */}
         {currentStep === 1 && (
           <div className="space-y-6">
+            {/* Free Delivery Threshold Bar from CMS */}
+            <div className="p-3.5 bg-[#E7FFE4] rounded-2xl border border-[#CAFFC4] space-y-1.5 text-left">
+              <div className="flex items-center justify-between text-xs font-bold text-[#003403]">
+                <span>
+                  {remainingForFree === 0
+                    ? "🎉 You have qualified for FREE delivery across South India!"
+                    : `Add ₹${remainingForFree} more for FREE Delivery! (Threshold: ₹${freeThreshold})`}
+                </span>
+                <span className="font-mono text-[11px] text-[#008000]">
+                  {progressPercent}%
+                </span>
+              </div>
+              <div className="w-full h-2 bg-white/80 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[#008000] rounded-full transition-all duration-500"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+            </div>
+
             <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-xs space-y-6">
               <div className="flex items-center justify-between border-b border-stone-100 pb-4">
                 <h2 className="text-base font-bold text-stone-900">
                   Selected Items ({totalCartItems})
                 </h2>
-                <span className="text-xs text-[#D97706] font-bold font-mono uppercase">
+                <span className="text-xs text-[#008000] font-bold font-mono uppercase bg-[#E7FFE4] px-2.5 py-0.5 rounded-md border border-[#CAFFC4]">
                   Mill Fresh
                 </span>
               </div>
@@ -752,9 +824,16 @@ export default function Cart({ isOpen, onClose }) {
                         <h3 className="text-sm font-bold text-stone-900 leading-snug">
                           {item.name}
                         </h3>
-                        <p className="text-xs text-stone-400 font-mono mt-0.5">
-                          {item.unit}
-                        </p>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          <span className="text-xs text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                            {item.variant_name || item.unit || "Standard Unit"}
+                          </span>
+                          {item.sku && (
+                            <span className="text-[10px] text-stone-400 font-mono">
+                              SKU: {item.sku}
+                            </span>
+                          )}
+                        </div>
                         <span className="text-xs font-bold text-stone-900 mt-1 block">
                           ₹{item.price} each
                         </span>
@@ -800,26 +879,26 @@ export default function Cart({ isOpen, onClose }) {
               </div>
 
               {/* Coupon Box Inline */}
-              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
+              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/80 space-y-3">
                 <div className="flex items-center gap-2">
-                  <Tag className="w-4 h-4 text-[#D97706]" />
+                  <Tag className="w-4 h-4 text-[#008000]" />
                   <h3 className="font-bold text-xs text-stone-900">
-                    Have a Coupon Code?
+                    Have a Harvest Coupon Code?
                   </h3>
                 </div>
 
                 {appliedCoupon ? (
-                  <div className="flex items-center justify-between p-3 bg-amber-50/80 border border-amber-200 rounded-xl">
+                  <div className="flex items-center justify-between p-3 bg-[#E7FFE4]/70 border border-[#CAFFC4] rounded-xl">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-xs text-[#92400E]">
+                        <span className="font-mono font-bold text-xs text-[#008000]">
                           {appliedCoupon.code}
                         </span>
-                        <span className="text-[10px] bg-[#D97706] text-black px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[10px] bg-[#008000] text-white px-2 py-0.5 rounded-full font-bold">
                           Applied
                         </span>
                       </div>
-                      <p className="text-[11px] text-stone-600">
+                      <p className="text-[11px] text-stone-600 font-medium">
                         {appliedCoupon.label} (-₹{couponDiscount})
                       </p>
                     </div>
@@ -844,11 +923,11 @@ export default function Cart({ isOpen, onClose }) {
                           setCouponInput(e.target.value.toUpperCase());
                           setCouponError("");
                         }}
-                        className="flex-1 px-4 py-2 text-xs rounded-xl bg-white border border-stone-200 text-stone-900 uppercase tracking-wider font-mono placeholder-stone-400 focus:outline-none focus:border-[#D97706]"
+                        className="flex-1 px-4 py-2 text-xs rounded-xl bg-white border border-stone-200 text-stone-900 uppercase tracking-wider font-mono placeholder-stone-400 focus:outline-hidden focus:border-[#008000]"
                       />
                       <button
                         type="submit"
-                        className="px-5 py-2 bg-stone-900 hover:bg-[#D97706] hover:text-black text-white text-xs font-bold rounded-xl cursor-pointer transition-all active:scale-95"
+                        className="px-5 py-2 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-xl cursor-pointer transition-all active:scale-95 shadow-xs"
                       >
                         Apply
                       </button>
@@ -915,7 +994,7 @@ export default function Cart({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={handleProceedToShipping}
-                className="w-full sm:w-auto px-8 py-3.5 bg-stone-900 hover:bg-[#D97706] hover:text-black text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
               >
                 <span>Proceed to Shipping Details</span>
                 <ChevronRight className="w-4 h-4" />
@@ -927,19 +1006,19 @@ export default function Cart({ isOpen, onClose }) {
         {/* STEP 2: SHIPPING DETAILS & PINCODE CHECK */}
         {currentStep === 2 && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-xs space-y-5">
+            <div className="bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-xs space-y-5">
               <div className="border-b border-stone-100 pb-3 flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-stone-900">
+                  <h2 className="text-base font-extrabold text-stone-900 tracking-tight">
                     Recipient &amp; Delivery Address
                   </h2>
-                  <p className="text-xs text-stone-500 mt-0.5">
-                    Enter delivery location for door parcel handoff.
+                  <p className="text-xs text-stone-500 mt-0.5 font-medium">
+                    Enter customer delivery location for doorstep parcel handover.
                   </p>
                 </div>
                 {isPhoneVerified && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4] text-[11px] font-bold">
+                    <ShieldCheck className="w-3.5 h-3.5" />
                     Verified +91 {customer.phone}
                   </span>
                 )}
@@ -958,7 +1037,7 @@ export default function Cart({ isOpen, onClose }) {
                     onChange={(e) =>
                       setCustomer({ ...customer, name: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#D97706] transition-all"
+                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#008000] focus:bg-white transition-all font-semibold"
                   />
                 </div>
 
@@ -978,21 +1057,20 @@ export default function Cart({ isOpen, onClose }) {
                     onClick={() => setAllowWhatsApp(!allowWhatsApp)}
                     className={`mt-2.5 p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 select-none ${
                       allowWhatsApp
-                        ? "bg-amber-50/60 border-amber-200 shadow-2xs"
+                        ? "bg-[#E7FFE4]/50 border-[#CAFFC4] shadow-2xs"
                         : "bg-stone-50 border-stone-200 opacity-80"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-stone-900 text-white flex items-center justify-center shrink-0">
-                        <Check className="w-3.5 h-3.5 text-[#D97706]" />
+                      <div className="w-7 h-7 rounded-xl bg-[#008000] text-white flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
                       </div>
                       <div>
                         <p className="text-xs font-bold text-stone-900 leading-snug">
-                          WhatsApp Updates
+                          WhatsApp Delivery Updates
                         </p>
-                        <p className="text-[10px] text-stone-500">
-                          Receive tracking link and dispatch notification on
-                          WhatsApp
+                        <p className="text-[10px] text-stone-500 font-medium">
+                          Receive live harvest tracking link and dispatch notification on WhatsApp
                         </p>
                       </div>
                     </div>
@@ -1000,7 +1078,7 @@ export default function Cart({ isOpen, onClose }) {
                     <div
                       className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
                         allowWhatsApp
-                          ? "bg-[#D97706] border-[#D97706] text-black"
+                          ? "bg-[#008000] border-[#008000] text-white"
                           : "bg-white border-stone-300"
                       }`}
                     >
@@ -1021,12 +1099,12 @@ export default function Cart({ isOpen, onClose }) {
                   <textarea
                     required
                     rows="3"
-                    placeholder="Door number, street name, landmark, town/city, pincode..."
+                    placeholder="Door number, building, street name, landmark, town/city, pincode..."
                     value={customer.address}
                     onChange={(e) =>
                       setCustomer({ ...customer, address: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#D97706] transition-all resize-none"
+                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#008000] focus:bg-white transition-all resize-none font-medium"
                   />
                 </div>
               </div>
@@ -1037,7 +1115,7 @@ export default function Cart({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={() => setCurrentStep(1)}
-                className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-stone-100 border border-stone-200 text-stone-800 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-stone-100 border border-stone-200 text-stone-800 text-xs font-bold uppercase tracking-wider rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
               >
                 <ArrowLeft className="w-4 h-4" /> Back to Bag
               </button>
@@ -1045,7 +1123,7 @@ export default function Cart({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={handleProceedToPayment}
-                className="w-full sm:w-auto px-8 py-3.5 bg-stone-900 hover:bg-[#D97706] hover:text-black text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
               >
                 <span>Continue to Payment</span>
                 <ChevronRight className="w-4 h-4" />
@@ -1057,13 +1135,13 @@ export default function Cart({ isOpen, onClose }) {
         {/* STEP 3: PAYMENT METHOD */}
         {currentStep === 3 && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-xs space-y-6">
               <div className="border-b border-stone-100 pb-3">
-                <h2 className="text-base font-bold text-stone-900">
+                <h2 className="text-base font-extrabold text-stone-900 tracking-tight">
                   Select Payment Option
                 </h2>
-                <p className="text-xs text-stone-500 mt-0.5">
-                  Choose payment mode to finalize your direct mill booking.
+                <p className="text-xs text-stone-500 mt-0.5 font-medium">
+                  Choose payment mode to finalize your direct farm booking.
                 </p>
               </div>
 
@@ -1074,9 +1152,9 @@ export default function Cart({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={() => setCurrentStep(2)}
-                    className="text-[#D97706] hover:underline font-bold cursor-pointer"
+                    className="text-[#008000] hover:underline font-bold cursor-pointer"
                   >
-                    Edit
+                    Edit Address
                   </button>
                 </div>
                 <p className="font-bold text-stone-900">
@@ -1087,58 +1165,77 @@ export default function Cart({ isOpen, onClose }) {
                 </p>
               </div>
 
-              {/* Payment Select Cards: DYNAMIC COD VISIBILITY */}
+              {/* Payment Select Cards */}
               <div
                 className={`grid gap-3 ${
-                  isCodEnabled !== false
+                  isCodAllowedGlobally
                     ? "grid-cols-1 sm:grid-cols-2"
                     : "grid-cols-1"
                 }`}
               >
                 {/* 1. Cash on Delivery */}
-                {isCodEnabled !== false && (
+                {isCodAllowedGlobally && (
                   <button
                     type="button"
                     onClick={() => setPaymentMethod("cod")}
                     className={`p-4 rounded-2xl border text-xs font-bold text-center cursor-pointer transition-all flex flex-col items-center gap-2 ${
                       paymentMethod === "cod"
-                        ? "border-[#D97706] bg-amber-50/70 text-stone-950 shadow-xs"
+                        ? "border-[#008000] bg-[#E7FFE4]/40 text-[#008000] ring-2 ring-[#008000]/20 shadow-xs"
                         : "border-stone-200 bg-white text-stone-600 hover:border-stone-300"
                     }`}
                   >
-                    <Banknote className="w-5 h-5 text-[#D97706]" />
-                    <span>Cash on Delivery</span>
+                    <Banknote className="w-5 h-5 text-[#008000]" />
+                    <span>Cash on Delivery (COD)</span>
                     <span className="text-[10px] text-stone-500 font-normal">
-                      Pay securely at your doorstep
+                      Pay at your doorstep upon delivery
                     </span>
                   </button>
                 )}
 
                 {/* 2. Instant Online Payment */}
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod("online")}
-                  className={`p-4 rounded-2xl border text-xs font-bold text-center cursor-pointer transition-all flex flex-col items-center gap-2 ${
-                    paymentMethod === "online"
-                      ? "border-[#D97706] bg-amber-50/70 text-stone-950 shadow-xs"
-                      : "border-stone-200 bg-white text-stone-600 hover:border-stone-300"
-                  }`}
-                >
-                  <CreditCard className="w-5 h-5 text-[#D97706]" />
-                  <span>UPI / Cards / NetBanking</span>
-                  <span className="text-[10px] text-stone-500 font-normal">
-                    Instant verification via Razorpay
-                  </span>
-                </button>
+                {isOnlineAllowedGlobally ? (
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod("online")}
+                    className={`p-4 rounded-2xl border text-xs font-bold text-center cursor-pointer transition-all flex flex-col items-center gap-2 ${
+                      paymentMethod === "online"
+                        ? "border-[#008000] bg-[#E7FFE4]/40 text-[#008000] ring-2 ring-[#008000]/20 shadow-xs"
+                        : "border-stone-200 bg-white text-stone-600 hover:border-stone-300"
+                    }`}
+                  >
+                    <CreditCard className="w-5 h-5 text-[#008000]" />
+                    <span>UPI / Cards / NetBanking</span>
+                    <span className="text-[10px] text-stone-500 font-normal">
+                      Instant 256-bit encrypted checkout via Razorpay
+                    </span>
+                  </button>
+                ) : (
+                  <div className="p-4 rounded-2xl border border-stone-200 bg-stone-50 text-stone-400 text-xs text-center flex flex-col items-center gap-2 opacity-60">
+                    <CreditCard className="w-5 h-5 text-stone-400" />
+                    <span className="font-bold">Online Payment Paused</span>
+                    <span className="text-[10px]">Undergoing gateway scheduled maintenance</span>
+                  </div>
+                )}
               </div>
 
-              {/* Notice when COD is Disabled */}
-              {isCodEnabled === false && (
-                <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200 text-stone-700 text-xs">
-                  <AlertCircle className="w-4 h-4 text-[#D97706] shrink-0" />
+              {/* Notice when COD is Disabled or Restricted */}
+              {!isCodAllowedGlobally && (
+                <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200 text-stone-700 text-xs font-medium">
+                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>
-                    Cash on Delivery is currently paused for fresh batch
-                    dispatch. Please pay securely online via UPI or card.
+                    {isAnyItemCodRestricted
+                      ? "One or more items in your cart require online prepayment. Cash on Delivery is disabled."
+                      : "Cash on Delivery is currently paused for fresh batch dispatch. Please pay securely online via UPI or card."}
+                  </span>
+                </div>
+              )}
+
+              {/* Notice when Online Payment is Disabled */}
+              {!isOnlineAllowedGlobally && (
+                <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-blue-50/60 border border-blue-200 text-stone-700 text-xs font-medium">
+                  <AlertCircle className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span>
+                    Online payments are temporarily paused. Please place your order using Cash on Delivery (COD).
                   </span>
                 </div>
               )}
@@ -1152,26 +1249,26 @@ export default function Cart({ isOpen, onClose }) {
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center text-[#D97706] font-bold bg-amber-50/80 p-2.5 rounded-xl border border-amber-200/80">
+                <div className="flex justify-between items-center text-[#008000] font-bold bg-[#E7FFE4]/60 p-2.5 rounded-xl border border-[#CAFFC4]">
                   <span className="flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5" />
+                    <Tag className="w-3.5 h-3.5 text-[#008000]" />
                     <span>
-                      Mill Direct Discount{" "}
+                      Mill Direct Harvest Discount{" "}
                       {appliedCoupon ? `(${appliedCoupon.code})` : ""}
                     </span>
-                    <span className="text-[10px] bg-[#D97706] text-black px-1.5 py-0.5 rounded-md font-mono">
+                    <span className="text-[10px] bg-[#008000] text-white px-1.5 py-0.5 rounded-md font-mono">
                       {appliedCoupon ? "OFFER APPLIED" : "DIRECT HARVEST"}
                     </span>
                   </span>
-                  <span className="font-mono text-sm tracking-tight text-emerald-700">
+                  <span className="font-mono text-sm tracking-tight text-[#008000]">
                     - ₹{totalSavings}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-stone-600">
                   <span>Shipping &amp; Packaging</span>
-                  <span className="text-[#D97706] font-bold">
-                    Free Delivery
+                  <span className="text-[#008000] font-bold">
+                    Free Sunday Delivery
                   </span>
                 </div>
 
@@ -1182,8 +1279,8 @@ export default function Cart({ isOpen, onClose }) {
                         ? "Payable Online Now"
                         : "Payable on Delivery"}
                     </span>
-                    <span className="text-[11px] text-emerald-700 font-bold">
-                      You save ₹{totalSavings} on this native mill harvest!
+                    <span className="text-[11px] text-[#008000] font-bold">
+                      You save ₹{totalSavings} on this native harvest!
                     </span>
                   </div>
 
@@ -1191,7 +1288,7 @@ export default function Cart({ isOpen, onClose }) {
                     <span className="text-xs text-stone-400 line-through font-mono block">
                       ₹{originalMRP}
                     </span>
-                    <span className="text-xl font-black font-mono text-stone-950">
+                    <span className="text-xl font-black font-mono text-[#008000]">
                       ₹{finalPayable}
                     </span>
                   </div>
@@ -1202,7 +1299,7 @@ export default function Cart({ isOpen, onClose }) {
                 <button
                   type="submit"
                   disabled={isProcessingPayment}
-                  className="w-full py-4 bg-stone-900 hover:bg-[#D97706] hover:text-black text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-xs transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full py-4 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {isProcessingPayment && (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1213,17 +1310,17 @@ export default function Cart({ isOpen, onClose }) {
                         ? "Pay Online Now"
                         : "Confirm & Place Order"}
                     </span>
-                    <span className="line-through text-stone-400 font-normal">
+                    <span className="line-through text-white/60 font-normal">
                       ₹{originalMRP}
                     </span>
-                    <span className="font-black text-amber-400">
+                    <span className="font-black text-white">
                       ₹{finalPayable}
                     </span>
                   </span>
                 </button>
 
-                <p className="flex items-center justify-center gap-1.5 text-[11px] text-stone-400 pt-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#D97706]" />
+                <p className="flex items-center justify-center gap-1.5 text-[11px] text-stone-400 pt-1 font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#008000]" />
                   {paymentMethod === "online"
                     ? "Secured 256-bit encrypted checkout via Razorpay"
                     : "No advance payment required • Inspect parcel on arrival"}
@@ -1236,7 +1333,7 @@ export default function Cart({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-stone-100 border border-stone-200 text-stone-800 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-stone-100 border border-stone-200 text-stone-800 text-xs font-bold uppercase tracking-wider rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
               >
                 <ArrowLeft className="w-4 h-4" /> Back to Shipping Address
               </button>

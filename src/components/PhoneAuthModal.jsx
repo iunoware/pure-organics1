@@ -8,6 +8,7 @@ import {
   Loader2,
   ArrowRight,
   Sparkles,
+  CheckCircle2,
 } from "lucide-react";
 import { useStore } from "../context/storecontext";
 
@@ -18,8 +19,25 @@ const API_BASE_URL =
       (typeof process !== "undefined" && process?.env?.REACT_APP_API_URL) ||
       "https://pure-organics1.onrender.com";
 
+const sanitizeErrorMessage = (error, defaultMsg = "An error occurred") => {
+  if (!error) return defaultMsg;
+  if (Array.isArray(error)) return error.join(", ");
+  if (typeof error === "object") {
+    const extracted =
+      error.response?.data?.message ||
+      error.data?.message ||
+      error.message ||
+      defaultMsg;
+    return Array.isArray(extracted) ? extracted.join(", ") : String(extracted);
+  }
+  const str = String(error).trim();
+  if (str.length <= 1) return "Service temporarily unavailable. Please try again.";
+  return str;
+};
+
 export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
-  const { sendCustomerOtp, verifyCustomerOtp, customerSession } = useStore();
+  const store = useStore() || {};
+  const { sendCustomerOtp, verifyCustomerOtp, customerSession } = store;
 
   const [step, setStep] = useState(1);
   const [fullName, setFullName] = useState("");
@@ -62,29 +80,48 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
     const cleanPhone = phone.replace(/\D/g, "").slice(-10);
 
     if (!fullName.trim()) {
-      setErrorMsg("please enter your full name");
+      setErrorMsg("Please enter your full name.");
       return;
     }
 
     if (cleanPhone.length !== 10) {
-      setErrorMsg("please enter a valid 10-digit mobile number");
+      setErrorMsg("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
 
     setLoading(true);
-    const res = await sendCustomerOtp(cleanPhone);
-    setLoading(false);
+    try {
+      if (typeof sendCustomerOtp !== "function") {
+        throw new Error("sendCustomerOtp handler is not defined in StoreContext");
+      }
 
-    if (res.success) {
-      setStep(2);
-      setResendCooldown(30);
-      setTimeout(() => {
-        if (otpInputsRef.current[0]) {
-          otpInputsRef.current[0].focus();
-        }
-      }, 100);
-    } else {
-      setErrorMsg(res.message || "failed to dispatch verification code");
+      const res = await sendCustomerOtp(cleanPhone);
+      setLoading(false);
+
+      if (res && (res.success || res.status === "success")) {
+        setStep(2);
+        setResendCooldown(30);
+        setTimeout(() => {
+          if (otpInputsRef.current[0]) {
+            otpInputsRef.current[0].focus();
+          }
+        }, 120);
+      } else {
+        setErrorMsg(
+          sanitizeErrorMessage(
+            res?.message || res?.error,
+            "Failed to send verification code. Please retry."
+          )
+        );
+      }
+    } catch (err) {
+      setLoading(false);
+      setErrorMsg(
+        sanitizeErrorMessage(
+          err,
+          "Network error requesting verification code. Please check your connection."
+        )
+      );
     }
   };
 
@@ -97,6 +134,25 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
     if (char && index < 3) {
       otpInputsRef.current[index + 1]?.focus();
     }
+  };
+
+  const handleOtpPaste = (e) => {
+    e.preventDefault();
+    const pasteData = e.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, 4);
+
+    if (!pasteData) return;
+
+    const updated = ["", "", "", ""];
+    pasteData.split("").forEach((char, idx) => {
+      updated[idx] = char;
+    });
+    setOtpValues(updated);
+
+    const nextIndex = Math.min(pasteData.length, 3);
+    otpInputsRef.current[nextIndex]?.focus();
   };
 
   const handleOtpKeyDown = (index, e) => {
@@ -113,84 +169,105 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
     const enteredOtp = otpValues.join("");
 
     if (enteredOtp.length !== 4) {
-      setErrorMsg("please enter all 4 digits");
+      setErrorMsg("Please enter all 4 digits of your OTP.");
       return;
     }
 
     setLoading(true);
-    const res = await verifyCustomerOtp(
-      cleanPhone,
-      enteredOtp,
-      fullName.trim(),
-    );
+    try {
+      if (typeof verifyCustomerOtp !== "function") {
+        throw new Error("verifyCustomerOtp handler is not defined in StoreContext");
+      }
 
-    if (res.success) {
-      try {
-        await fetch(`${API_BASE_URL}/api/customers/update-profile`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            phone: cleanPhone,
-            full_name: fullName.trim(),
-          }),
-        });
-      } catch (err) {}
+      const res = await verifyCustomerOtp(cleanPhone, enteredOtp, fullName.trim());
 
+      if (res && (res.success || res.status === "success")) {
+        try {
+          await fetch(`${API_BASE_URL}/api/customers/update-profile`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone: cleanPhone,
+              full_name: fullName.trim(),
+            }),
+          });
+        } catch (syncErr) {
+          console.warn("Profile sync notice:", syncErr);
+        }
+
+        setLoading(false);
+        onClose();
+        if (typeof onSuccess === "function") {
+          onSuccess(res.customer || { phone: cleanPhone, full_name: fullName.trim() });
+        }
+      } else {
+        setLoading(false);
+        setErrorMsg(
+          sanitizeErrorMessage(
+            res?.message || res?.error,
+            "Invalid or expired verification code."
+          )
+        );
+      }
+    } catch (err) {
       setLoading(false);
-      onClose();
-      if (onSuccess) onSuccess(res.customer);
-    } else {
-      setLoading(false);
-      setErrorMsg(res.message || "invalid or expired code");
+      setErrorMsg(
+        sanitizeErrorMessage(
+          err,
+          "Failed to verify security code. Please try again."
+        )
+      );
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md">
-      <div className="relative w-full max-w-md bg-white border border-stone-200/80 rounded-3xl shadow-2xl overflow-hidden text-stone-900 transition-all">
-        {/* top accent badge */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-amber-500 via-[#D97706] to-stone-900" />
+    <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 sm:p-6 bg-stone-900/50 backdrop-blur-xs font-sans">
+      <div className="relative w-full max-w-md bg-white border border-stone-200/80 rounded-3xl shadow-2xl overflow-hidden text-stone-900 transition-all animate-in fade-in duration-200">
+        
+        {/* Top Green Brand Accent */}
+        <div className="h-1.5 w-full bg-[#008000]" />
 
-        <div className="p-6 sm:p-8 space-y-6">
-          {/* modal header */}
+        <div className="p-6 sm:p-8 space-y-5">
+          {/* Header */}
           <div className="flex items-start justify-between">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-widest text-[#D97706] uppercase">
-                <Sparkles size={12} />
-                pure organics account
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#008000] uppercase bg-[#E7FFE4] px-2.5 py-0.5 rounded-full border border-[#CAFFC4]">
+                <ShieldCheck size={13} />
+                Valam Verified Account
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
-                {step === 1 ? "quick login or sign up" : "enter security code"}
+              <h3 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight pt-1">
+                {step === 1 ? "Sign In or Register" : "Verify Security Code"}
               </h3>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="p-2 -mr-1 text-stone-400 hover:text-stone-900 rounded-full hover:bg-stone-100 transition-colors cursor-pointer"
+              className="p-2 -mr-1 text-stone-400 hover:text-stone-800 rounded-xl hover:bg-stone-100 transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
           </div>
 
-          <p className="text-xs sm:text-[13px] text-stone-500 leading-relaxed">
+          <p className="text-xs text-stone-500 leading-relaxed font-medium">
             {step === 1
-              ? "enter your contact details below to track orders, save shipping addresses, and complete checkout smoothly."
-              : `we sent a 4-digit verification code to +91 ${phone.slice(-10)}.`}
+              ? "Password-free instant access. Enter your details to track orders, save addresses, and speed through checkout."
+              : `We sent a 4-digit code via SMS to +91 ${phone.replace(/\D/g, "").slice(-10)}.`}
           </p>
 
-          {/* error alert */}
+          {/* Error Message */}
           {errorMsg && (
-            <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5 animate-shake">
-              <AlertCircle size={16} className="shrink-0" />
-              <span>{errorMsg}</span>
+            <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5 animate-in fade-in">
+              <AlertCircle size={16} className="shrink-0 text-rose-600" />
+              <span className="leading-tight">{errorMsg}</span>
             </div>
           )}
 
+          {/* STEP 1: Full Name & Mobile */}
           {step === 1 ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-[11px] font-bold uppercase tracking-wider text-stone-700">
-                  full name
+                  Full Name
                 </label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">
@@ -199,20 +276,20 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
                   <input
                     type="text"
                     required
-                    placeholder="Selva Bharathi"
+                    placeholder="e.g. Selva Bharathi"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-sm font-semibold placeholder:text-stone-400 focus:bg-white focus:border-[#D97706] focus:outline-none transition-all"
+                    className="w-full pl-11 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-xs font-semibold placeholder:text-stone-400 focus:bg-white focus:border-[#008000] focus:outline-hidden transition-all"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
                 <label className="text-[11px] font-bold uppercase tracking-wider text-stone-700">
-                  mobile number
+                  Mobile Number
                 </label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 font-mono font-bold text-xs">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-600 font-mono font-bold text-xs">
                     +91
                   </span>
                   <input
@@ -222,7 +299,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
                     placeholder="98765 43210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full pl-14 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-sm font-mono font-bold placeholder:text-stone-400 focus:bg-white focus:border-[#D97706] focus:outline-none transition-all"
+                    className="w-full pl-14 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-xs font-mono font-bold placeholder:text-stone-400 focus:bg-white focus:border-[#008000] focus:outline-hidden transition-all"
                   />
                 </div>
               </div>
@@ -230,91 +307,110 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 py-3.5 bg-stone-950 hover:bg-[#D97706] text-white font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                className="w-full mt-2 py-3.5 bg-[#008000] hover:bg-[#076D08] text-white font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-[#008000]/25 transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>
                     <Loader2 size={16} className="animate-spin" />
-                    <span>dispatching code...</span>
+                    <span>Sending Code...</span>
                   </>
                 ) : (
                   <>
-                    <span>request code via sms</span>
-                    <Smartphone size={15} />
+                    <span>Send Verification Code</span>
+                    <ArrowRight size={15} />
                   </>
                 )}
               </button>
 
-              <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-stone-400">
-                <ShieldCheck size={14} className="text-emerald-600" />
-                <span>
-                  zero passwords required • verified directly on mobile
+              <div className="pt-1 flex flex-col items-center justify-center gap-1 text-[11px] text-stone-400 font-medium text-center">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck size={14} className="text-[#008000]" />
+                  <span>Zero spam • 100% password-free authentication</span>
+                </div>
+                <span className="text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  🧪 Test Mode: Instant access with OTP 1234
                 </span>
               </div>
             </form>
           ) : (
+            /* STEP 2: 4-Digit OTP Boxes */
             <form onSubmit={handleVerifyOtp} className="space-y-5">
-              {/* modern 4-digit slot inputs */}
-              <div className="flex justify-center gap-3">
-                {otpValues.map((val, idx) => (
+              {/* Test Mode Quick Fill Helper */}
+              <div className="flex items-center justify-between p-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-emerald-900 text-xs shadow-xs">
+                <div className="flex items-center gap-1.5 font-medium">
+                  <span className="text-sm">🧪</span>
+                  <span>Test OTP: <strong className="font-mono text-emerald-800">1234</strong></span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOtpValues(["1", "2", "3", "4"]);
+                    setTimeout(() => otpInputsRef.current[3]?.focus(), 50);
+                  }}
+                  className="px-2.5 py-1 bg-[#008000] hover:bg-[#076D08] text-white font-bold text-[11px] rounded-xl transition-all cursor-pointer shadow-xs"
+                >
+                  Auto-Fill 1234
+                </button>
+              </div>
+
+              <div className="flex justify-center gap-3 py-1">
+                {otpValues.map((digit, idx) => (
                   <input
                     key={idx}
                     ref={(el) => (otpInputsRef.current[idx] = el)}
                     type="text"
                     inputMode="numeric"
                     maxLength={1}
-                    value={val}
+                    value={digit}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                    className="w-14 h-14 sm:w-16 sm:h-16 text-center text-xl font-mono font-black rounded-2xl bg-stone-50 border-2 border-stone-200 focus:border-[#D97706] focus:bg-white focus:outline-none transition-all text-stone-900 shadow-inner"
+                    onPaste={handleOtpPaste}
+                    className="w-13 h-14 text-center text-xl font-mono font-black bg-stone-50 border-2 border-stone-200 rounded-2xl focus:bg-white focus:border-[#008000] focus:outline-hidden transition-all"
                   />
                 ))}
               </div>
 
-              <button
-                type="submit"
-                disabled={loading || otpValues.join("").length < 4}
-                className="w-full py-3.5 bg-[#D97706] hover:bg-amber-600 text-stone-950 font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-50"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" />
-                    <span>verifying code...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>verify & proceed</span>
-                    <ArrowRight size={15} />
-                  </>
-                )}
-              </button>
-
-              <div className="flex items-center justify-between text-xs pt-1 px-1">
+              <div className="flex items-center justify-between text-xs">
                 <button
                   type="button"
-                  onClick={() => {
-                    setStep(1);
-                    setOtpValues(["", "", "", ""]);
-                  }}
-                  className="text-stone-500 hover:text-stone-900 font-bold underline cursor-pointer"
+                  onClick={() => setStep(1)}
+                  className="font-bold text-stone-500 hover:text-stone-800 transition-colors cursor-pointer"
                 >
-                  edit mobile number
+                  ← Change Number
                 </button>
 
                 {resendCooldown > 0 ? (
-                  <span className="text-stone-400 font-mono text-[11px]">
-                    resend in {resendCooldown}s
+                  <span className="text-stone-400 font-mono font-medium">
+                    Resend in {resendCooldown}s
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={handleSendOtp}
-                    className="text-[#D97706] hover:underline font-bold cursor-pointer"
+                    className="font-bold text-[#008000] hover:underline cursor-pointer"
                   >
-                    resend code
+                    Resend Code
                   </button>
                 )}
               </div>
+
+              <button
+                type="submit"
+                disabled={loading || otpValues.join("").length !== 4}
+                className="w-full py-3.5 bg-[#008000] hover:bg-[#076D08] text-white font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-[#008000]/25 transition-all cursor-pointer disabled:opacity-50"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" />
+                    <span>Verifying Code...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Confirm & Continue</span>
+                    <CheckCircle2 size={16} />
+                  </>
+                )}
+              </button>
             </form>
           )}
         </div>

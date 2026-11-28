@@ -1,77 +1,129 @@
-import React from "react";
-import HeroSection from "../../components/HeroSection";
-import TrustBadgeMarquee from "../../components/TrustBadgeMarquee";
-import ShopByCategory from "../../components/ShopByCategory";
-import DietPreferences from "../../components/DietPreference";
-import GiftingAndLists from "../../components/GiftingAndLists";
-import CustomerTestimonials from "../../components/CustomerTestimonials";
-import MillHeritage from "../../components/MillHeritage";
-import AlsoAvailableOn from "../../components/AlsoAvailableOn";
-import PurityManifesto from "../../components/PurityManifesto";
+import { motion } from "framer-motion";
+import FestiveAndHero from "../../components/FestiveAndHero";
+import ShopOurBestSellers from "../../components/ShopOurBestSellers";
 import FeaturedHarvests from "../../components/FeaturedHarvests";
+import GiftingAndLists from "../../components/GiftingAndLists";
+import DietPreferences from "../../components/DietPreference";
+import AlsoAvailableOn from "../../components/AlsoAvailableOn";
+import MillHeritage from "../../components/MillHeritage";
 import NilaAssistantCallout from "../../components/NilaAssistantCallout";
-import FestiveFlashBanner from "../../components/FestiveFlashBanner";
-import { Tag } from "lucide-react";
+import CustomerTestimonials from "../../components/CustomerTestimonials";
+import ErrorBoundary from "../../components/ErrorBoundary";
 import { useStore } from "../../context/storecontext";
 
+const sectionVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 export default function Home() {
-  const { products, announcements } = useStore();
+  const { products } = useStore();
   const featuredProducts = (products || []).slice(0, 3);
 
-  const bannerText =
-    announcements?.bannerText ||
-    "Direct Cold-Pressed Harvests Dispatched Daily • 100% Mara Chekku";
-  const couponCode = announcements?.couponCode || "HARVEST10";
-
   return (
-    <div className="w-full min-h-screen bg-[#FAF9F5] text-stone-900 font-sans overflow-x-hidden selection:bg-[#D97706] selection:text-white">
-      {/* 0. FESTIVE FLASH BANNER & HERO SECTION (ZERO GAP ATTACHED) */}
-      <div className="w-full m-0 p-0 leading-none">
-        <FestiveFlashBanner />
-        <div className="-mt-px">
-          <HeroSection />
-        </div>
-      </div>
+    <div className="w-full min-h-screen bg-[var(--color-canvas)] text-[var(--color-primary-dark)] font-body overflow-x-clip selection:bg-[var(--color-primary)] selection:text-white">
+      {/* 3. HERO SECTION */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        <FestiveAndHero />
+      </motion.div>
 
-      {/* 2. TRUST BADGE MARQUEE */}
-      <TrustBadgeMarquee />
+      {/* 4. OUR BEST SELLERS */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full bg-[var(--color-canvas)] py-8 sm:py-12"
+      >
+        <ShopOurBestSellers />
+      </motion.section>
 
-      {/* 3. CATEGORY HUBS */}
-      <ShopByCategory />
+      {/* 5. FEATURED FARM HARVESTS */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full bg-[var(--color-canvas)] py-8 sm:py-12"
+      >
+        <FeaturedHarvests products={featuredProducts} />
+      </motion.section>
 
-      {/* 4. MILL HERITAGE & PLATFORMS */}
-      <MillHeritage />
-      <AlsoAvailableOn />
+      {/* 6. GIFTING SECTION (VALUE ADDED COMBO) */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full bg-[var(--color-surface)] py-8 sm:py-12 border-y border-stone-200"
+      >
+        <ErrorBoundary fallback={<div className="text-center py-12 text-sm text-stone-500">Combos & Gifting will appear here once loaded.</div>}>
+          <GiftingAndLists />
+        </ErrorBoundary>
+      </motion.section>
 
-      {/* 5. DIET & DAILY HEALTH PREFERENCES */}
-      <div className="w-full">
+      {/* 7. DIET CONCERN */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full py-8 sm:py-12 bg-[var(--color-canvas)]"
+      >
         <DietPreferences />
-      </div>
+      </motion.section>
 
-      {/* 6. OUR MILL QUALITY STANDARDS */}
-      <div className="w-full">
-        <PurityManifesto />
-      </div>
+      {/* 8. ALSO AVAILABLE ON SECTION */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full bg-[var(--color-surface)] py-8 sm:py-12 border-y border-stone-200"
+      >
+        <AlsoAvailableOn />
+      </motion.section>
 
-      {/* 7. ESSENTIAL LISTS & GIFTING BOX */}
-      <div className="w-full">
-        <GiftingAndLists />
-      </div>
+      {/* 9. MILL HERITAGE */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full bg-[var(--color-canvas)] py-8 sm:py-12"
+      >
+        <MillHeritage />
+      </motion.section>
 
-      {/* 8. FEATURED HARVESTS */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <FeaturedHarvests featuredProducts={featuredProducts} />
-      </section>
-
-      {/* 9. NILA ASSISTANT CALLOUT */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      {/* 10. NILA CALL OUT */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full bg-[var(--color-surface)] py-8 sm:py-12 border-y border-stone-200"
+      >
         <NilaAssistantCallout />
-      </section>
+      </motion.section>
 
-      {/* 10. CUSTOMER TESTIMONIALS */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pb-12">
+      {/* 11. CUSTOMERS TESTIMONIAL */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        variants={sectionVariants}
+        className="w-full bg-[var(--color-canvas)] py-8 sm:py-12"
+      >
         <CustomerTestimonials />
-      </section>
+      </motion.section>
     </div>
   );
 }

@@ -1,13 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { X, Check, Loader2, ArrowRight, Sparkles } from "lucide-react";
 import { useStore } from "../context/storecontext";
-import { API_BASE_URL as CONFIG_URL } from "../config/api";
+import { API_BASE_URL as BASE_URL } from "../config/api";
 import { resolveImageUrl } from "../utils/resolveImage";
-
-const BASE_URL =
-  typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : CONFIG_URL || "https://pure-organics1.onrender.com";
 
 export default function DiscountModal({
   isOpen: externalIsOpen,

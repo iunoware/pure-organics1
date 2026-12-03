@@ -19,11 +19,12 @@ import {
   Menu,
 } from "lucide-react";
 import { useStore } from "../../context/storecontext";
+import { API_BASE_URL } from "../../config/api";
 
-const API_BASE_URL =
-  typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : "https://pure-organics1.onrender.com";
+
+
+
+
 
 const PRODUCT_CATEGORIES = [
   "Cold-Pressed Oils",

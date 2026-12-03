@@ -46,14 +46,13 @@ const allowedOrigins = [
   "http://localhost:3000",
   "http://127.0.0.1:3000",
   "http://localhost:5000",
-  "https://pure-organics1.onrender.com",
 ];
 
 app.use(
   cors({
     origin: (origin, callback) => {
       // Allow non-browser requests (like curl, mobile, server-to-server) or matching origins
-      if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".onrender.com")) {
+      if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
         callback(null, true); // Permissive fallback to never break valid checkout clients
@@ -436,23 +435,93 @@ const ensureColumn = (tableName, columnName, columnDef) => {
   );
 };
 
-// 1. Ensure products table columns & types
-db.query("ALTER TABLE products MODIFY COLUMN image LONGTEXT", (err) => {
-  if (err) console.warn("Notice altering products.image to LONGTEXT:", err.message);
-});
-db.query("ALTER TABLE products MODIFY COLUMN price DECIMAL(10,2) DEFAULT 0.00", (err) => {
-  if (err) console.warn("Notice altering products.price default:", err.message);
-});
-db.query("ALTER TABLE products MODIFY COLUMN unit VARCHAR(50) DEFAULT ''", (err) => {
-  if (err) console.warn("Notice altering products.unit default:", err.message);
-});
-db.query("ALTER TABLE products MODIFY COLUMN description TEXT NULL", (err) => {
-  if (err) console.warn("Notice altering products.description:", err.message);
-});
-ensureColumn("products", "brand", "VARCHAR(100) DEFAULT 'Pure Organics'");
-ensureColumn("products", "video_url", "LONGTEXT DEFAULT NULL");
-ensureColumn("products", "is_cod_allowed", "TINYINT(1) DEFAULT 1");
-ensureColumn("products", "status", "VARCHAR(50) DEFAULT 'ACTIVE'");
+// 0. Ensure core tables (products, orders, users) exist on fresh databases
+db.query(
+  `CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    role VARCHAR(50) NOT NULL DEFAULT 'SUPER_ADMIN',
+    badge VARCHAR(100) NOT NULL DEFAULT 'Role: SUPER_ADMIN',
+    phone VARCHAR(20) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  (err) => {
+    if (err) console.warn("Users table init notice:", err.message);
+    else {
+      ensureColumn("users", "phone", "VARCHAR(20) DEFAULT NULL");
+    }
+  }
+);
+
+db.query(
+  `CREATE TABLE IF NOT EXISTS orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tracking_id VARCHAR(50) NOT NULL UNIQUE,
+    customer_name VARCHAR(100) NOT NULL,
+    customer_phone VARCHAR(20) NOT NULL,
+    customer_address TEXT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    subtotal DECIMAL(10,2) DEFAULT 0.00,
+    discount_applied DECIMAL(10,2) DEFAULT 0.00,
+    payment_method VARCHAR(100) DEFAULT 'Cash on Delivery',
+    payment_ref VARCHAR(255) DEFAULT NULL,
+    status ENUM('Placed','Packed','Shipped','Delivered','Cancelled','Dispatched') DEFAULT 'Placed',
+    dispatch_note TEXT,
+    district VARCHAR(100) DEFAULT NULL,
+    delivery_partner VARCHAR(100) DEFAULT 'ST Courier Express',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  (err) => {
+    if (err) console.warn("Orders table init notice:", err.message);
+  }
+);
+
+// 1. Ensure products table exists, then run column migrations
+db.query(
+  `CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    brand VARCHAR(100) DEFAULT 'Pure Organics',
+    price DECIMAL(10,2) DEFAULT 0.00,
+    unit VARCHAR(50) DEFAULT '',
+    rating DECIMAL(2,1) DEFAULT 4.5,
+    image LONGTEXT DEFAULT NULL,
+    image_scale DECIMAL(3,2) DEFAULT 1.00,
+    video_url LONGTEXT DEFAULT NULL,
+    description TEXT NULL,
+    is_cod_allowed TINYINT(1) DEFAULT 1,
+    delivery_schedule VARCHAR(50) DEFAULT 'standard',
+    status VARCHAR(50) DEFAULT 'ACTIVE',
+    in_stock TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  (prodErr) => {
+    if (prodErr) {
+      console.warn("Products table init notice:", prodErr.message);
+      return;
+    }
+    db.query("ALTER TABLE products MODIFY COLUMN image LONGTEXT", (err) => {
+      if (err) console.warn("Notice altering products.image to LONGTEXT:", err.message);
+    });
+    db.query("ALTER TABLE products MODIFY COLUMN price DECIMAL(10,2) DEFAULT 0.00", (err) => {
+      if (err) console.warn("Notice altering products.price default:", err.message);
+    });
+    db.query("ALTER TABLE products MODIFY COLUMN unit VARCHAR(50) DEFAULT ''", (err) => {
+      if (err) console.warn("Notice altering products.unit default:", err.message);
+    });
+    db.query("ALTER TABLE products MODIFY COLUMN description TEXT NULL", (err) => {
+      if (err) console.warn("Notice altering products.description:", err.message);
+    });
+    ensureColumn("products", "brand", "VARCHAR(100) DEFAULT 'Pure Organics'");
+    ensureColumn("products", "image_scale", "DECIMAL(3,2) DEFAULT 1.00");
+    ensureColumn("products", "video_url", "LONGTEXT DEFAULT NULL");
+    ensureColumn("products", "is_cod_allowed", "TINYINT(1) DEFAULT 1");
+    ensureColumn("products", "status", "VARCHAR(50) DEFAULT 'ACTIVE'");
+  }
+);
 
 // Ensure inventory columns exist
 ensureColumn("inventory", "strike_price", "DECIMAL(10,2) DEFAULT NULL");

@@ -212,7 +212,7 @@ export async function uploadMediaAsset(file, namePrefix = "media", preset = OPTI
   const safePrefix = String(namePrefix || "media").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 30);
 
   // Send to backend dedicated media upload endpoint
-  const baseUrl = API_BASE_URL || "http://localhost:5000";
+  const baseUrl = API_BASE_URL;
   const res = await fetch(`${baseUrl}/api/upload`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

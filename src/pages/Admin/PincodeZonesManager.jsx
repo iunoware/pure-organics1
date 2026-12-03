@@ -25,13 +25,7 @@ import {
   Layers,
   ArrowRight,
 } from "lucide-react";
-
-const API_BASE =
-  typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) ||
-      (typeof process !== "undefined" && process?.env?.REACT_APP_API_URL) ||
-      "https://pure-organics1.onrender.com";
+import { API_BASE_URL as API_BASE } from "../../config/api";
 
 export default function PincodeZonesManager({ showToast = () => {} }) {
   // -------------------------------------------------------------

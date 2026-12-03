@@ -24,11 +24,7 @@ import { useStore } from "../../context/storecontext";
 import TrackingStepper from "../../components/TrackingStepper";
 import PincodeChecker from "../../components/PincodeChecker";
 import PhoneAuthModal from "../../components/PhoneAuthModal";
-
-const API_BASE_URL =
-  typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : "https://pure-organics1.onrender.com";
+import { API_BASE_URL } from "../../config/api";
 
 export default function Cart({ isOpen, onClose }) {
   const {

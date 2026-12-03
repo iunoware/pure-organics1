@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { useStore } from "../../../context/storecontext";
 import PermissionGuard from "../../../components/PermissionGuard";
+import { API_BASE_URL } from "../../../config/api";
 
 // Complete 38 Tamil Nadu Districts
 const ALL_TN_DISTRICTS = [
@@ -139,11 +140,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
   const checkShiprocketConnection = async () => {
     setCheckingShiprocket(true);
     try {
-      const apiBase =
-        typeof window !== "undefined" && window.location.hostname === "localhost"
-          ? "http://localhost:5000"
-          : "";
-      const res = await fetch(`${apiBase}/api/shiprocket/status`);
+      const res = await fetch(`${API_BASE_URL}/api/shiprocket/status`);
       const data = await res.json();
       setShiprocketStatus(data);
       if (data.connected) {
@@ -166,11 +163,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
     setSyncingShiprocket(true);
     setShiprocketNotice("");
     try {
-      const apiBase =
-        typeof window !== "undefined" && window.location.hostname === "localhost"
-          ? "http://localhost:5000"
-          : "";
-      const res = await fetch(`${apiBase}/api/shiprocket/create-order`, {
+      const res = await fetch(`${API_BASE_URL}/api/shiprocket/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ order_id: order.id }),

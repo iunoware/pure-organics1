@@ -52,11 +52,7 @@ import LogisticsView from "./views/LogisticsView";
 import NilaAiView from "./views/NilaAiView";
 import SettingsView from "./views/SettingsView";
 import DiscountsOffersView from "./views/DiscountsOffersView";
-
-const API_BASE =
-  typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : "";
+import { API_BASE_URL as API_BASE } from "../../config/api";
 
 // ── EXACT 11 HEADINGS AND SUB-HEADINGS HIERARCHY (NO NUMBERS) ────────
 const NAV_CONFIG = [

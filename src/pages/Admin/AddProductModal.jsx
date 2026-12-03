@@ -2,6 +2,7 @@ import { uploadMediaAsset, OPTIMIZER_PRESETS } from "../../utils/mediaOptimizer"
 import { resolveImageUrl } from "../../utils/resolveImage";
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api";
 import {
   X,
   Plus,
@@ -11,7 +12,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = `${API_BASE_URL}/api`;
 
 export default function AddProductModal({ isOpen, onClose, onProductCreated }) {
   const [formData, setFormData] = useState({

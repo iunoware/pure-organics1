@@ -11,13 +11,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useStore } from "../context/storecontext";
-
-const API_BASE_URL =
-  typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) ||
-      (typeof process !== "undefined" && process?.env?.REACT_APP_API_URL) ||
-      "https://pure-organics1.onrender.com";
+import { API_BASE_URL } from "../config/api";
 
 const sanitizeErrorMessage = (error, defaultMsg = "An error occurred") => {
   if (!error) return defaultMsg;

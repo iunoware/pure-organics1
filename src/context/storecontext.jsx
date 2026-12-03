@@ -25,6 +25,7 @@ import {
   normalizeCategory,
   normalizeSubcategory,
 } from "../data/catalogTaxonomy";
+import { API_BASE_URL } from "../config/api";
 
 const DEFAULT_CATEGORIES = [
   { id: 1, name: "Wood-Pressed Oils", batch_count: "Fresh Batch", item_count: "2 Subcategories" },
@@ -172,13 +173,6 @@ export const DEFAULT_ROLE_PERMISSIONS_MAP = {
     "logistics.view", "logistics.assign", "logistics.pincodes", "logistics.ndr_rto"
   ],
 };
-
-const API_BASE_URL =
-  typeof window !== "undefined" && window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) ||
-      (typeof process !== "undefined" && process?.env?.REACT_APP_API_URL) ||
-      "https://pure-organics1.onrender.com";
 
 export const StoreProvider = ({ children }) => {
   // 1. ADMIN AUTHENTICATION & MULTI-ROLE GOVERNANCE

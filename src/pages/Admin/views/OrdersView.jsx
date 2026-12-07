@@ -34,11 +34,40 @@ import {
   DollarSign,
   Building2,
   ChevronRight,
+  ChevronUp,
   TrendingUp,
 } from "lucide-react";
 import { useStore } from "../../../context/storecontext";
 import PermissionGuard from "../../../components/PermissionGuard";
 import { API_BASE_URL } from "../../../config/api";
+
+const toLocalDateKey = (dateInput) => {
+  if (!dateInput) return "";
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  if (Number.isNaN(d.getTime())) return "";
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+const getOrderDateObj = (order) => {
+  const raw =
+    order?.created_at ||
+    order?.order_date ||
+    order?.createdAt ||
+    order?.date ||
+    order?.timestamp;
+  if (!raw) return null;
+  const d = new Date(raw);
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+
+const shiftLocalDateKey = (daysOffset) => {
+  const d = new Date();
+  d.setDate(d.getDate() + daysOffset);
+  return toLocalDateKey(d);
+};
 
 // Complete 38 Tamil Nadu Districts
 const ALL_TN_DISTRICTS = [
@@ -124,7 +153,56 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
   const [districtDropdownOpen, setDistrictDropdownOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedPartnerFilter, setSelectedPartnerFilter] = useState("all");
+  const [paymentFilter, setPaymentFilter] = useState("all"); // "all" | "cod" | "online"
+  const [datePreset, setDatePreset] = useState("all"); // "all" | "today" | "yesterday" | "7days" | "month" | "custom"
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showTodayOrdersPanel, setShowTodayOrdersPanel] = useState(true);
+
+  const handleApplyDatePreset = (preset) => {
+    setDatePreset(preset);
+    const today = toLocalDateKey(new Date());
+    if (preset === "all") {
+      setDateFrom("");
+      setDateTo("");
+    } else if (preset === "today") {
+      setDateFrom(today);
+      setDateTo(today);
+    } else if (preset === "yesterday") {
+      const yKey = shiftLocalDateKey(-1);
+      setDateFrom(yKey);
+      setDateTo(yKey);
+    } else if (preset === "7days") {
+      setDateFrom(shiftLocalDateKey(-6));
+      setDateTo(today);
+    } else if (preset === "month") {
+      const now = new Date();
+      setDateFrom(toLocalDateKey(new Date(now.getFullYear(), now.getMonth(), 1)));
+      setDateTo(today);
+    }
+  };
+
+  const handleDateFromChange = (val) => {
+    setDateFrom(val);
+    setDatePreset(val || dateTo ? "custom" : "all");
+  };
+
+  const handleDateToChange = (val) => {
+    setDateTo(val);
+    setDatePreset(dateFrom || val ? "custom" : "all");
+  };
+
+  const handleClearAllFilters = () => {
+    setStatusFilter("all");
+    setSelectedDistrict("All Districts");
+    setSelectedPartnerFilter("all");
+    setPaymentFilter("all");
+    setDatePreset("all");
+    setDateFrom("");
+    setDateTo("");
+    setSearchQuery("");
+  };
 
   // Modals state
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -277,7 +355,47 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
     return list;
   }, [districtSearchQuery, districtViewFilter, allDistrictsData]);
 
-  // Filtered orders list based on segment, status, district, partner, search query
+  const todayDateKey = toLocalDateKey(new Date());
+
+  // Dynamic Today's Orders (computed live from real orders, never hardcoded)
+  const todaysOrders = useMemo(() => {
+    return orders.filter((order) => {
+      const d = getOrderDateObj(order);
+      return d ? toLocalDateKey(d) === todayDateKey : false;
+    });
+  }, [orders, todayDateKey]);
+
+  const todaysStats = useMemo(() => {
+    const totalRevenue = todaysOrders.reduce(
+      (sum, o) => sum + Number(o.total_amount || o.subtotal || 0),
+      0
+    );
+    const codCount = todaysOrders.filter((o) => {
+      const pm = (o.payment_method || "").toLowerCase();
+      return pm.includes("cod") || pm.includes("cash");
+    }).length;
+    const activeCount = todaysOrders.filter((o) => {
+      const st = (o.status || "placed").toLowerCase();
+      return st !== "delivered" && st !== "cancelled";
+    }).length;
+    return {
+      count: todaysOrders.length,
+      totalRevenue,
+      codCount,
+      activeCount,
+    };
+  }, [todaysOrders]);
+
+  const hasActiveFilters =
+    statusFilter !== "all" ||
+    selectedDistrict !== "All Districts" ||
+    selectedPartnerFilter !== "all" ||
+    paymentFilter !== "all" ||
+    Boolean(dateFrom) ||
+    Boolean(dateTo) ||
+    Boolean(searchQuery.trim());
+
+  // Filtered orders list based on segment, status, district, partner, payment, date-wise, and ID/search query
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const isCod =
@@ -287,10 +405,15 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
       // Sub-segmentation
       if (orderSegment === "cod" && !isCod) return false;
 
+      // Payment filter
+      if (paymentFilter === "cod" && !isCod) return false;
+      if (paymentFilter === "online" && isCod) return false;
+
       // Status filter
       if (statusFilter !== "all") {
-        const orderStatus = (order.status || "placed").toLowerCase();
-        if (orderStatus !== statusFilter.toLowerCase()) return false;
+        const rawStatus = (order.status || "placed").toLowerCase();
+        const normalizedStatus = rawStatus === "order confirmed" ? "placed" : rawStatus;
+        if (normalizedStatus !== statusFilter.toLowerCase()) return false;
       }
 
       // District filter
@@ -305,22 +428,52 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
         if (partner !== selectedPartnerFilter.toLowerCase()) return false;
       }
 
-      // Search Query
+      // Date-wise filter
+      if (dateFrom || dateTo) {
+        const orderDateObj = getOrderDateObj(order);
+        if (!orderDateObj) return false;
+        const orderDateKey = toLocalDateKey(orderDateObj);
+        if (dateFrom && orderDateKey < dateFrom) return false;
+        if (dateTo && orderDateKey > dateTo) return false;
+      }
+
+      // Search Query (Order ID, Tracking ID, ORG-ID, customer name, phone, district)
       if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
+        const rawQ = searchQuery.trim().toLowerCase();
+        const q = rawQ.startsWith("#") ? rawQ.slice(1) : rawQ;
         const id = String(order.id || "").toLowerCase();
-        const trk = String(order.tracking_id || order.trackingId || "").toLowerCase();
+        const rawId = String(order.raw_id || "").toLowerCase();
+        const trk = String(order.tracking_id || order.trackingId || `org-${order.id || ""}`).toLowerCase();
+        const fallbackOrg = `org-${id}`;
         const name = String(order.customer_name || order.shipping_address?.full_name || "").toLowerCase();
         const phone = String(order.customer_phone || order.shipping_address?.phone || "").toLowerCase();
         const dist = String(order.district || order.shipping_address?.district || order.customer_address || "").toLowerCase();
-        if (!id.includes(q) && !trk.includes(q) && !name.includes(q) && !phone.includes(q) && !dist.includes(q)) {
+        if (
+          !id.includes(q) &&
+          !rawId.includes(q) &&
+          !trk.includes(q) &&
+          !fallbackOrg.includes(q) &&
+          !name.includes(q) &&
+          !phone.includes(q) &&
+          !dist.includes(q)
+        ) {
           return false;
         }
       }
 
       return true;
     });
-  }, [orders, orderSegment, statusFilter, selectedDistrict, selectedPartnerFilter, searchQuery]);
+  }, [
+    orders,
+    orderSegment,
+    paymentFilter,
+    statusFilter,
+    selectedDistrict,
+    selectedPartnerFilter,
+    dateFrom,
+    dateTo,
+    searchQuery,
+  ]);
 
   // Grouped orders by district for "district wise orders"
   const districtWiseGroups = useMemo(() => {
@@ -1066,38 +1219,368 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
             </div>
           )}
 
-          {/* Status Filter & Global Search Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-stone-200 shadow-xs">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-              {ORDER_STATUSES.map((st) => {
-                const isCurrent = statusFilter === st.id;
-                const IconComponent = st.icon;
-                return (
+          {/* ─────────────────────────────────────────────────────────────
+              TODAY'S ORDERS LIVE SPACE (BEFORE ALL STATUSES - NO HARDCODED DATA)
+          ───────────────────────────────────────────────────────────── */}
+          <div className="bg-white p-4 sm:p-5 rounded-3xl border border-stone-200 shadow-xs space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA] flex items-center justify-center shrink-0">
+                  <Calendar className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-sm sm:text-base font-extrabold text-stone-900">
+                      Today&apos;s Orders
+                    </h3>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200">
+                      {new Date().toLocaleDateString("en-IN", {
+                        weekday: "short",
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
+                    <span
+                      className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full ${
+                        todaysStats.count > 0
+                          ? "bg-[#409715] text-white"
+                          : "bg-stone-100 text-stone-500 border border-stone-200"
+                      }`}
+                    >
+                      {todaysStats.count} {todaysStats.count === 1 ? "Order" : "Orders"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    Live orders placed today appear here automatically — ready for real-time order testing
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-stone-50 border border-stone-200 text-xs">
+                  <span className="text-stone-500 font-medium">Revenue:</span>
+                  <span className="font-mono font-extrabold text-[#409715]">
+                    ₹{todaysStats.totalRevenue.toLocaleString("en-IN")}
+                  </span>
+                  <span className="text-stone-300">|</span>
+                  <span className="text-stone-500 font-medium">COD:</span>
+                  <span className="font-mono font-bold text-stone-800">{todaysStats.codCount}</span>
+                  <span className="text-stone-300">|</span>
+                  <span className="text-stone-500 font-medium">Active:</span>
+                  <span className="font-mono font-bold text-stone-800">{todaysStats.activeCount}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleApplyDatePreset(datePreset === "today" ? "all" : "today")
+                  }
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
+                    datePreset === "today"
+                      ? "bg-[#409715] text-white border-[#409715] shadow-2xs"
+                      : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                  }`}
+                  title="Filter main table to show only today's orders"
+                >
+                  <Filter className="w-3.5 h-3.5" />
+                  <span>{datePreset === "today" ? "Showing Today in Table" : "Filter Table: Today"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    fetchOrders?.();
+                    showToast?.("Checked for new orders placed today.");
+                  }}
+                  className="p-2 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
+                  title="Refresh Today's Orders"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowTodayOrdersPanel((prev) => !prev)}
+                  className="p-2 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
+                  title={showTodayOrdersPanel ? "Collapse Today's Orders" : "Expand Today's Orders"}
+                >
+                  {showTodayOrdersPanel ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {showTodayOrdersPanel && (
+              todaysOrders.length === 0 ? (
+                <div className="border-2 border-dashed border-stone-200 rounded-2xl p-6 text-center bg-stone-50/60">
+                  <Clock className="w-8 h-8 mx-auto mb-2 text-stone-300" />
+                  <p className="text-xs sm:text-sm font-bold text-stone-700">
+                    No orders placed today yet
+                  </p>
+                  <p className="text-[11px] text-stone-500 mt-1 max-w-md mx-auto">
+                    This space is reserved for live orders placed today. Place a test order from the storefront and it will show up right here automatically.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 max-h-80 overflow-y-auto pr-1">
+                  {todaysOrders.map((order, idx) => {
+                    const orderId = order.id;
+                    const trackingId = order.tracking_id || `ORG-${orderId}`;
+                    const customerName =
+                      order.customer_name || order.shipping_address?.full_name || "Valued Patron";
+                    const phone =
+                      order.customer_phone || order.shipping_address?.phone || "N/A";
+                    const district =
+                      order.district || order.shipping_address?.district || "Tamil Nadu";
+                    const paymentMethod = order.payment_method || "Cash on Delivery";
+                    const isCod =
+                      paymentMethod.toLowerCase().includes("cod") ||
+                      paymentMethod.toLowerCase().includes("cash");
+                    const totalAmount = Number(order.total_amount || order.subtotal || 0);
+                    const statusLabel = order.status || "Placed";
+                    const orderDateObj = getOrderDateObj(order);
+                    const timeStr = orderDateObj
+                      ? orderDateObj.toLocaleTimeString("en-IN", {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
+                      : "";
+
+                    return (
+                      <div
+                        key={`today-order-${orderId || "oid"}-${trackingId}-${idx}`}
+                        className="p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70 hover:bg-white hover:border-[#409715]/50 transition-all flex flex-col justify-between gap-2.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="font-mono font-extrabold text-xs text-[#409715]">
+                                {trackingId}
+                              </span>
+                              {orderId && String(orderId) !== String(trackingId) && (
+                                <span className="text-[10px] font-mono text-stone-400">
+                                  #{orderId}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs font-bold text-stone-900 mt-0.5">
+                              {customerName}
+                            </p>
+                            <p className="text-[11px] text-stone-500 flex items-center gap-1">
+                              <Phone className="w-3 h-3 text-stone-400" />
+                              {phone}
+                              {timeStr && (
+                                <span className="text-stone-400 ml-1">• {timeStr}</span>
+                              )}
+                            </p>
+                          </div>
+
+                          <div className="text-right shrink-0">
+                            <p className="font-mono font-black text-sm text-stone-900">
+                              ₹{totalAmount.toLocaleString("en-IN")}
+                            </p>
+                            <span
+                              className={`inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
+                                statusLabel.toLowerCase() === "delivered"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : statusLabel.toLowerCase() === "cancelled"
+                                  ? "bg-rose-100 text-rose-800"
+                                  : "bg-amber-100 text-amber-800"
+                              }`}
+                            >
+                              {statusLabel}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/80">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold text-[10px] border border-emerald-200">
+                              <MapPin className="w-2.5 h-2.5" />
+                              {district}
+                            </span>
+                            <span
+                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                isCod
+                                  ? "bg-amber-100 text-amber-800"
+                                  : "bg-blue-100 text-blue-800"
+                              }`}
+                            >
+                              {isCod ? "COD" : "Online"}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setSearchQuery(String(trackingId || orderId))}
+                              title="Find this order in the table below"
+                              className="px-2 py-1 rounded-lg bg-white border border-stone-200 text-[10px] font-bold text-stone-700 hover:border-stone-400 cursor-pointer"
+                            >
+                              Locate
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenWhatsApp(order)}
+                              title="Send WhatsApp Notification"
+                              className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-200 transition-colors cursor-pointer"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedOrder(order);
+                                setDetailsModalOpen(true);
+                              }}
+                              title="View Order Details"
+                              className="p-1.5 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-900 hover:text-white transition-colors cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )
+            )}
+          </div>
+
+          {/* ─────────────────────────────────────────────────────────────
+              ORDER STATUS, DATE-WISE & ID FILTER SECTION
+          ───────────────────────────────────────────────────────────── */}
+          <div className="bg-white p-4 rounded-3xl border border-stone-200 shadow-xs space-y-4">
+            {/* Status Filter & Order ID / Keyword Search */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                {ORDER_STATUSES.map((st) => {
+                  const isCurrent = statusFilter === st.id;
+                  const IconComponent = st.icon;
+                  return (
+                    <button
+                      key={st.id}
+                      onClick={() => setStatusFilter(st.id)}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                        isCurrent
+                          ? "bg-stone-900 text-white shadow-2xs"
+                          : "bg-stone-50 text-stone-600 hover:bg-stone-100 border border-stone-200"
+                      }`}
+                    >
+                      <IconComponent className="w-3.5 h-3.5" />
+                      <span>{st.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative w-full md:w-96">
+                <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Search by Order ID (PO-..., ORG-...), Tracking ID, name, phone..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-9 pr-8 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715] focus:bg-white transition-all"
+                />
+                {searchQuery && (
                   <button
-                    key={st.id}
-                    onClick={() => setStatusFilter(st.id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                      isCurrent
-                        ? "bg-stone-900 text-white shadow-2xs"
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    title="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                  >
+                    <XCircle className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Date-Wise & Payment Filter Bar */}
+            <div className="pt-3 border-t border-stone-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-stone-700 mr-1">
+                  <Filter className="w-3.5 h-3.5 text-[#409715]" />
+                  <span>Date-Wise Filter:</span>
+                </div>
+
+                {[
+                  { id: "all", label: "All Dates" },
+                  { id: "today", label: "Today" },
+                  { id: "yesterday", label: "Yesterday" },
+                  { id: "7days", label: "Last 7 Days" },
+                  { id: "month", label: "This Month" },
+                ].map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => handleApplyDatePreset(preset.id)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      datePreset === preset.id
+                        ? "bg-[#409715] text-white shadow-2xs"
                         : "bg-stone-50 text-stone-600 hover:bg-stone-100 border border-stone-200"
                     }`}
                   >
-                    <IconComponent className="w-3.5 h-3.5" />
-                    <span>{st.label}</span>
+                    {preset.label}
                   </button>
-                );
-              })}
-            </div>
+                ))}
+              </div>
 
-            <div className="relative w-full md:w-80">
-              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search by ID, name, phone, district..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
-              />
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex items-center gap-1.5 bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-1">
+                  <span className="text-[11px] font-bold text-stone-500">From:</span>
+                  <input
+                    type="date"
+                    value={dateFrom}
+                    onChange={(e) => handleDateFromChange(e.target.value)}
+                    className="bg-transparent text-xs font-bold text-stone-800 focus:outline-none cursor-pointer"
+                    aria-label="Filter orders from date"
+                  />
+                </div>
+
+                <div className="flex items-center gap-1.5 bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-1">
+                  <span className="text-[11px] font-bold text-stone-500">To:</span>
+                  <input
+                    type="date"
+                    value={dateTo}
+                    onChange={(e) => handleDateToChange(e.target.value)}
+                    className="bg-transparent text-xs font-bold text-stone-800 focus:outline-none cursor-pointer"
+                    aria-label="Filter orders to date"
+                  />
+                </div>
+
+                <select
+                  value={paymentFilter}
+                  onChange={(e) => setPaymentFilter(e.target.value)}
+                  className="px-3 py-1.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-700 focus:outline-none focus:border-[#409715] cursor-pointer"
+                  aria-label="Filter by payment method"
+                >
+                  <option value="all">All Payments</option>
+                  <option value="cod">COD Only</option>
+                  <option value="online">Online Paid</option>
+                </select>
+
+                <span className="text-[11px] font-bold text-stone-500 px-2">
+                  Showing <strong className="text-stone-900 font-mono">{filteredOrders.length}</strong> of{" "}
+                  <strong className="text-stone-900 font-mono">{orders.length}</strong>
+                </span>
+
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={handleClearAllFilters}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer flex items-center gap-1"
+                  >
+                    <XCircle className="w-3.5 h-3.5" />
+                    <span>Reset Filters</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -1108,8 +1591,17 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#409715]" />
                 <p className="text-base font-bold text-stone-700">No Orders Match Filter Criteria</p>
                 <p className="text-xs text-stone-500 mt-1">
-                  Try adjusting the district filter, payment segment, or search query.
+                  Try adjusting the date filter, Order ID search, status, district, or payment filter.
                 </p>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={handleClearAllFilters}
+                    className="mt-4 px-4 py-2 rounded-xl text-xs font-bold bg-stone-900 text-white hover:bg-stone-800 transition-colors cursor-pointer"
+                  >
+                    Clear All Filters
+                  </button>
+                )}
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -1137,16 +1629,31 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                       const totalAmount = order.total_amount || 0;
                       const paymentMethod = order.payment_method || "Cash on Delivery";
                       const isCod = paymentMethod.toLowerCase().includes("cod") || paymentMethod.toLowerCase().includes("cash");
-                      const status = (order.status || "Placed").toLowerCase();
-                      const date = order.created_at
-                        ? new Date(order.created_at).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })
-                        : "Today";
+                      const rawStatus = (order.status || "Placed").toLowerCase();
+                      const status = rawStatus === "order confirmed" ? "placed" : rawStatus;
+                      const orderDateObj = getOrderDateObj(order);
+                      const isTodayOrder = orderDateObj
+                        ? toLocalDateKey(orderDateObj) === todayDateKey
+                        : false;
+                      const date = orderDateObj
+                        ? orderDateObj.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })
+                        : "Date N/A";
                       const safeRowKey = `order-row-${orderId || "oid"}-${order.tracking_id || "trk"}-${idx}`;
 
                       return (
                         <tr key={safeRowKey} className="hover:bg-stone-50/60 transition-colors">
                           <td className="py-3.5 px-4">
-                            <span className="font-extrabold text-[#409715] font-mono">{trackingId}</span>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="font-extrabold text-[#409715] font-mono">{trackingId}</span>
+                              {isTodayOrder && (
+                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]">
+                                  Today
+                                </span>
+                              )}
+                            </div>
+                            {orderId && String(orderId) !== String(trackingId) && (
+                              <p className="text-[10px] text-stone-400 font-mono">ID: #{orderId}</p>
+                            )}
                             <p className="text-[11px] text-stone-400 mt-0.5 flex items-center gap-1">
                               <Calendar className="w-3 h-3" />
                               {date}

@@ -50,6 +50,12 @@ import NilaAiView from "./views/NilaAiView";
 import SettingsView from "./views/SettingsView";
 import DiscountsOffersView from "./views/DiscountsOffersView";
 import { API_BASE_URL as API_BASE } from "../../config/api";
+import {
+  INVENTORY_CONFIG_EVENT,
+  loadInventoryAlertSetup,
+  loadInventoryBatchConfigs,
+  buildInventoryItems,
+} from "../../utils/inventoryAlerts";
 
 // ── EXACT 11 HEADINGS AND SUB-HEADINGS HIERARCHY (NO NUMBERS) ────────
 const NAV_CONFIG = [
@@ -117,9 +123,11 @@ const NAV_CONFIG = [
     id: "inventory",
     label: "Inventory",
     icon: Warehouse,
-    badge: "Batch",
+    badge: "Alerts",
     subItems: [
-      { id: "expiry_dates", label: "Expiry Dates", count: "2 Warning" },
+      { id: "expiry_dates", label: "Expiry Dates" },
+      { id: "low_stock_alerts", label: "Low Stock Alerts" },
+      { id: "alert_setup", label: "Expiry & Stock Setup" },
       { id: "stock_waste_history", label: "Stock & Waste History", count: "Audit" },
     ],
   },
@@ -233,6 +241,8 @@ const NAV_PERMISSION_MAP = {
     permissions: ["inventory.expiry_track", "inventory.waste_log"],
     subItems: {
       expiry_dates: ["inventory.expiry_track"],
+      low_stock_alerts: ["inventory.expiry_track", "stocks.view"],
+      alert_setup: ["inventory.expiry_track", "stocks.adjust"],
       stock_waste_history: ["inventory.waste_log"],
     },
   },
@@ -290,6 +300,28 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
     settings,
     roles = [],
   } = storeContext;
+
+  const [inventoryConfigTick, setInventoryConfigTick] = useState(0);
+  useEffect(() => {
+    const onInvUpdate = () => setInventoryConfigTick((t) => t + 1);
+    window.addEventListener(INVENTORY_CONFIG_EVENT, onInvUpdate);
+    return () => window.removeEventListener(INVENTORY_CONFIG_EVENT, onInvUpdate);
+  }, []);
+
+  const inventoryAlertCounts = useMemo(() => {
+    void inventoryConfigTick;
+    const setup = loadInventoryAlertSetup();
+    const batches = loadInventoryBatchConfigs();
+    const items = buildInventoryItems(products, batches, setup);
+    const expiryWarnings = items.filter(
+      (i) =>
+        i.expiryStatus === "Expired" ||
+        i.expiryStatus === "Critical" ||
+        i.expiryStatus === "Expiring Soon"
+    ).length;
+    const stockWarnings = items.filter((i) => i.stockStatus !== "Healthy").length;
+    return { expiryWarnings, stockWarnings };
+  }, [products, inventoryConfigTick]);
 
   const currentAdmin = useMemo(() => {
     if (currentUser && currentUser.role) return currentUser;
@@ -675,6 +707,14 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                       else if (sub.id === "returns_refund") count = String(returnsRefundOrders.length);
                       else if (sub.id === "abandoned_checkouts") {
                         count = String(abandonedCarts.filter((c) => c.status === "Abandoned").length || abandonedCarts.length);
+                      } else if (sub.id === "expiry_dates") {
+                        count = inventoryAlertCounts.expiryWarnings > 0
+                          ? `${inventoryAlertCounts.expiryWarnings} Alert`
+                          : "OK";
+                      } else if (sub.id === "low_stock_alerts") {
+                        count = inventoryAlertCounts.stockWarnings > 0
+                          ? `${inventoryAlertCounts.stockWarnings} Low`
+                          : "OK";
                       }
 
                       return (
@@ -804,7 +844,11 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
           )}
 
           {activeMainId === "inventory" && (
-            <InventoryView subTab={currentSubId} showToast={showToast} />
+            <InventoryView
+              subTab={currentSubId}
+              onTabChange={handleSubTabChange}
+              showToast={showToast}
+            />
           )}
 
           {activeMainId === "logistics" && (

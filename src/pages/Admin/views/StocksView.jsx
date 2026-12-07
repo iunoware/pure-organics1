@@ -18,6 +18,13 @@ import {
 import { useStore } from "../../../context/storecontext";
 import PermissionGuard from "../../../components/PermissionGuard";
 import { resolveImageUrl } from "../../../utils/resolveImage";
+import {
+  INVENTORY_CONFIG_EVENT,
+  loadInventoryAlertSetup,
+  loadInventoryBatchConfigs,
+  getBatchKey,
+  getVariantLowStockThreshold,
+} from "../../../utils/inventoryAlerts";
 
 function getProductStock(product) {
   if (!product) return 0;
@@ -28,15 +35,45 @@ function getProductStock(product) {
   return raw !== undefined && raw !== null ? Number(raw) : 0;
 }
 
+function getProductLowStockThreshold(product, batchConfigs, alertSetup) {
+  if (!product) return Number(alertSetup?.defaultLowStockThreshold ?? 10);
+  if (Array.isArray(product.variants) && product.variants.length > 0) {
+    return product.variants.reduce((sum, v, idx) => {
+      const saved = batchConfigs[getBatchKey(product.id, v, idx)];
+      const thresh =
+        saved?.lowStockThreshold !== undefined && saved?.lowStockThreshold !== ""
+          ? Number(saved.lowStockThreshold)
+          : getVariantLowStockThreshold(v, product, alertSetup);
+      return sum + Math.max(0, thresh);
+    }, 0);
+  }
+  const saved = batchConfigs[getBatchKey(product.id, null, 0)];
+  if (saved?.lowStockThreshold !== undefined && saved?.lowStockThreshold !== "") {
+    return Math.max(0, Number(saved.lowStockThreshold));
+  }
+  return getVariantLowStockThreshold(null, product, alertSetup);
+}
+
 export default function StocksView({ subTab = "live_stock", showToast }) {
   const { products = [], updateProduct, orders = [] } = useStore();
   const [activeTab, setActiveTab] = useState(subTab);
   const [searchQuery, setSearchQuery] = useState("");
   const [stockFilter, setStockFilter] = useState("all"); // all, low, out, in
+  const [alertSetup, setAlertSetup] = useState(loadInventoryAlertSetup);
+  const [batchConfigs, setBatchConfigs] = useState(loadInventoryBatchConfigs);
 
   React.useEffect(() => {
     if (subTab) setActiveTab(subTab);
   }, [subTab]);
+
+  React.useEffect(() => {
+    const onInvUpdate = () => {
+      setAlertSetup(loadInventoryAlertSetup());
+      setBatchConfigs(loadInventoryBatchConfigs());
+    };
+    window.addEventListener(INVENTORY_CONFIG_EVENT, onInvUpdate);
+    return () => window.removeEventListener(INVENTORY_CONFIG_EVENT, onInvUpdate);
+  }, []);
 
   // Adjust stock count directly
   const handleAdjustStock = (product, delta) => {
@@ -89,10 +126,11 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       const stock = getProductStock(p);
+      const threshold = getProductLowStockThreshold(p, batchConfigs, alertSetup);
 
-      if (stockFilter === "low" && (stock > 20 || stock === 0)) return false;
+      if (stockFilter === "low" && (stock > threshold || stock === 0)) return false;
       if (stockFilter === "out" && stock > 0) return false;
-      if (stockFilter === "in" && stock <= 20) return false;
+      if (stockFilter === "in" && stock <= threshold) return false;
 
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
@@ -102,7 +140,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
       }
       return true;
     });
-  }, [products, stockFilter, searchQuery]);
+  }, [products, stockFilter, searchQuery, batchConfigs, alertSetup]);
 
   // Fast selling calculations
   const fastSellingList = useMemo(() => {
@@ -136,7 +174,8 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
   // Metrics
   const lowStockCount = products.filter((p) => {
     const s = getProductStock(p);
-    return s > 0 && s <= 20;
+    const threshold = getProductLowStockThreshold(p, batchConfigs, alertSetup);
+    return s > 0 && s <= threshold;
   }).length;
 
   const outOfStockCount = products.filter((p) => {
@@ -161,7 +200,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
                 <div>
                   <p className="font-extrabold text-amber-900 text-sm">Stock Attention Needed</p>
                   <p className="text-amber-800 mt-0.5">
-                    {lowStockCount} product(s) running low on stock (&le; 20 units) • {outOfStockCount} out of stock.
+                    {lowStockCount} product(s) running low on stock (at/below configured alert threshold) • {outOfStockCount} out of stock.
                   </p>
                 </div>
               </div>
@@ -202,7 +241,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
                   stockFilter === "low" ? "bg-amber-600 text-white" : "bg-stone-100 text-stone-600 border border-stone-200"
                 }`}
               >
-                Low Stock (&le; 20)
+                Low Stock ({lowStockCount})
               </button>
               <button
                 onClick={() => setStockFilter("out")}
@@ -242,7 +281,8 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
               <tbody className="divide-y divide-stone-100 text-stone-700">
                 {filteredProducts.map((p) => {
                   const stock = getProductStock(p);
-                  const isLow = stock > 0 && stock <= 20;
+                  const threshold = getProductLowStockThreshold(p, batchConfigs, alertSetup);
+                  const isLow = stock > 0 && stock <= threshold;
                   const isOut = stock === 0;
 
                   return (

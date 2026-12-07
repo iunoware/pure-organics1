@@ -170,9 +170,9 @@ export default function GiftingAndLists() {
     const drawFallbackCover = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, "#064e3b");
-      grad.addColorStop(0.5, "#047857");
-      grad.addColorStop(1, "#022c22");
+      grad.addColorStop(0, "#2F720F");
+      grad.addColorStop(0.5, "#409715");
+      grad.addColorStop(1, "#1D4708");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -183,7 +183,7 @@ export default function GiftingAndLists() {
       ctx.font = `bold ${Math.round(18 * dpr)}px serif`;
       ctx.fillText("VALAM EXCLUSIVE HARVEST", canvas.width / 2, canvas.height / 2 - 16 * dpr);
       ctx.font = `${Math.round(12 * dpr)}px sans-serif`;
-      ctx.fillStyle = "#CAFFC4";
+      ctx.fillStyle = "#D8F2CA";
       ctx.fillText("Scratch to unbox hidden festival bundle", canvas.width / 2, canvas.height / 2 + 14 * dpr);
       ctx.restore();
     };
@@ -676,7 +676,7 @@ export default function GiftingAndLists() {
               return (
                 <div
                   key={combo.id}
-                  className="w-[82vw] max-w-[330px] sm:w-[48vw] sm:max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink bg-white border border-stone-200/90 hover:border-[#008000] rounded-2xl p-4 sm:p-5 transition-all text-left shadow-xs hover:shadow-md flex flex-col justify-between group overflow-hidden"
+                  className="w-[82vw] max-w-[330px] sm:w-[48vw] sm:max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink bg-white border border-stone-200/90 hover:border-[#409715] rounded-2xl p-4 sm:p-5 transition-all text-left shadow-xs hover:shadow-md flex flex-col justify-between group overflow-hidden"
                 >
                   <div className="space-y-3 sm:space-y-4">
                     <div
@@ -711,7 +711,7 @@ export default function GiftingAndLists() {
                           <span className="text-xs font-medium text-stone-700">{combo.subtitle || combo.name}</span>
                         </div>
                       )}
-                      <span className="absolute top-2 right-2 text-[10px] font-mono font-bold bg-[#008000] text-white px-2.5 py-0.5 rounded-full shadow-xs">
+                      <span className="absolute top-2 right-2 text-[10px] font-mono font-bold bg-[#409715] text-white px-2.5 py-0.5 rounded-full shadow-xs">
                         {combo.badge}
                       </span>
                     </div>
@@ -719,7 +719,7 @@ export default function GiftingAndLists() {
                     <div>
                       <h4
                         style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-                        className="text-base sm:text-lg lg:text-xl font-medium text-stone-950 group-hover:text-[#008000] transition-colors leading-snug"
+                        className="text-base sm:text-lg lg:text-xl font-medium text-stone-950 group-hover:text-[#409715] transition-colors leading-snug"
                       >
                         {combo.name}
                       </h4>
@@ -759,7 +759,7 @@ export default function GiftingAndLists() {
                     <button
                       type="button"
                       onClick={() => handleAddComboToCart(combo)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-stone-900 hover:bg-[#008000] text-white hover:text-stone-950 text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95 shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-stone-900 hover:bg-[#409715] text-white hover:text-stone-950 text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95 shrink-0"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
                       <span>Add Pack</span>
@@ -782,7 +782,7 @@ export default function GiftingAndLists() {
             </div>
             <Link
               to="/catalog"
-              className="inline-flex items-center gap-1 font-bold uppercase tracking-wider text-stone-900 hover:text-[#008000] transition-colors"
+              className="inline-flex items-center gap-1 font-bold uppercase tracking-wider text-stone-900 hover:text-[#409715] transition-colors"
             >
               <span>Explore Entire Catalog</span>
               <ArrowRight className="w-3.5 h-3.5" />

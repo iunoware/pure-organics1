@@ -13,7 +13,7 @@ function BestSellerSlotFrame() {
       <div>
         <div className="h-4 w-20 bg-stone-200 rounded-full mb-3" />
         <div className="aspect-square w-full rounded-2xl bg-stone-100 mb-3 flex items-center justify-center text-stone-400">
-          <Sparkles className="w-8 h-8 opacity-40 text-[#008000]" />
+          <Sparkles className="w-8 h-8 opacity-40 text-[#409715]" />
         </div>
         <div className="h-3 w-16 bg-stone-200 rounded mb-1.5" />
         <div className="h-4 w-3/4 bg-stone-200 rounded mb-1" />
@@ -184,8 +184,8 @@ export default function ShopOurBestSellers() {
                 onClick={() => setActiveCategoryTab(tab.id)}
                 className={`text-xs font-bold px-4 py-1.5 rounded-full transition-all cursor-pointer whitespace-nowrap ${
                   activeCategoryTab === tab.id
-                    ? "bg-[#003403] text-white shadow-xs"
-                    : "bg-white text-stone-600 border border-stone-200 hover:border-[#008000] hover:text-[#003403]"
+                    ? "bg-[#1D4708] text-white shadow-xs"
+                    : "bg-white text-stone-600 border border-stone-200 hover:border-[#409715] hover:text-[#1D4708]"
                 }`}
               >
                 {tab.label}
@@ -221,10 +221,10 @@ export default function ShopOurBestSellers() {
           <div className="mt-10 flex justify-center">
             <Link
               to="/shop"
-              className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-900 hover:text-[#008000] transition-colors"
+              className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-900 hover:text-[#409715] transition-colors"
             >
               <span>Explore Entire Harvest Catalog</span>
-              <ArrowRight className="w-4 h-4 text-[#008000] group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#409715] group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>

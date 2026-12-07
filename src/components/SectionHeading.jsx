@@ -45,16 +45,16 @@ export default function SectionHeading({
       {/* ── 1. Interactive Eyebrow Pill with Live Harvest Pulse ── */}
       {eyebrow && (
         <div
-          className={`inline-flex items-center gap-2 mb-3 px-3.5 py-1 rounded-full bg-emerald-50/85 border border-emerald-200/70 backdrop-blur-md shadow-2xs transition-all duration-300 group-hover/heading:bg-[#E7FFE4] group-hover/heading:border-[#008000]/40 group-hover/heading:scale-105 cursor-pointer ${
+          className={`inline-flex items-center gap-2 mb-3 px-3.5 py-1 rounded-full bg-emerald-50/85 border border-emerald-200/70 backdrop-blur-md shadow-2xs transition-all duration-300 group-hover/heading:bg-[#ECF9E5] group-hover/heading:border-[#409715]/40 group-hover/heading:scale-105 cursor-pointer ${
             centered ? "justify-center" : "justify-start"
           }`}
         >
           {/* Live Ping Beacon */}
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008000] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008000]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#409715] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#409715]" />
           </span>
-          <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#008000] transition-all duration-300 group-hover/heading:tracking-[0.28em]">
+          <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#409715] transition-all duration-300 group-hover/heading:tracking-[0.28em]">
             {eyebrow}
           </span>
         </div>
@@ -70,17 +70,17 @@ export default function SectionHeading({
         ) : (
           <>
             <span>{prefix}</span>
-            <span className="relative inline-block font-normal italic text-[#008000] transition-colors duration-300 group-hover/heading:text-[#076D08]">
+            <span className="relative inline-block font-normal italic text-[#409715] transition-colors duration-300 group-hover/heading:text-[#337A10]">
               {/* Floating Botanical Leaf Sprout on Hover */}
               <span className="absolute -top-3.5 sm:-top-5 -right-3.5 sm:-right-5 pointer-events-none transition-all duration-500 ease-out opacity-0 translate-y-2 scale-50 rotate-[-20deg] group-hover/heading:opacity-100 group-hover/heading:translate-y-0 group-hover/heading:scale-110 group-hover/heading:rotate-[15deg]">
-                <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-[#008000] fill-emerald-100 drop-shadow-xs" />
+                <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-[#409715] fill-emerald-100 drop-shadow-xs" />
               </span>
 
               {highlightWord}
 
               {/* Hand-Drawn SVG Brush Wave Underline */}
               <svg
-                className="absolute left-0 -bottom-1 sm:-bottom-1.5 w-full h-2.5 sm:h-3 text-[#008000]/60 overflow-visible pointer-events-none"
+                className="absolute left-0 -bottom-1 sm:-bottom-1.5 w-full h-2.5 sm:h-3 text-[#409715]/60 overflow-visible pointer-events-none"
                 viewBox="0 0 100 12"
                 fill="none"
                 preserveAspectRatio="none"

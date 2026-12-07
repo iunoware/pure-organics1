@@ -5,6 +5,7 @@ import React, {
   useEffect,
   useCallback,
   useMemo,
+  useRef,
 } from "react";
 
 import prodUdangudi from "../assets/products/pure-udangudi-karupatti.jpg";
@@ -926,7 +927,11 @@ export const StoreProvider = ({ children }) => {
     return { success: true, product: newProd };
   };
 
+  const productSyncRef = useRef(0);
+
   const updateProduct = async (id, productData) => {
+    const reqId = ++productSyncRef.current;
+
     setProducts((prev) => {
       const updated = prev.map((p) =>
         String(p.id) === String(id) ? { ...p, ...productData } : p
@@ -940,12 +945,14 @@ export const StoreProvider = ({ children }) => {
     });
 
     try {
-      await fetch(`${API_BASE_URL}/api/products/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/products/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(productData),
       });
-      fetchProducts();
+      if (res.ok && reqId === productSyncRef.current) {
+        await fetchProducts();
+      }
     } catch {}
 
     return { success: true };

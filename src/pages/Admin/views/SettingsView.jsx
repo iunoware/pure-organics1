@@ -598,7 +598,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
           {/* Top Overview Strip */}
           <div className="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center border border-[#008000]/20 shadow-xs shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center border border-[#409715]/20 shadow-xs shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
@@ -606,7 +606,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                   <h2 className="text-base font-extrabold text-stone-900 tracking-tight">
                     Staff Credentials & Role Access (RBAC)
                   </h2>
-                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#008000] text-white uppercase tracking-wider">
+                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#409715] text-white uppercase tracking-wider">
                     All-in-One Console
                   </span>
                 </div>
@@ -618,11 +618,11 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
 
             <div className="flex items-center gap-3 self-start md:self-auto flex-wrap">
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-stone-700">
-                <Users className="w-3.5 h-3.5 text-[#008000]" />
+                <Users className="w-3.5 h-3.5 text-[#409715]" />
                 <span>{staffMembers.length} Team Accounts</span>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-[#008000]/20 text-xs font-bold text-[#008000]">
-                <span className="w-2 h-2 rounded-full bg-[#008000] animate-pulse" />
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-[#409715]/20 text-xs font-bold text-[#409715]">
+                <span className="w-2 h-2 rounded-full bg-[#409715] animate-pulse" />
                 <span>MySQL Connected</span>
               </div>
             </div>
@@ -635,7 +635,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
             <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-stone-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold text-xs">
+                  <div className="w-7 h-7 rounded-lg bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold text-xs">
                     1
                   </div>
                   <div>
@@ -680,7 +680,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                     value={staffId}
                     onChange={(e) => setStaffId(e.target.value)}
                     placeholder="EMP-001"
-                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                   />
                 </div>
 
@@ -694,7 +694,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Ramesh Kumar"
-                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                   />
                 </div>
 
@@ -708,7 +708,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="ramesh_ops"
-                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-emerald-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-emerald-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                   />
                 </div>
 
@@ -723,7 +723,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="SecretPass123"
-                      className="w-full pl-3.5 pr-10 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                     />
                     <button
                       type="button"
@@ -745,7 +745,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="9840123456"
-                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                   />
                 </div>
 
@@ -756,7 +756,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                   >
                     <option value="Active">Active (Permitted to Log In)</option>
                     <option value="On Leave">On Leave (Temporarily Locked)</option>
@@ -770,7 +770,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
             <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold text-xs">
+                  <div className="w-7 h-7 rounded-lg bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold text-xs">
                     2
                   </div>
                   <div>
@@ -800,7 +800,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                     onClick={() => setRoleMode("new")}
                     className={`px-3 py-1 rounded-lg font-bold flex items-center gap-1 transition-all cursor-pointer ${
                       roleMode === "new"
-                        ? "bg-[#008000] text-white shadow-xs"
+                        ? "bg-[#409715] text-white shadow-xs"
                         : "text-stone-500 hover:text-stone-900"
                     }`}
                   >
@@ -825,7 +825,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                         onClick={() => handleSelectRole(r.id)}
                         className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between ${
                           isSelected
-                            ? "bg-emerald-50/80 border-[#008000] ring-2 ring-[#008000]/20 shadow-xs"
+                            ? "bg-emerald-50/80 border-[#409715] ring-2 ring-[#409715]/20 shadow-xs"
                             : "bg-stone-50/50 hover:bg-stone-100/70 border-stone-200"
                         }`}
                       >
@@ -881,9 +881,9 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       setRoleMode("new");
                       setSelectedPermKeys([]);
                     }}
-                    className="p-4 rounded-2xl border-2 border-dashed border-stone-200 hover:border-[#008000] hover:bg-emerald-50/30 transition-all flex flex-col items-center justify-center text-center gap-2 cursor-pointer min-h-[110px]"
+                    className="p-4 rounded-2xl border-2 border-dashed border-stone-200 hover:border-[#409715] hover:bg-emerald-50/30 transition-all flex flex-col items-center justify-center text-center gap-2 cursor-pointer min-h-[110px]"
                   >
-                    <div className="w-8 h-8 rounded-full bg-emerald-100 text-[#008000] flex items-center justify-center font-bold">
+                    <div className="w-8 h-8 rounded-full bg-emerald-100 text-[#409715] flex items-center justify-center font-bold">
                       <Plus className="w-4 h-4" />
                     </div>
                     <div>
@@ -894,7 +894,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                 </div>
               ) : (
                 /* Inline New Role Definition */
-                <div className="p-4 rounded-2xl bg-emerald-50/40 border border-[#008000]/30 space-y-3.5">
+                <div className="p-4 rounded-2xl bg-emerald-50/40 border border-[#409715]/30 space-y-3.5">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-xs font-bold text-stone-900 block">
@@ -924,7 +924,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                         value={newRoleName}
                         onChange={(e) => handleNewRoleNameChange(e.target.value)}
                         placeholder="e.g. Accounts & Billing"
-                        className="w-full px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                        className="w-full px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                       />
                     </div>
 
@@ -980,7 +980,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       type="button"
                       disabled={isSubmitting || !newRoleName.trim()}
                       onClick={handleCreateRoleOnly}
-                      className="px-4 py-2 bg-[#008000] hover:bg-[#006e00] disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                      className="px-4 py-2 bg-[#409715] hover:bg-[#337A10] disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
                       <span>Save & Create Role in Database</span>
@@ -994,7 +994,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
             <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold text-xs">
+                  <div className="w-7 h-7 rounded-lg bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold text-xs">
                     3
                   </div>
                   <div>
@@ -1008,12 +1008,12 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-extrabold text-[#008000] bg-emerald-50 px-3 py-1.5 rounded-xl border border-[#008000]/20">
+                  <span className="text-xs font-extrabold text-[#409715] bg-emerald-50 px-3 py-1.5 rounded-xl border border-[#409715]/20">
                     {totalSelectedCount} / {totalMasterCount} Capabilities Granted ({percentageGranted}%)
                   </span>
                   <div className="w-24 h-2 rounded-full bg-stone-100 overflow-hidden">
                     <div
-                      className="h-full bg-[#008000] rounded-full transition-all duration-300"
+                      className="h-full bg-[#409715] rounded-full transition-all duration-300"
                       style={{ width: `${percentageGranted}%` }}
                     />
                   </div>
@@ -1047,7 +1047,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                         onClick={() => setActiveModuleFilter(m.name)}
                         className={`px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                           isCurrent
-                            ? "bg-[#008000] text-white font-bold shadow-xs"
+                            ? "bg-[#409715] text-white font-bold shadow-xs"
                             : "bg-stone-100 hover:bg-stone-200/70 text-stone-600"
                         }`}
                       >
@@ -1071,7 +1071,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       type="button"
                       disabled={isSubmitting}
                       onClick={handleSaveCurrentRolePermissions}
-                      className="px-3 py-1.5 rounded-xl bg-[#008000] hover:bg-[#006e00] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                      className="px-3 py-1.5 rounded-xl bg-[#409715] hover:bg-[#337A10] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                       title="Save checked permissions for this role directly to MySQL"
                     >
                       <Save className="w-3.5 h-3.5" />
@@ -1083,7 +1083,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                     onClick={handleSelectAllPerms}
                     className="px-2.5 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
                   >
-                    <CheckSquare className="w-3.5 h-3.5 text-[#008000]" />
+                    <CheckSquare className="w-3.5 h-3.5 text-[#409715]" />
                     <span>Select All</span>
                   </button>
                   <button
@@ -1138,7 +1138,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                           className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md border cursor-pointer transition-colors ${
                             isAllModActive
                               ? "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100"
-                              : "bg-emerald-50 text-[#008000] border-[#008000]/30 hover:bg-emerald-100"
+                              : "bg-emerald-50 text-[#409715] border-[#409715]/30 hover:bg-emerald-100"
                           }`}
                         >
                           {isAllModActive ? "Deselect All" : "Grant All"}
@@ -1156,7 +1156,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                               key={perm.permission_key}
                               className={`flex items-start gap-2.5 p-2 rounded-xl border cursor-pointer transition-all ${
                                 isChecked
-                                  ? "bg-white border-[#008000]/40 shadow-2xs"
+                                  ? "bg-white border-[#409715]/40 shadow-2xs"
                                   : "bg-white/40 hover:bg-white border-transparent"
                               }`}
                             >
@@ -1164,7 +1164,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                                 type="checkbox"
                                 checked={isChecked}
                                 onChange={() => handleToggleKey(perm.permission_key)}
-                                className="mt-0.5 w-4 h-4 rounded text-[#008000] focus:ring-[#008000] accent-[#008000] cursor-pointer"
+                                className="mt-0.5 w-4 h-4 rounded text-[#409715] focus:ring-[#409715] accent-[#409715] cursor-pointer"
                               />
                               <div className="flex-1 leading-tight">
                                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -1217,7 +1217,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-3 rounded-2xl bg-[#008000] hover:bg-[#076D08] disabled:opacity-50 text-white text-xs font-extrabold shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-3 rounded-2xl bg-[#409715] hover:bg-[#337A10] disabled:opacity-50 text-white text-xs font-extrabold shadow-md shadow-[#409715]/25 transition-all cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>
@@ -1252,7 +1252,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                   placeholder="Filter by name, user, phone..."
                   value={directorySearch}
                   onChange={(e) => setDirectorySearch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                  className="w-full pl-8 pr-3 py-1.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                 />
               </div>
             </div>
@@ -1305,7 +1305,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                         >
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-full bg-[#E7FFE4] text-[#008000] border border-[#008000]/20 flex items-center justify-center font-bold text-xs shrink-0">
+                              <div className="w-8 h-8 rounded-full bg-[#ECF9E5] text-[#409715] border border-[#409715]/20 flex items-center justify-center font-bold text-xs shrink-0">
                                 {initials}
                               </div>
                               <div>
@@ -1361,7 +1361,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
 
                           <td className="py-3.5 px-4">
                             <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-stone-800 bg-stone-100 px-2.5 py-0.5 rounded-lg border border-stone-200">
-                              <ShieldCheck className="w-3 h-3 text-[#008000]" />
+                              <ShieldCheck className="w-3 h-3 text-[#409715]" />
                               <span>
                                 {activePermCount} / {totalMasterCount}
                               </span>
@@ -1395,7 +1395,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                                 <button
                                   type="button"
                                   onClick={() => handleLoadStaffForEdit(staff)}
-                                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-50 hover:text-[#008000] border border-stone-200 text-stone-700 text-xs font-bold transition-all cursor-pointer"
+                                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-50 hover:text-[#409715] border border-stone-200 text-stone-700 text-xs font-bold transition-all cursor-pointer"
                                   title="Load into Master Console"
                                 >
                                   <Edit className="w-3.5 h-3.5" />
@@ -1435,7 +1435,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
               {/* Brand & Identity Card */}
               <div className="bg-white p-6 rounded-3xl border border-stone-200/90 shadow-sm space-y-4">
                 <div className="flex items-center gap-2.5 pb-3 border-b border-stone-100">
-                  <Store className="w-5 h-5 text-[#008000]" />
+                  <Store className="w-5 h-5 text-[#409715]" />
                   <div>
                     <h3 className="font-extrabold text-stone-900 text-sm">
                       Brand & Storefront Identity
@@ -1456,7 +1456,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       required
                       value={profileForm.brandName}
                       onChange={(e) => setProfileForm({ ...profileForm, brandName: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                       placeholder="Valgam - Pure Organics"
                     />
                   </div>
@@ -1469,7 +1469,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       type="text"
                       value={profileForm.tagline}
                       onChange={(e) => setProfileForm({ ...profileForm, tagline: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                       placeholder="Native Agro Harvests Dispatched Straight From South Indian Farms & Wood Mills"
                     />
                   </div>
@@ -1483,7 +1483,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       required
                       value={profileForm.email}
                       onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                       placeholder="care@valgam.in"
                     />
                   </div>
@@ -1493,7 +1493,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
               {/* Customer Contact Helplines */}
               <div className="bg-white p-6 rounded-3xl border border-stone-200/90 shadow-sm space-y-4">
                 <div className="flex items-center gap-2.5 pb-3 border-b border-stone-100">
-                  <Phone className="w-5 h-5 text-[#008000]" />
+                  <Phone className="w-5 h-5 text-[#409715]" />
                   <div>
                     <h3 className="font-extrabold text-stone-900 text-sm">
                       Customer Helplines & WhatsApp
@@ -1513,7 +1513,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       type="text"
                       value={profileForm.phone}
                       onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                       placeholder="+91 94870 91074"
                     />
                   </div>
@@ -1525,7 +1525,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       type="text"
                       value={profileForm.whatsapp}
                       onChange={(e) => setProfileForm({ ...profileForm, whatsapp: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                       placeholder="+91 94870 91074"
                     />
                   </div>
@@ -1535,7 +1535,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
               {/* Mill Facility & Statutory Licences */}
               <div className="bg-white p-6 rounded-3xl border border-stone-200/90 shadow-sm space-y-4">
                 <div className="flex items-center gap-2.5 pb-3 border-b border-stone-100">
-                  <MapPin className="w-5 h-5 text-[#008000]" />
+                  <MapPin className="w-5 h-5 text-[#409715]" />
                   <div>
                     <h3 className="font-extrabold text-stone-900 text-sm">
                       Mill Facility & Statutory Licenses
@@ -1556,7 +1556,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                       required
                       value={profileForm.address}
                       onChange={(e) => setProfileForm({ ...profileForm, address: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                       placeholder="Vaagai Mill Compound, Tenkasi Main Road, Ambasamudram, Tirunelveli - 627401"
                     />
                   </div>
@@ -1571,7 +1571,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                         required
                         value={profileForm.fssai}
                         onChange={(e) => setProfileForm({ ...profileForm, fssai: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                        className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                         placeholder="FSSAI Lic. No: 12423008000412"
                       />
                     </div>
@@ -1583,7 +1583,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                         type="text"
                         value={profileForm.operatingHours}
                         onChange={(e) => setProfileForm({ ...profileForm, operatingHours: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]"
+                        className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]"
                         placeholder="Mon - Sat: 8:00 AM - 8:30 PM IST"
                       />
                     </div>
@@ -1596,7 +1596,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
             <div className="space-y-6">
               <div className="bg-stone-900 text-white p-6 rounded-3xl shadow-lg border border-stone-800 space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-stone-800">
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#008000]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#409715]">
                     LIVE STOREFRONT FOOTER
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">
@@ -1616,21 +1616,21 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
 
                   <div className="space-y-2 pt-2 border-t border-stone-800/80 text-[11px] text-stone-300">
                     <p className="flex items-start gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-[#008000] shrink-0 mt-0.5" />
+                      <MapPin className="w-3.5 h-3.5 text-[#409715] shrink-0 mt-0.5" />
                       <span>{profileForm.address}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-[#008000] shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-[#409715] shrink-0" />
                       <span>{profileForm.phone}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Mail className="w-3.5 h-3.5 text-[#008000] shrink-0" />
+                      <Mail className="w-3.5 h-3.5 text-[#409715] shrink-0" />
                       <span>{profileForm.email}</span>
                     </p>
                   </div>
 
                   <div className="p-3 rounded-2xl bg-stone-800/80 border border-stone-700/80 flex items-center gap-2.5 mt-3">
-                    <ShieldCheck className="w-4 h-4 text-[#008000] shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-[#409715] shrink-0" />
                     <div>
                       <p className="text-[10px] font-bold text-stone-400 uppercase">Food Safety Certified</p>
                       <p className="text-[11px] font-mono font-bold text-white">{profileForm.fssai}</p>
@@ -1643,7 +1643,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                 <button
                   type="submit"
                   disabled={isSavingProfile}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#008000] hover:bg-[#076D08] disabled:opacity-50 text-white font-bold text-xs rounded-2xl shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#409715] hover:bg-[#337A10] disabled:opacity-50 text-white font-bold text-xs rounded-2xl shadow-md shadow-[#409715]/25 transition-all cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>{isSavingProfile ? "Saving Profile..." : "Save Store & Mill Profile"}</span>
@@ -1684,7 +1684,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                   onClick={() => setSelectedTemplateKey(t.key)}
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
                     isSelected
-                      ? "bg-[#008000] text-white shadow-md shadow-[#008000]/20 border-[#008000]"
+                      ? "bg-[#409715] text-white shadow-md shadow-[#409715]/20 border-[#409715]"
                       : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
                   }`}
                 >
@@ -1711,7 +1711,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
 
               <button
                 onClick={handleSaveTemplate}
-                className="flex items-center gap-1.5 px-4 py-2 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-xl shadow-md cursor-pointer transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-xl shadow-md cursor-pointer transition-all"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Template</span>
@@ -1753,7 +1753,7 @@ export default function SettingsView({ subTab = "staff_role", showToast }) {
                 rows={8}
                 value={templateText}
                 onChange={(e) => setTemplateText(e.target.value)}
-                className="w-full p-4 bg-stone-50 border border-stone-200 rounded-2xl text-xs font-mono text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000] leading-relaxed"
+                className="w-full p-4 bg-stone-50 border border-stone-200 rounded-2xl text-xs font-mono text-stone-800 focus:outline-hidden focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715] leading-relaxed"
               />
             </div>
 

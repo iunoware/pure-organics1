@@ -176,7 +176,7 @@ export default function MillHeritage() {
                 <div
                   key={card.step || idx}
                   onClick={() => setActiveModalCard(card)}
-                  className={`relative w-full max-w-[245px] h-40 min-[400px]:h-48 sm:h-64 md:h-92 lg:h-[400px] rounded-2xl sm:rounded-3xl md:rounded-[2.6rem] overflow-hidden shadow-lg border border-stone-200/90 hover:border-[#008000]/60 bg-stone-100 group transition-all duration-500 ease-out hover:scale-[1.025] hover:shadow-2xl hover:ring-4 hover:ring-[#008000]/15 ${
+                  className={`relative w-full max-w-[245px] h-40 min-[400px]:h-48 sm:h-64 md:h-92 lg:h-[400px] rounded-2xl sm:rounded-3xl md:rounded-[2.6rem] overflow-hidden shadow-lg border border-stone-200/90 hover:border-[#409715]/60 bg-stone-100 group transition-all duration-500 ease-out hover:scale-[1.025] hover:shadow-2xl hover:ring-4 hover:ring-[#409715]/15 ${
                     card.archClass
                   } cursor-pointer`}
                 >
@@ -219,14 +219,14 @@ export default function MillHeritage() {
 
                   {/* Top-Right Green-Themed Badge for Video or Reel */}
                   {card.isVideo && (
-                    <div className="absolute top-1.5 right-1.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-0.5 sm:gap-1 bg-[#008000] text-white text-[7px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-xs border border-white/20">
+                    <div className="absolute top-1.5 right-1.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-0.5 sm:gap-1 bg-[#409715] text-white text-[7px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-xs border border-white/20">
                       <Play className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-white" />
                       <span>VIDEO</span>
                     </div>
                   )}
 
                   {card.isReel && (
-                    <div className="absolute top-1.5 right-1.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-1 sm:gap-1.5 bg-[#008000] hover:bg-[#003403] text-white text-[7px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md border border-white/20 group-hover:scale-105 transition-transform">
+                    <div className="absolute top-1.5 right-1.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-1 sm:gap-1.5 bg-[#409715] hover:bg-[#1D4708] text-white text-[7px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md border border-white/20 group-hover:scale-105 transition-transform">
                       <InstagramIcon className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
                       <span>REEL</span>
                       <Play className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-white" />
@@ -277,7 +277,7 @@ export default function MillHeritage() {
             <div className="mt-6 sm:mt-8 flex justify-center">
               <Link
                 to="/shop?cat=oils"
-                className="relative inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full bg-[#008000] hover:bg-[#003403] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-lg hover:shadow-emerald-950/25 cursor-pointer ring-4 ring-[#008000]/15 hover:ring-[#008000]/30 active:scale-95 group"
+                className="relative inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full bg-[#409715] hover:bg-[#1D4708] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-lg hover:shadow-emerald-950/25 cursor-pointer ring-4 ring-[#409715]/15 hover:ring-[#409715]/30 active:scale-95 group"
               >
                 <span>EXPLORE MARA CHEKKU OILS</span>
                 <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
@@ -300,7 +300,7 @@ export default function MillHeritage() {
             {/* Top Header Bar */}
             <div className="relative z-30 px-4 py-3 bg-gradient-to-b from-black/90 via-black/60 to-transparent flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono font-bold bg-[#008000] text-white px-2.5 py-0.5 rounded-full border border-emerald-400/40 uppercase tracking-wider">
+                <span className="text-[10px] font-mono font-bold bg-[#409715] text-white px-2.5 py-0.5 rounded-full border border-emerald-400/40 uppercase tracking-wider">
                   STAGE {activeModalCard.step}
                 </span>
                 <span className="text-xs font-semibold text-stone-200 truncate max-w-[170px] sm:max-w-[220px]">
@@ -383,7 +383,7 @@ export default function MillHeritage() {
               <Link
                 to="/shop?cat=oils"
                 onClick={() => setActiveModalCard(null)}
-                className="w-full mt-2 py-2.5 px-4 rounded-full bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer active:scale-95"
+                className="w-full mt-2 py-2.5 px-4 rounded-full bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer active:scale-95"
               >
                 <span>Explore Mara Chekku Oils</span>
                 <ArrowRight className="w-3.5 h-3.5" />

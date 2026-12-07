@@ -1725,6 +1725,8 @@ app.get("/api/products", (req, res) => {
       p.price = p.starting_price;
       p.strike_price = p.variants[0]?.strike_price || (p.price > 0 ? Math.round(p.price * 1.15) : 0);
       p.unit = p.variants[0]?.variant_name || "Standard Pack";
+      p.stock_quantity = p.total_stock;
+      p.stock = p.total_stock;
       return p;
     });
 

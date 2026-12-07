@@ -132,14 +132,14 @@ export default function CustomerTestimonials() {
             {loopList.map((item, index) => (
               <div
                 key={`${item.id}-${index}`}
-                className="w-[310px] sm:w-[380px] md:w-[420px] shrink-0 text-left flex flex-col justify-between space-y-3 cursor-grab active:cursor-grabbing bg-white/70 backdrop-blur-xs p-5 rounded-2xl border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-[#008000]/60 transition-all"
+                className="w-[310px] sm:w-[380px] md:w-[420px] shrink-0 text-left flex flex-col justify-between space-y-3 cursor-grab active:cursor-grabbing bg-white/70 backdrop-blur-xs p-5 rounded-2xl border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-[#409715]/60 transition-all"
               >
                 {/* Star Rating */}
                 <div className="flex items-center gap-1">
                   {[...Array(item.rating || 5)].map((_, i) => (
                     <Star
                       key={i}
-                      className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-[#008000] text-[#008000]"
+                      className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-[#409715] text-[#409715]"
                     />
                   ))}
                 </div>
@@ -157,8 +157,8 @@ export default function CustomerTestimonials() {
                 {/* Footer Meta */}
                 <div className="pt-2 flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-wider text-stone-500 uppercase border-t border-stone-100">
                   <span>{item.name}, {item.location}</span>
-                  <span className="text-[#008000] font-bold flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-[#008000]" />
+                  <span className="text-[#409715] font-bold flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-[#409715]" />
                     Verified
                   </span>
                 </div>

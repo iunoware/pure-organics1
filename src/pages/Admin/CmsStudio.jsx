@@ -283,7 +283,7 @@ function MediaUploadBox({
               onClick={() => imageInputRef.current?.click()}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-800 text-xs font-bold border border-stone-200 shadow-2xs transition-all cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-[#008000]" />
+              <Upload className="w-3.5 h-3.5 text-[#409715]" />
               <span>{rawSrc && !isVideo ? "Replace Photo" : "Upload Photo"}</span>
             </button>
 
@@ -291,9 +291,9 @@ function MediaUploadBox({
               type="button"
               disabled={isProcessing}
               onClick={() => videoInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#008000] text-xs font-bold border border-emerald-200/80 shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#409715] text-xs font-bold border border-emerald-200/80 shadow-2xs transition-all cursor-pointer"
             >
-              <Video className="w-3.5 h-3.5 text-[#008000]" />
+              <Video className="w-3.5 h-3.5 text-[#409715]" />
               <span>{rawSrc && isVideo ? "Replace Video" : "Upload Video"}</span>
             </button>
 
@@ -328,7 +328,7 @@ function MediaUploadBox({
                 value={urlInputVal}
                 onChange={(e) => setUrlInputVal(e.target.value)}
                 placeholder="Paste video (.mp4/.webm) or image URL..."
-                className="flex-1 px-3 py-1.5 text-xs bg-white rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#008000]/30"
+                className="flex-1 px-3 py-1.5 text-xs bg-white rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#409715]/30"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();
@@ -339,7 +339,7 @@ function MediaUploadBox({
               <button
                 type="button"
                 onClick={handleApplyUrl}
-                className="px-3 py-1.5 rounded-xl bg-[#008000] hover:bg-[#006400] text-white text-xs font-bold cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold cursor-pointer"
               >
                 Apply
               </button>
@@ -374,7 +374,7 @@ function FormInput({ label, value, onChange, placeholder, helper, type = "text" 
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000] transition-all"
+        className="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715] transition-all"
       />
       {helper && <p className="text-[10px] text-stone-400 font-normal">{helper}</p>}
     </div>
@@ -392,7 +392,7 @@ function FormTextarea({ label, value, onChange, placeholder, rows = 3, helper })
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000] transition-all resize-y"
+        className="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715] transition-all resize-y"
       />
       {helper && <p className="text-[10px] text-stone-400 font-normal">{helper}</p>}
     </div>
@@ -414,7 +414,7 @@ function ToggleCard({ label, checked, onChange, description }) {
         type="button"
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-          checked ? "bg-[#008000]" : "bg-stone-300"
+          checked ? "bg-[#409715]" : "bg-stone-300"
         }`}
       >
         <span
@@ -442,11 +442,11 @@ function ProductSlotPicker({
   return (
     <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/90 space-y-3 text-left">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-mono font-bold text-[#008000] uppercase tracking-wider">
+        <span className="text-[10px] font-mono font-bold text-[#409715] uppercase tracking-wider">
           {slotLabel || `Slot #${slotNumber}`}
         </span>
         {currentProduct && (
-          <span className="text-[10px] font-mono bg-emerald-100 text-[#003403] px-2 py-0.5 rounded-full font-bold">
+          <span className="text-[10px] font-mono bg-emerald-100 text-[#1D4708] px-2 py-0.5 rounded-full font-bold">
             Assigned: ₹{currentProduct.price}
           </span>
         )}
@@ -460,7 +460,7 @@ function ProductSlotPicker({
         <select
           value={selectedId || ""}
           onChange={(e) => onSelect(e.target.value)}
-          className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+          className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
         >
           <option value="">-- Select a product --</option>
           {products.map((p) => (
@@ -490,7 +490,7 @@ function ProductSlotPicker({
               {currentProduct.name}
             </h5>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[10px] font-mono font-bold text-[#008000]">
+              <span className="text-[10px] font-mono font-bold text-[#409715]">
                 ₹{currentProduct.price}
               </span>
               <span className="text-[10px] text-stone-400 font-mono">
@@ -745,7 +745,7 @@ function MillHeritageCardEditor({
       {/* Top Header: Stage Badge + On/Off Switch */}
       <div className="flex items-center justify-between pb-2 border-b border-stone-200/80">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono font-bold text-[#008000] uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+          <span className="text-[11px] font-mono font-bold text-[#409715] uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
             Stage 0{idx + 1}
           </span>
           <span className="text-xs font-bold text-stone-800">
@@ -761,7 +761,7 @@ function MillHeritageCardEditor({
             type="button"
             onClick={handleToggleCard}
             className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-              isEnabled ? "bg-[#008000]" : "bg-stone-300"
+              isEnabled ? "bg-[#409715]" : "bg-stone-300"
             }`}
             title={isEnabled ? "Turn Off this card on storefront" : "Turn On this card on storefront"}
           >
@@ -796,7 +796,7 @@ function MillHeritageCardEditor({
                 : "text-stone-600 hover:text-stone-900"
             }`}
           >
-            <ImageIcon className="w-3.5 h-3.5 text-[#008000]" />
+            <ImageIcon className="w-3.5 h-3.5 text-[#409715]" />
             <span className="hidden sm:inline">1. Photo</span>
             <span className="sm:hidden">Photo</span>
           </button>
@@ -887,7 +887,7 @@ function MillHeritageCardEditor({
                     type="button"
                     onClick={() => imageInputRef.current?.click()}
                     disabled={isUploading}
-                    className="px-3 py-1.5 rounded-lg bg-[#008000] hover:bg-[#003403] text-white text-[11px] font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#409715] hover:bg-[#1D4708] text-white text-[11px] font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload Image</span>
@@ -910,7 +910,7 @@ function MillHeritageCardEditor({
                       value={imgUrlVal}
                       onChange={(e) => setImgUrlVal(e.target.value)}
                       placeholder="https://.../photo.jpg"
-                      className="flex-1 px-2.5 py-1 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-[#008000]"
+                      className="flex-1 px-2.5 py-1 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-[#409715]"
                     />
                     <button
                       type="button"
@@ -1065,7 +1065,7 @@ function MillHeritageCardEditor({
               {stage.reelUrl ? (
                 <div className="p-2.5 rounded-xl bg-pink-50/50 border border-pink-200/80 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 overflow-hidden">
-                    <span className="w-7 h-7 rounded-lg bg-[#008000] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                    <span className="w-7 h-7 rounded-lg bg-[#409715] text-white flex items-center justify-center shrink-0 shadow-2xs">
                       <InstagramIcon className="w-4 h-4 text-white" />
                     </span>
                     <div className="min-w-0">
@@ -1286,7 +1286,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
          ───────────────────────────────────────────────────────────────────── */}
       <div className="bg-white rounded-3xl border border-stone-200/90 shadow-xs p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#008000] text-white flex items-center justify-center shadow-xs shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#409715] text-white flex items-center justify-center shadow-xs shrink-0">
             <Palette className="w-6 h-6" />
           </div>
           <div>
@@ -1329,7 +1329,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
             className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer shadow-sm ${
               isSaving
                 ? "bg-stone-300 text-stone-500 cursor-not-allowed"
-                : "bg-[#008000] hover:bg-[#003403] text-white active:scale-95 shadow-[#008000]/20"
+                : "bg-[#409715] hover:bg-[#1D4708] text-white active:scale-95 shadow-[#409715]/20"
             }`}
           >
             {isSaving ? (
@@ -1364,7 +1364,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               onClick={() => handleTabSwitch(tab.id)}
               className={`flex-1 min-w-[170px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-center cursor-pointer ${
                 activePageTab === tab.id
-                  ? "bg-white text-[#008000] shadow-xs"
+                  ? "bg-white text-[#409715] shadow-xs"
                   : "text-stone-600 hover:text-stone-900 hover:bg-white/60"
               }`}
             >
@@ -1391,7 +1391,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                   onClick={() => handleThemeGroupSwitch(grp.id)}
                   className={`flex-1 min-w-[150px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     isActive
-                      ? "bg-[#008000] text-white shadow-xs"
+                      ? "bg-[#409715] text-white shadow-xs"
                       : "text-stone-700 hover:bg-white/80"
                   }`}
                 >
@@ -1408,7 +1408,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               {/* 1. ANNOUNCEMENT BAR */}
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center gap-2.5 border-b border-stone-100 pb-3">
-                  <Tag className="w-5 h-5 text-[#008000]" />
+                  <Tag className="w-5 h-5 text-[#409715]" />
                   <h3 className="text-base font-extrabold text-stone-900">
                     1. Top Announcement Bar
                   </h3>
@@ -1440,7 +1440,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               {/* 2. NAVBAR & LOGO */}
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center gap-2.5 border-b border-stone-100 pb-3">
-                  <Layers className="w-5 h-5 text-[#008000]" />
+                  <Layers className="w-5 h-5 text-[#409715]" />
                   <h3 className="text-base font-extrabold text-stone-900">
                     2. Navigation Bar & Logo
                   </h3>
@@ -1487,7 +1487,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
-                    <Sparkles className="w-5 h-5 text-[#008000]" />
+                    <Sparkles className="w-5 h-5 text-[#409715]" />
                     <div>
                       <h3 className="text-base font-extrabold text-stone-900">
                         3. Festive Maha Sale Banner & Video Carousel
@@ -1528,7 +1528,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-1">
                   <div className="bg-stone-50/70 p-4 rounded-2xl border border-stone-200/70 space-y-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-[#008000] text-white text-[11px] font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-[#409715] text-white text-[11px] font-bold">
                         Slide 1
                       </span>
                       <h4 className="text-xs font-black text-stone-800 uppercase tracking-wider font-mono">
@@ -1639,7 +1639,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-6">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <ShieldCheck className="w-5 h-5 text-[#008000]" />
+                    <ShieldCheck className="w-5 h-5 text-[#409715]" />
                     <div>
                       <h3 className="text-base font-extrabold text-stone-900">
                         4. Trust Badges & Quality Marquee Bar
@@ -1661,7 +1661,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       };
                       updateDraftWhole("trustBadges", [...current, newBadge]);
                     }}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E7FFE4] hover:bg-[#CAFFC4] text-[#008000] text-xs font-bold transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ECF9E5] hover:bg-[#D8F2CA] text-[#409715] text-xs font-bold transition-all cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Pillar Badge</span>
@@ -1679,7 +1679,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                         className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-3 relative"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono font-bold text-[#008000] uppercase">
+                          <span className="text-[10px] font-mono font-bold text-[#409715] uppercase">
                             Pillar #{idx + 1}
                           </span>
                           <button
@@ -1766,7 +1766,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                           certificates: [...current, newCert],
                         });
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E7FFE4] hover:bg-[#CAFFC4] text-[#008000] text-xs font-bold transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ECF9E5] hover:bg-[#D8F2CA] text-[#409715] text-xs font-bold transition-all cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Marquee Logo</span>
@@ -1816,7 +1816,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       {(cmsDraft?.trustMarquee?.certificates || []).map((cert, cIdx) => (
                         <div key={cert.id || cIdx} className="p-3 bg-stone-50 rounded-xl border border-stone-200 space-y-2 relative">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-mono font-bold text-[#008000] uppercase">
+                            <span className="text-[10px] font-mono font-bold text-[#409715] uppercase">
                               Marquee Logo #{cIdx + 1}
                             </span>
                             <button
@@ -1885,7 +1885,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <Store className="w-5 h-5 text-[#008000]" />
+                    <Store className="w-5 h-5 text-[#409715]" />
                     <div>
                       <h3 className="text-base font-extrabold text-stone-900">
                         5. Visual Category Row (Circular Navbar Thumbnails)
@@ -1913,7 +1913,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       ];
                       updateDraft("departmentSection", "departments", next);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold transition-all shadow-xs cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold transition-all shadow-xs cursor-pointer self-start sm:self-auto"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Category</span>
@@ -1933,7 +1933,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                         }`}
                       >
                         <div className="flex items-center justify-between pb-1 border-b border-stone-200/70">
-                          <span className="text-[10px] font-mono font-bold text-[#008000] uppercase">
+                          <span className="text-[10px] font-mono font-bold text-[#409715] uppercase">
                             #{idx + 1} {cat.name || "Category"}
                           </span>
 
@@ -1947,7 +1947,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                                 updateDraft("departmentSection", "departments", updated);
                               }}
                               className={`relative inline-flex h-4 w-7 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                                isCatEnabled ? "bg-[#008000]" : "bg-stone-300"
+                                isCatEnabled ? "bg-[#409715]" : "bg-stone-300"
                               }`}
                               title={isCatEnabled ? "Disable category" : "Enable category"}
                             >
@@ -2022,7 +2022,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
 
                 <div className="p-3 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl flex items-center justify-between text-xs text-emerald-950 font-medium">
                   <span>✦ The solid-colored circular <strong>"Shop All"</strong> icon button is permanently fixed on the far right of the row.</span>
-                  <span className="font-mono text-[10px] uppercase font-bold text-[#008000] bg-white px-2 py-0.5 rounded-full border border-emerald-300">
+                  <span className="font-mono text-[10px] uppercase font-bold text-[#409715] bg-white px-2 py-0.5 rounded-full border border-emerald-300">
                     Always Active
                   </span>
                 </div>
@@ -2032,7 +2032,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <TrendingUp className="w-5 h-5 text-[#008000]" />
+                    <TrendingUp className="w-5 h-5 text-[#409715]" />
                     <div>
                       <h3 className="text-base font-extrabold text-stone-900">
                         6. Shop Our Best Sellers
@@ -2050,7 +2050,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       onClick={() => updateDraft("bestSellersSection", "mode", "auto")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         cmsDraft?.bestSellersSection?.mode !== "manual"
-                          ? "bg-[#008000] text-white shadow-xs"
+                          ? "bg-[#409715] text-white shadow-xs"
                           : "text-stone-600 hover:text-stone-900"
                       }`}
                     >
@@ -2061,7 +2061,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       onClick={() => updateDraft("bestSellersSection", "mode", "manual")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         cmsDraft?.bestSellersSection?.mode === "manual"
-                          ? "bg-[#008000] text-white shadow-xs"
+                          ? "bg-[#409715] text-white shadow-xs"
                           : "text-stone-600 hover:text-stone-900"
                       }`}
                     >
@@ -2095,7 +2095,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                 {cmsDraft?.bestSellersSection?.mode === "manual" ? (
                   <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-2xl space-y-4">
                     <div>
-                      <h4 className="text-sm font-extrabold text-[#003403]">
+                      <h4 className="text-sm font-extrabold text-[#1D4708]">
                         Assign Products to the 4 Best Seller Slots
                       </h4>
                       <p className="text-xs text-stone-600">
@@ -2122,8 +2122,8 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                   </div>
                 ) : (
                   <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#008000] shrink-0" />
-                    <p className="text-xs text-[#003403] font-medium">
+                    <CheckCircle2 className="w-5 h-5 text-[#409715] shrink-0" />
+                    <p className="text-xs text-[#1D4708] font-medium">
                       Automatic Sales Ranking is enabled. The top 4 products with the highest order volume are dynamically rendered.
                     </p>
                   </div>
@@ -2133,7 +2133,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               {/* 7. FEATURED FARM HARVESTS (EDIT HEADINGS & PICK 3 FEATURED PRODUCTS) */}
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-5">
                 <div className="flex items-center gap-2.5 border-b border-stone-100 pb-3">
-                  <ShoppingBag className="w-5 h-5 text-[#008000]" />
+                  <ShoppingBag className="w-5 h-5 text-[#409715]" />
                   <div>
                     <h3 className="text-base font-extrabold text-stone-900">
                       7. Featured Farm Harvests
@@ -2199,7 +2199,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <Gift className="w-5 h-5 text-[#008000]" />
+                    <Gift className="w-5 h-5 text-[#409715]" />
                     <div>
                       <h3 className="text-base font-extrabold text-stone-900">
                         8. Value Added Combos & Gifting
@@ -2264,7 +2264,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                           onClick={() => setActiveComboGroup(grp.id)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                             activeComboGroup === grp.id
-                              ? "bg-white text-[#008000] shadow-xs"
+                              ? "bg-white text-[#409715] shadow-xs"
                               : "text-stone-600 hover:text-stone-900"
                           }`}
                         >
@@ -2278,7 +2278,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                   {activeComboGroup === "monthly" && (
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-[#008000] uppercase tracking-wider">
+                        <span className="text-xs font-mono font-bold text-[#409715] uppercase tracking-wider">
                           Group A: Monthly Ration Kits ({monthlyCombos.length} Packs)
                         </span>
                         <button
@@ -2298,7 +2298,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                             };
                             updateDraft("combosSection", "monthlyCombos", [...monthlyCombos, newKit]);
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E7FFE4] hover:bg-[#CAFFC4] text-[#008000] text-xs font-bold transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ECF9E5] hover:bg-[#D8F2CA] text-[#409715] text-xs font-bold transition-all cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Monthly Kit</span>
@@ -2312,7 +2312,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                             className="p-4 bg-stone-50 rounded-2xl border border-stone-200/90 space-y-3 relative text-left"
                           >
                             <div className="flex items-center justify-between border-b border-stone-200/60 pb-2">
-                              <span className="text-[10px] font-mono font-bold text-[#008000] uppercase">
+                              <span className="text-[10px] font-mono font-bold text-[#409715] uppercase">
                                 Monthly Pack #{idx + 1}
                               </span>
                               {monthlyCombos.length > 1 && (
@@ -2441,7 +2441,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                   {activeComboGroup === "weekly" && (
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-[#008000] uppercase tracking-wider">
+                        <span className="text-xs font-mono font-bold text-[#409715] uppercase tracking-wider">
                           Group B: Weekly Fresh Batch Duos ({weeklyCombos.length} Packs)
                         </span>
                         <button
@@ -2460,7 +2460,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                             };
                             updateDraft("combosSection", "weeklyCombos", [...weeklyCombos, newDuo]);
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E7FFE4] hover:bg-[#CAFFC4] text-[#008000] text-xs font-bold transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ECF9E5] hover:bg-[#D8F2CA] text-[#409715] text-xs font-bold transition-all cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Weekly Duo</span>
@@ -2474,7 +2474,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                             className="p-4 bg-stone-50 rounded-2xl border border-stone-200/90 space-y-3 relative text-left"
                           >
                             <div className="flex items-center justify-between border-b border-stone-200/60 pb-2">
-                              <span className="text-[10px] font-mono font-bold text-[#008000] uppercase">
+                              <span className="text-[10px] font-mono font-bold text-[#409715] uppercase">
                                 Weekly Pack #{idx + 1}
                               </span>
                               {weeklyCombos.length > 1 && (
@@ -2569,7 +2569,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                   {activeComboGroup === "value" && (
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-[#008000] uppercase tracking-wider">
+                        <span className="text-xs font-mono font-bold text-[#409715] uppercase tracking-wider">
                           Group C: Value Added Combos ({valueCombos.length} Packs)
                         </span>
                         <button
@@ -2588,7 +2588,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                             };
                             updateDraft("combosSection", "valueCombos", [...valueCombos, newPack]);
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E7FFE4] hover:bg-[#CAFFC4] text-[#008000] text-xs font-bold transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ECF9E5] hover:bg-[#D8F2CA] text-[#409715] text-xs font-bold transition-all cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Value Pack</span>
@@ -2602,7 +2602,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                             className="p-4 bg-stone-50 rounded-2xl border border-stone-200/90 space-y-3 relative text-left"
                           >
                             <div className="flex items-center justify-between border-b border-stone-200/60 pb-2">
-                              <span className="text-[10px] font-mono font-bold text-[#008000] uppercase">
+                              <span className="text-[10px] font-mono font-bold text-[#409715] uppercase">
                                 Value Pack #{idx + 1}
                               </span>
                               {valueCombos.length > 1 && (
@@ -2705,7 +2705,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <FileText className="w-5 h-5 text-[#008000]" />
+                    <FileText className="w-5 h-5 text-[#409715]" />
                     <div>
                       <h3 className="text-base font-extrabold text-stone-900">
                         9. Traditional Mill Heritage (4 Craft Stages)
@@ -2730,7 +2730,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                         )
                       }
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        cmsDraft?.millHeritage?.enabled !== false ? "bg-[#008000]" : "bg-stone-300"
+                        cmsDraft?.millHeritage?.enabled !== false ? "bg-[#409715]" : "bg-stone-300"
                       }`}
                     >
                       <span
@@ -2799,7 +2799,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               {/* 10. DIET CONCERNS (3 BOTANICALS + 3 PILLARS) */}
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center gap-2.5 border-b border-stone-100 pb-3">
-                  <Sparkles className="w-5 h-5 text-[#008000]" />
+                  <Sparkles className="w-5 h-5 text-[#409715]" />
                   <h3 className="text-base font-extrabold text-stone-900">
                     10. Shop by Diet & Wellness Concern
                   </h3>
@@ -2857,7 +2857,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                     const card = cmsDraft?.dietConcern?.cards?.[idx] || {};
                     return (
                       <div key={idx} className="p-3 bg-stone-50 rounded-2xl border border-stone-200 space-y-2">
-                        <span className="text-[10px] font-mono font-bold text-[#008000]">
+                        <span className="text-[10px] font-mono font-bold text-[#409715]">
                           Pillar 0{idx + 1}
                         </span>
                         <FormInput
@@ -2890,7 +2890,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               {/* 11. NILA GUIDE */}
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center gap-2.5 border-b border-stone-100 pb-3">
-                  <HelpCircle className="w-5 h-5 text-[#008000]" />
+                  <HelpCircle className="w-5 h-5 text-[#409715]" />
                   <h3 className="text-base font-extrabold text-stone-900">
                     11. Nila Nutrition Assistant Callout
                   </h3>
@@ -2938,7 +2938,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <Truck className="w-5 h-5 text-[#008000]" />
+                    <Truck className="w-5 h-5 text-[#409715]" />
                     <h3 className="text-base font-extrabold text-stone-900">
                       12. Quick Commerce Partners
                     </h3>
@@ -2956,7 +2956,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       };
                       updateDraft("quickCommerce", "platforms", [...current, newP]);
                     }}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E7FFE4] hover:bg-[#CAFFC4] text-[#008000] text-xs font-bold transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ECF9E5] hover:bg-[#D8F2CA] text-[#409715] text-xs font-bold transition-all cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Partner</span>
@@ -2982,7 +2982,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                   {(cmsDraft?.quickCommerce?.platforms || []).map((partner, idx) => (
                     <div key={partner.id || idx} className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold text-[#008000]">
+                        <span className="text-[10px] font-mono font-bold text-[#409715]">
                           Partner #{idx + 1}
                         </span>
                         <button
@@ -3044,7 +3044,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <Star className="w-5 h-5 text-[#008000]" />
+                    <Star className="w-5 h-5 text-[#409715]" />
                     <h3 className="text-base font-extrabold text-stone-900">
                       13. Customer Testimonials
                     </h3>
@@ -3063,7 +3063,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       };
                       updateDraftWhole("testimonials", [...current, newReview]);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Review</span>
@@ -3084,7 +3084,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                       className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-3 relative"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold text-[#008000]">
+                        <span className="text-[10px] font-mono font-bold text-[#409715]">
                           Review #{idx + 1}
                         </span>
                         <button
@@ -3157,7 +3157,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               {/* 14. FOOTER */}
               <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs space-y-4">
                 <div className="flex items-center gap-2.5 border-b border-stone-100 pb-3">
-                  <FileText className="w-5 h-5 text-[#008000]" />
+                  <FileText className="w-5 h-5 text-[#409715]" />
                   <h3 className="text-base font-extrabold text-stone-900">
                     14. Storefront Footer & Legal Info
                   </h3>
@@ -3238,7 +3238,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
       {activePageTab === "shop" && (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-xs space-y-6">
           <div className="flex items-center gap-3 border-b border-stone-100 pb-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
@@ -3297,7 +3297,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
       {activePageTab === "cart" && (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-xs space-y-6">
           <div className="flex items-center gap-3 border-b border-stone-100 pb-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center">
               <DollarSign className="w-5 h-5" />
             </div>
             <div>
@@ -3341,7 +3341,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
       {activePageTab === "track" && (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-xs space-y-6">
           <div className="flex items-center gap-3 border-b border-stone-100 pb-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center">
               <Truck className="w-5 h-5" />
             </div>
             <div>
@@ -3401,7 +3401,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
                 { step: "05", def: "Delivered to Doorstep" },
               ].map((s, idx) => (
                 <div key={s.step} className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                  <span className="text-[10px] font-mono font-bold text-[#008000] block mb-1">
+                  <span className="text-[10px] font-mono font-bold text-[#409715] block mb-1">
                     Step {s.step}
                   </span>
                   <input
@@ -3453,7 +3453,7 @@ export default function CmsStudio({ initialTab = "home", onTabChange, showToast 
               type="button"
               onClick={handleSaveAll}
               disabled={isSaving}
-              className="px-5 py-1.5 rounded-full bg-[#008000] hover:bg-[#076D08] text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md flex items-center gap-1.5"
+              className="px-5 py-1.5 rounded-full bg-[#409715] hover:bg-[#337A10] text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md flex items-center gap-1.5"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{isSaving ? "Publishing..." : "Publish Live to Store"}</span>

@@ -12,9 +12,7 @@ import {
   Palette,
   Settings,
   Search,
-  Bell,
   LogOut,
-  ExternalLink,
   ChevronRight,
   Filter,
   Plus,
@@ -28,7 +26,6 @@ import {
   CheckCircle2,
   XCircle,
   AlertTriangle,
-  Calendar,
   Save,
   Trash2,
   Info,
@@ -434,8 +431,6 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
   };
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [globalSearch, setGlobalSearch] = useState("");
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
 
   const showToast = (msg) => {
@@ -488,17 +483,17 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
 
   if (!currentAdmin) {
     return (
-      <div className="font-outfit min-h-screen bg-[#003403] text-white flex items-center justify-center p-6 select-none">
+      <div className="font-outfit min-h-screen bg-[#409715] text-white flex items-center justify-center p-6 select-none">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-bold text-emerald-200 tracking-wide">Restoring secure session...</p>
+          <div className="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm font-bold text-[#ECF9E5] tracking-wide">Restoring secure session...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="font-outfit min-h-screen bg-[#F7F9F6] text-stone-800 flex antialiased overflow-x-hidden selection:bg-[#CAFFC4] selection:text-[#003403]">
+    <div className="font-outfit min-h-screen bg-[#F7F9F6] text-stone-800 flex antialiased overflow-x-hidden selection:bg-[#D8F2CA] selection:text-[#1D4708]">
       
       {/* ── GOOGLE FONT INJECTION (Exact Outfit font from reference image) ── */}
       <style>{`
@@ -510,8 +505,8 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
 
       {/* Floating Toast Notification */}
       {toastMsg && (
-        <div className="fixed top-5 right-5 z-60 bg-[#003403] text-white px-5 py-3 rounded-2xl shadow-2xl border border-[#29FE1D]/40 flex items-center gap-3 animate-in fade-in slide-in-from-top-3">
-          <CheckCircle2 className="w-5 h-5 text-[#29FE1D]" />
+        <div className="fixed top-5 right-5 z-60 bg-[#409715] text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/35 flex items-center gap-3 animate-in fade-in slide-in-from-top-3">
+          <CheckCircle2 className="w-5 h-5 text-white" />
           <span className="text-xs font-bold tracking-wide">{toastMsg}</span>
         </div>
       )}
@@ -525,19 +520,19 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          1. FIXED LEFT SIDEBAR (Dark Forest Green: #003403)
+          1. FIXED LEFT SIDEBAR (Valam Logo Green: #409715)
       ───────────────────────────────────────────────────────────── */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#003403] text-white flex flex-col justify-between border-r border-[#0B5C0D] transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-[#409715] to-[#327A10] text-white flex flex-col justify-between border-r border-[#337A10] transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         }`}
       >
-        {/* TOP BRAND HEADER: ONLY LOGO & SUPER ADMIN (Crystal Clear Visible Font Colors) */}
-        <div className="px-6 py-6 border-b border-[#0B5C0D]/80 bg-gradient-to-b from-[#002802] to-[#003403]">
+        {/* TOP BRAND HEADER: ONLY LOGO & SUPER ADMIN */}
+        <div className="px-6 py-6 border-b border-white/20 bg-[#358011]/50">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3.5">
               {/* Valam Brand Logo */}
-              <div className="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shadow-black/25 ring-2 ring-[#08E500]/40 overflow-hidden">
+              <div className="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shadow-black/20 ring-2 ring-white/45 overflow-hidden">
                 {dynamicLogo ? (
                   <img
                     src={dynamicLogo}
@@ -548,18 +543,21 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                     }}
                   />
                 ) : (
-                  <span className="text-[#008000] font-black text-2xl font-serif">V</span>
+                  <span className="text-[#409715] font-black text-2xl font-serif">V</span>
                 )}
               </div>
 
-              {/* Crystal Clear Typography: Bright White & Mint Green */}
+              {/* Crystal Clear Typography */}
               <div>
-                <h1 className="text-xl font-extrabold tracking-tight text-white leading-none">
+                <h1
+                  style={{ color: "#FFFFFF" }}
+                  className="text-xl font-extrabold tracking-tight !text-white leading-none"
+                >
                   Valam
                 </h1>
                 <div className="flex items-center gap-1.5 mt-1">
-                  <span className="w-2 h-2 rounded-full bg-[#29FE1D] animate-pulse" />
-                  <span className="text-xs font-bold tracking-wide text-[#CAFFC4] uppercase">
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                  <span className="text-xs font-bold tracking-wide text-[#ECF9E5] uppercase">
                     {roleDisplayName}
                   </span>
                 </div>
@@ -569,7 +567,7 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
             {/* Mobile close button */}
             <button
               onClick={() => setSidebarOpen(false)}
-              className="lg:hidden p-2 text-stone-300 hover:text-white rounded-xl hover:bg-white/10"
+              className="lg:hidden p-2 text-white/80 hover:text-white rounded-xl hover:bg-white/15"
             >
               <X className="w-5 h-5" />
             </button>
@@ -577,7 +575,7 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
         </div>
 
         {/* SIDEBAR NAVIGATION ITEMS (Directly Under Header, No Numbers, No "Main Navigation" text) */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5 scrollbar-thin scrollbar-thumb-[#0B5C0D] scrollbar-track-transparent">
+        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5 scrollbar-thin scrollbar-thumb-white/25 scrollbar-track-transparent">
           {authorizedNavItems.map((nav) => {
             const Icon = nav.icon;
             const isActive = activeMainId === nav.id;
@@ -591,14 +589,14 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                   onClick={() => handleToggleMenu(nav)}
                   className={`w-full group flex items-center justify-between px-4 py-3 rounded-2xl text-left transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-[#008000] text-white shadow-lg shadow-[#008000]/35 font-bold ring-1 ring-[#5BFF50]/50"
-                      : "text-[#E7FFE4]/85 hover:bg-[#076D08]/60 hover:text-white font-medium"
+                      ? "bg-white text-[#1D4708] shadow-lg font-bold ring-1 ring-white/80"
+                      : "text-white/95 hover:bg-white/15 hover:text-white font-medium"
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
                     <Icon
                       className={`w-5 h-5 transition-transform duration-200 group-hover:scale-110 ${
-                        isActive ? "text-white" : "text-[#99FF90]/80 group-hover:text-white"
+                        isActive ? "text-[#409715]" : "text-white/90 group-hover:text-white"
                       }`}
                     />
 
@@ -611,15 +609,31 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                   <div className="flex items-center gap-2">
                     {nav.badgeType === "radar" && (
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#29FE1D] opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#29FE1D]" />
+                        <span
+                          className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                            isActive ? "bg-[#409715]" : "bg-white"
+                          }`}
+                        />
+                        <span
+                          className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
+                            isActive ? "bg-[#409715]" : "bg-white"
+                          }`}
+                        />
                       </span>
                     )}
 
                     {nav.badgeType === "pulse" && (
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-90" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#08E500]" />
+                        <span
+                          className={`animate-pulse absolute inline-flex h-full w-full rounded-full opacity-90 ${
+                            isActive ? "bg-[#409715]" : "bg-white"
+                          }`}
+                        />
+                        <span
+                          className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
+                            isActive ? "bg-[#409715]" : "bg-[#ECF9E5]"
+                          }`}
+                        />
                       </span>
                     )}
 
@@ -627,8 +641,8 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                       <span
                         className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full transition-colors ${
                           isActive
-                            ? "bg-[#003403]/90 text-[#CAFFC4] border border-[#5BFF50]/40"
-                            : "bg-[#076D08] text-[#E7FFE4]"
+                            ? "bg-[#ECF9E5] text-[#1D4708] border border-[#409715]/25"
+                            : "bg-white/20 text-white border border-white/20"
                         }`}
                       >
                         {nav.badge}
@@ -638,7 +652,13 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                     {hasSub && (
                       <ChevronRight
                         className={`w-4 h-4 transition-transform duration-200 ${
-                          isExpanded ? "rotate-90 text-[#CAFFC4]" : "text-stone-400 opacity-60"
+                          isExpanded
+                            ? isActive
+                              ? "rotate-90 text-[#409715]"
+                              : "rotate-90 text-white"
+                            : isActive
+                              ? "text-[#409715]"
+                              : "text-white/75"
                         }`}
                       />
                     )}
@@ -647,7 +667,7 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
 
                 {/* Sub-items directly in sidebar for instant 1-click opening */}
                 {isExpanded && hasSub && (
-                  <div className="pl-4 pr-1 py-1 space-y-1 border-l-2 border-[#0B5C0D] ml-5 my-1">
+                  <div className="pl-4 pr-1 py-1 space-y-1 border-l-2 border-white/30 ml-5 my-1">
                     {nav.subItems.map((sub) => {
                       const isSubActive = isActive && currentSubId === sub.id;
                       let count = sub.count;
@@ -668,8 +688,8 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                           }}
                           className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                             isSubActive
-                              ? "bg-[#29FE1D]/20 text-[#29FE1D] font-bold ring-1 ring-[#29FE1D]/40"
-                              : "text-[#CAFFC4]/75 hover:bg-white/5 hover:text-white"
+                              ? "bg-white text-[#1D4708] font-bold shadow-xs"
+                              : "text-white/90 hover:bg-white/15 hover:text-white"
                           }`}
                         >
                           <span className="truncate">{sub.label}</span>
@@ -677,8 +697,8 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
                             <span
                               className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
                                 isSubActive
-                                  ? "bg-[#29FE1D] text-[#003403]"
-                                  : "bg-[#0B5C0D] text-[#CAFFC4]"
+                                  ? "bg-[#409715] text-white"
+                                  : "bg-white/20 text-white"
                               }`}
                             >
                               {count}
@@ -695,17 +715,17 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
         </div>
 
         {/* Master Admin Profile & Logout */}
-        <div className="p-3.5 border-t border-[#0B5C0D] bg-[#002802]">
-          <div className="flex items-center justify-between p-2.5 rounded-2xl bg-white/5 border border-white/5">
+        <div className="p-3.5 border-t border-white/20 bg-[#2E6F0E]/60">
+          <div className="flex items-center justify-between p-2.5 rounded-2xl bg-white/15 border border-white/20">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#008000] to-[#08E500] flex items-center justify-center font-bold text-white text-sm shadow-md">
+              <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center font-bold text-[#409715] text-sm shadow-md">
                 {currentAdmin.name?.charAt(0) || "S"}
               </div>
               <div className="leading-tight">
                 <p className="text-sm font-bold text-white truncate max-w-[120px]">
                   {currentAdmin.name || "Staff Member"}
                 </p>
-                <p className="text-xs text-[#99FF90]/80 font-medium capitalize">
+                <p className="text-xs text-[#ECF9E5] font-medium capitalize">
                   {roleDisplayName}
                 </p>
               </div>
@@ -714,7 +734,7 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
             <button
               onClick={handleLogout}
               title={`Logout from ${roleDisplayName}`}
-              className="p-2 text-stone-300 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-colors cursor-pointer"
+              className="p-2 text-white/85 hover:text-white hover:bg-rose-500/80 rounded-xl transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -725,132 +745,21 @@ export default function SuperAdminDashboard({ onLogout, currentUser }) {
       {/* ─────────────────────────────────────────────────────────────
           2. MAIN CONTENT VIEWPORT
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex-1 lg:pl-72 flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
+      <div className="flex-1 lg:pl-72 flex flex-col min-h-screen w-full min-w-0 max-w-full overflow-x-hidden">
         
-        {/* Top Header Bar */}
-        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between shadow-2xs">
-          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 text-stone-600 hover:text-stone-900 rounded-xl hover:bg-stone-100 cursor-pointer shrink-0"
-              aria-label="Toggle navigation menu"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-
-            {/* Breadcrumb Navigation */}
-            <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-stone-500 truncate">
-              <span className="text-[#008000] font-bold">Valam</span>
-              <span>/</span>
-              <span className="text-stone-900 capitalize truncate">{currentNav.label}</span>
-              {currentNav.subItems.length > 0 && (
-                <>
-                  <span>/</span>
-                  <span className="text-[#008000] font-bold capitalize truncate">
-                    {currentNav.subItems.find((s) => s.id === currentSubId)?.label || ""}
-                  </span>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Quick Actions & Search */}
-          <div className="flex items-center gap-3">
-            {/* Global Search */}
-            <div className="relative hidden md:block w-72 lg:w-80">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
-              <input
-                type="text"
-                value={globalSearch}
-                onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder="Search orders, SKU, pincodes..."
-                className="w-full pl-10 pr-12 py-2 text-xs font-medium bg-stone-50 border border-stone-200 rounded-2xl focus:outline-hidden focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/10 transition-all"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-stone-400 border border-stone-200 px-1.5 py-0.5 rounded-md bg-white">
-                ⌘K
-              </span>
-            </div>
-
-            {/* View Live Store */}
-            <a
-              href="#/"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-[#008000] bg-[#E7FFE4] hover:bg-[#CAFFC4] rounded-2xl border border-[#99FF90] transition-colors"
-            >
-              <span>Live Store</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-
-            {/* Notifications Bell */}
-            <div className="relative">
-              <button
-                onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="relative p-2.5 text-stone-600 hover:text-stone-900 rounded-2xl hover:bg-stone-100 transition-colors cursor-pointer"
-              >
-                <Bell className="w-4 h-4" />
-                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#08E500] ring-2 ring-white" />
-              </button>
-
-              {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-3xl shadow-xl border border-stone-200 p-5 z-50">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-100">
-                    <h4 className="text-xs font-bold text-stone-900">Notifications</h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E7FFE4] text-[#008000]">
-                      3 New
-                    </span>
-                  </div>
-                  <div className="divide-y divide-stone-100 text-xs py-2">
-                    <div className="py-2.5">
-                      <p className="font-semibold text-stone-900">New Order #ORD-1092</p>
-                      <p className="text-stone-500 text-[11px]">₹1,240 • Groundnut Oil (5L) via UPI</p>
-                      <span className="text-[10px] text-stone-400">2 mins ago</span>
-                    </div>
-                    <div className="py-2.5">
-                      <p className="font-semibold text-amber-700">Pincode Service Check</p>
-                      <p className="text-stone-500 text-[11px]">Radius calculated for Ambasamudram (627401)</p>
-                      <span className="text-[10px] text-stone-400">10 mins ago</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Top Right Admin Profile & Date/Time Badge (Matching Reference Image) */}
-            <div className="hidden lg:flex items-center gap-3 pl-2 border-l border-stone-200">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-                  {currentAdmin.name?.charAt(0) || "S"}
-                </div>
-                <div className="leading-tight text-left">
-                  <p className="text-xs font-bold text-stone-900 leading-none capitalize">
-                    {roleDisplayName}
-                  </p>
-                  <p className="text-[10px] text-stone-500 font-medium">
-                    {currentAdmin.email || `${currentAdmin.username || "staff"}@valam.in`}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stone-100 text-stone-600 text-[11px] font-bold border border-stone-200">
-                <Calendar className="w-3.5 h-3.5 text-stone-500" />
-                <span>
-                  {new Date().toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  })}
-                </span>
-              </div>
-            </div>
-
-            {/* Operational Status Pill */}
-            <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#08E500] animate-pulse" />
-              <span>Operational</span>
-            </div>
-          </div>
-        </header>
+        {/* Mobile & Tablet Drawer Toggle Bar (hidden on laptop/desktop) */}
+        <div className="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3 flex items-center gap-3 shadow-2xs">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="p-2 text-stone-600 hover:text-stone-900 rounded-xl hover:bg-stone-100 cursor-pointer shrink-0"
+            aria-label="Toggle navigation menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+          <span className="text-sm font-bold text-stone-900 truncate capitalize">
+            {currentNav.label}
+          </span>
+        </div>
 
         {/* ─────────────────────────────────────────────────────────────
             3. WORKSPACE CONTENT AREA (Clean, Single Navigation in Left Bar)
@@ -948,7 +857,7 @@ function LogisticsShell({ subTab, showToast }) {
 
   return (
     <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-10 text-center text-stone-400 flex flex-col items-center">
-      <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
         <Truck className="w-6 h-6" />
       </div>
       <p className="text-sm font-bold text-stone-800">{getTitle()}</p>
@@ -1109,7 +1018,7 @@ function PincodeServiceabilityView({ showToast }) {
         <div className="lg:col-span-7 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-xs space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-stone-100">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
@@ -1121,7 +1030,7 @@ function PincodeServiceabilityView({ showToast }) {
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E7FFE4] text-[#008000]">
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#ECF9E5] text-[#409715]">
               Tamil Nadu Zone
             </span>
           </div>
@@ -1137,7 +1046,7 @@ function PincodeServiceabilityView({ showToast }) {
                   value={settings.hub_name}
                   onChange={(e) => setSettings({ ...settings, hub_name: e.target.value })}
                   placeholder="e.g. Valam Main Hub"
-                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 />
               </div>
 
@@ -1151,7 +1060,7 @@ function PincodeServiceabilityView({ showToast }) {
                   value={settings.hub_pincode}
                   onChange={(e) => setSettings({ ...settings, hub_pincode: e.target.value })}
                   placeholder="627001"
-                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 />
               </div>
 
@@ -1164,7 +1073,7 @@ function PincodeServiceabilityView({ showToast }) {
                   step="any"
                   value={settings.hub_latitude}
                   onChange={(e) => setSettings({ ...settings, hub_latitude: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 />
               </div>
 
@@ -1177,7 +1086,7 @@ function PincodeServiceabilityView({ showToast }) {
                   step="any"
                   value={settings.hub_longitude}
                   onChange={(e) => setSettings({ ...settings, hub_longitude: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 />
               </div>
 
@@ -1192,7 +1101,7 @@ function PincodeServiceabilityView({ showToast }) {
                     max="500"
                     value={settings.max_radius_km}
                     onChange={(e) => setSettings({ ...settings, max_radius_km: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                    className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                   />
                   <span className="text-xs font-bold text-stone-500">KM</span>
                 </div>
@@ -1206,7 +1115,7 @@ function PincodeServiceabilityView({ showToast }) {
                   type="number"
                   value={settings.shipping_fee}
                   onChange={(e) => setSettings({ ...settings, shipping_fee: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 />
               </div>
             </div>
@@ -1219,7 +1128,7 @@ function PincodeServiceabilityView({ showToast }) {
                 type="number"
                 value={settings.free_delivery_above}
                 onChange={(e) => setSettings({ ...settings, free_delivery_above: e.target.value })}
-                className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                className="w-full px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
               />
             </div>
 
@@ -1227,7 +1136,7 @@ function PincodeServiceabilityView({ showToast }) {
               <button
                 type="submit"
                 disabled={savingSettings}
-                className="flex items-center gap-2 px-5 py-2.5 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-2xl shadow-md shadow-[#008000]/25 transition-all cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2.5 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-2xl shadow-md shadow-[#409715]/25 transition-all cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{savingSettings ? "Saving Settings..." : "Save Delivery Settings"}</span>
@@ -1240,7 +1149,7 @@ function PincodeServiceabilityView({ showToast }) {
         <div className="lg:col-span-5 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-xs flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center gap-3 pb-3 border-b border-stone-100">
-              <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center">
                 <Compass className="w-5 h-5" />
               </div>
               <div>
@@ -1260,12 +1169,12 @@ function PincodeServiceabilityView({ showToast }) {
                 value={testPin}
                 onChange={(e) => setTestPin(e.target.value)}
                 placeholder="Enter 6-digit Pincode (e.g. 627002)"
-                className="flex-1 px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                className="flex-1 px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
               />
               <button
                 type="submit"
                 disabled={testingPin}
-                className="px-4 py-2 bg-[#008000] text-white text-xs font-bold rounded-xl hover:bg-[#076D08] transition-colors cursor-pointer"
+                className="px-4 py-2 bg-[#409715] text-white text-xs font-bold rounded-xl hover:bg-[#337A10] transition-colors cursor-pointer"
               >
                 {testingPin ? "Checking..." : "Verify"}
               </button>
@@ -1276,13 +1185,13 @@ function PincodeServiceabilityView({ showToast }) {
               <div
                 className={`mt-4 p-4 rounded-2xl border text-xs space-y-2 animate-in fade-in ${
                   testResult.deliverable
-                    ? "bg-[#E7FFE4]/50 border-[#99FF90] text-stone-800"
+                    ? "bg-[#ECF9E5]/50 border-[#B5E69A] text-stone-800"
                     : "bg-rose-50 border-rose-200 text-rose-800"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   {testResult.deliverable ? (
-                    <CheckCircle2 className="w-5 h-5 text-[#008000] shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[#409715] shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
                   )}
@@ -1294,14 +1203,14 @@ function PincodeServiceabilityView({ showToast }) {
                 <p className="text-xs opacity-90">{testResult.message}</p>
 
                 {testResult.deliverable && (
-                  <div className="pt-2 border-t border-[#99FF90]/60 grid grid-cols-2 gap-2 text-[11px] font-semibold">
+                  <div className="pt-2 border-t border-[#B5E69A]/60 grid grid-cols-2 gap-2 text-[11px] font-semibold">
                     <div>
                       <span className="text-stone-500 block">Distance:</span>
                       <span>{testResult.distanceKm != null ? `${testResult.distanceKm} km` : "Within Zone"}</span>
                     </div>
                     <div>
                       <span className="text-stone-500 block">Next Sunday Batch:</span>
-                      <span className="text-[#008000] font-bold">{testResult.nextSundayDate || "Upcoming Sunday"}</span>
+                      <span className="text-[#409715] font-bold">{testResult.nextSundayDate || "Upcoming Sunday"}</span>
                     </div>
                   </div>
                 )}
@@ -1310,7 +1219,7 @@ function PincodeServiceabilityView({ showToast }) {
           </div>
 
           <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200/60 text-[11px] text-stone-500 flex items-start gap-2">
-            <Info className="w-4 h-4 text-[#008000] shrink-0 mt-0.5" />
+            <Info className="w-4 h-4 text-[#409715] shrink-0 mt-0.5" />
             <span>
               Orders are validated against Tamil Nadu prefixes (60–64), geodesic radius from your hub, and manual override lists.
             </span>
@@ -1343,7 +1252,7 @@ function PincodeServiceabilityView({ showToast }) {
               value={newOverride.pincode}
               onChange={(e) => setNewOverride({ ...newOverride, pincode: e.target.value })}
               placeholder="Pincode (6 digits)"
-              className="w-full px-3 py-2 text-xs font-semibold bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+              className="w-full px-3 py-2 text-xs font-semibold bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
               required
             />
           </div>
@@ -1365,14 +1274,14 @@ function PincodeServiceabilityView({ showToast }) {
               value={newOverride.reason}
               onChange={(e) => setNewOverride({ ...newOverride, reason: e.target.value })}
               placeholder="Reason (e.g. VIP bulk order, courier delivery issues...)"
-              className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+              className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
             />
           </div>
 
           <button
             type="submit"
             disabled={submittingOverride}
-            className="w-full md:w-auto px-4 py-2 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full md:w-auto px-4 py-2 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Rule</span>
@@ -1409,7 +1318,7 @@ function PincodeServiceabilityView({ showToast }) {
                       <span
                         className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] uppercase ${
                           row.status === "allow"
-                            ? "bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]"
+                            ? "bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]"
                             : "bg-rose-50 text-rose-600 border border-rose-200"
                         }`}
                       >
@@ -1470,7 +1379,7 @@ function ProductsShell({ subTab, products, showToast }) {
           <input
             type="text"
             placeholder={`Search in ${subTab === "all_products" ? "catalog products..." : "categories..."}`}
-            className="w-full pl-10 pr-4 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:border-[#008000]"
+            className="w-full pl-10 pr-4 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:border-[#409715]"
           />
         </div>
         <div className="flex items-center gap-2">
@@ -1488,7 +1397,7 @@ function ProductsShell({ subTab, products, showToast }) {
       <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs overflow-hidden">
         {products.length === 0 ? (
           <div className="p-10 text-center text-stone-400 flex flex-col items-center">
-            <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
               <Boxes className="w-6 h-6" />
             </div>
             <p className="text-sm font-bold text-stone-800">Product Catalog Ready</p>
@@ -1521,7 +1430,7 @@ function ProductsShell({ subTab, products, showToast }) {
                           className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                             schedule === "sunday_only"
                               ? "bg-amber-100 text-amber-800 border border-amber-300"
-                              : "bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]"
+                              : "bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]"
                           }`}
                         >
                           {schedule === "sunday_only" ? "Sunday-Only Batch" : "Standard Daily"}
@@ -1530,7 +1439,7 @@ function ProductsShell({ subTab, products, showToast }) {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => toggleSchedule(p.id, schedule)}
-                          className="px-3 py-1.5 text-xs font-bold rounded-xl border border-stone-200 hover:border-[#008000] hover:text-[#008000] transition-colors cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-bold rounded-xl border border-stone-200 hover:border-[#409715] hover:text-[#409715] transition-colors cursor-pointer"
                         >
                           {schedule === "sunday_only" ? "Switch to Standard" : "Set Sunday-Only"}
                         </button>
@@ -1562,11 +1471,11 @@ function DashboardOverviewShell() {
           { title: "Fulfillment SLA", val: "98.4%", change: "+0.6%", up: true, desc: "within 24 hrs" },
           { title: "Pincodes Covered", val: "40 km", change: "TN Only", up: true, desc: "Tirunelveli Hub" },
         ].map((stat, i) => (
-          <div key={i} className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs hover:border-[#008000]/40 transition-colors">
+          <div key={i} className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs hover:border-[#409715]/40 transition-colors">
             <p className="text-xs font-semibold text-stone-500 uppercase tracking-wider">{stat.title}</p>
             <div className="flex items-baseline justify-between mt-2.5">
               <h3 className="text-2xl font-black text-stone-900">{stat.val}</h3>
-              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${stat.up ? "bg-[#E7FFE4] text-[#008000]" : "bg-rose-50 text-rose-600"}`}>
+              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${stat.up ? "bg-[#ECF9E5] text-[#409715]" : "bg-rose-50 text-rose-600"}`}>
                 {stat.change}
               </span>
             </div>
@@ -1582,14 +1491,14 @@ function DashboardOverviewShell() {
             <h3 className="text-base font-bold text-stone-900">Live Store Activity Feed</h3>
             <p className="text-xs text-stone-500">Real-time pulse of orders, stock triggers, and customer carts.</p>
           </div>
-          <button className="text-xs font-bold text-[#008000] hover:underline flex items-center gap-1.5 cursor-pointer">
+          <button className="text-xs font-bold text-[#409715] hover:underline flex items-center gap-1.5 cursor-pointer">
             <span>Refresh Feed</span>
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
         </div>
 
         <div className="py-10 flex flex-col items-center justify-center text-center text-stone-400">
-          <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+          <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
             <LayoutDashboard className="w-6 h-6" />
           </div>
           <p className="text-sm font-bold text-stone-800">Real-time telemetry connected.</p>
@@ -1622,12 +1531,12 @@ function OrdersShell({ subTab, orders }) {
         </div>
         <div className="bg-white p-5 rounded-3xl border border-stone-200">
           <p className="text-xs text-stone-500 font-semibold uppercase">Delivered Pan-India</p>
-          <h4 className="text-xl font-bold text-[#008000] mt-1">114 Orders</h4>
+          <h4 className="text-xl font-bold text-[#409715] mt-1">114 Orders</h4>
         </div>
       </div>
 
       <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-10 text-center text-stone-400 flex flex-col items-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+        <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
           <ShoppingBag className="w-6 h-6" />
         </div>
         <p className="text-sm font-bold text-stone-800">{getSubTitle()}</p>
@@ -1642,7 +1551,7 @@ function OrdersShell({ subTab, orders }) {
 function CustomersShell({ subTab }) {
   return (
     <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-10 text-center text-stone-400 flex flex-col items-center">
-      <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
         <Users2 className="w-6 h-6" />
       </div>
       <p className="text-sm font-bold text-stone-800">
@@ -1658,7 +1567,7 @@ function CustomersShell({ subTab }) {
 function FinanceShell({ subTab }) {
   return (
     <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-10 text-center text-stone-400 flex flex-col items-center">
-      <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
         <Banknote className="w-6 h-6" />
       </div>
       <p className="text-sm font-bold text-stone-800">
@@ -1674,7 +1583,7 @@ function FinanceShell({ subTab }) {
 function NilaAiShell() {
   return (
     <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-10 text-center text-stone-400 flex flex-col items-center">
-      <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
         <Sparkles className="w-6 h-6" />
       </div>
       <p className="text-sm font-bold text-stone-800">Nila AI Customer Chat Logs</p>
@@ -1688,7 +1597,7 @@ function NilaAiShell() {
 function CmsStudioShell() {
   return (
     <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-10 text-center text-stone-400 flex flex-col items-center">
-      <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
         <Palette className="w-6 h-6" />
       </div>
       <p className="text-sm font-bold text-stone-800">CMS Studio Visual Editor</p>
@@ -1702,7 +1611,7 @@ function CmsStudioShell() {
 function SettingsShell({ subTab }) {
   return (
     <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-10 text-center text-stone-400 flex flex-col items-center">
-      <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mb-3">
         <ShieldCheck className="w-6 h-6" />
       </div>
       <p className="text-sm font-bold text-stone-800">

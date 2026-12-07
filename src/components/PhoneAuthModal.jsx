@@ -219,13 +219,13 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
       <div className="relative w-full max-w-md bg-white border border-stone-200/80 rounded-3xl shadow-2xl overflow-hidden text-stone-900 transition-all animate-in fade-in duration-200">
         
         {/* Top Green Brand Accent */}
-        <div className="h-1.5 w-full bg-[#008000]" />
+        <div className="h-1.5 w-full bg-[#409715]" />
 
         <div className="p-6 sm:p-8 space-y-5">
           {/* Header */}
           <div className="flex items-start justify-between">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#008000] uppercase bg-[#E7FFE4] px-2.5 py-0.5 rounded-full border border-[#CAFFC4]">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#409715] uppercase bg-[#ECF9E5] px-2.5 py-0.5 rounded-full border border-[#D8F2CA]">
                 <ShieldCheck size={13} />
                 Valam Verified Account
               </span>
@@ -273,7 +273,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
                     placeholder="e.g. Selva Bharathi"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-xs font-semibold placeholder:text-stone-400 focus:bg-white focus:border-[#008000] focus:outline-hidden transition-all"
+                    className="w-full pl-11 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-xs font-semibold placeholder:text-stone-400 focus:bg-white focus:border-[#409715] focus:outline-hidden transition-all"
                   />
                 </div>
               </div>
@@ -293,7 +293,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
                     placeholder="98765 43210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full pl-14 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-xs font-mono font-bold placeholder:text-stone-400 focus:bg-white focus:border-[#008000] focus:outline-hidden transition-all"
+                    className="w-full pl-14 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 text-xs font-mono font-bold placeholder:text-stone-400 focus:bg-white focus:border-[#409715] focus:outline-hidden transition-all"
                   />
                 </div>
               </div>
@@ -301,7 +301,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 py-3.5 bg-[#008000] hover:bg-[#076D08] text-white font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-[#008000]/25 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full mt-2 py-3.5 bg-[#409715] hover:bg-[#337A10] text-white font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-[#409715]/25 transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -318,7 +318,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
 
               <div className="pt-1 flex flex-col items-center justify-center gap-1 text-[11px] text-stone-400 font-medium text-center">
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck size={14} className="text-[#008000]" />
+                  <ShieldCheck size={14} className="text-[#409715]" />
                   <span>Zero spam • 100% password-free authentication</span>
                 </div>
                 <span className="text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
@@ -341,7 +341,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
                     setOtpValues(["1", "2", "3", "4"]);
                     setTimeout(() => otpInputsRef.current[3]?.focus(), 50);
                   }}
-                  className="px-2.5 py-1 bg-[#008000] hover:bg-[#076D08] text-white font-bold text-[11px] rounded-xl transition-all cursor-pointer shadow-xs"
+                  className="px-2.5 py-1 bg-[#409715] hover:bg-[#337A10] text-white font-bold text-[11px] rounded-xl transition-all cursor-pointer shadow-xs"
                 >
                   Auto-Fill 1234
                 </button>
@@ -359,7 +359,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                     onPaste={handleOtpPaste}
-                    className="w-13 h-14 text-center text-xl font-mono font-black bg-stone-50 border-2 border-stone-200 rounded-2xl focus:bg-white focus:border-[#008000] focus:outline-hidden transition-all"
+                    className="w-13 h-14 text-center text-xl font-mono font-black bg-stone-50 border-2 border-stone-200 rounded-2xl focus:bg-white focus:border-[#409715] focus:outline-hidden transition-all"
                   />
                 ))}
               </div>
@@ -381,7 +381,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
                   <button
                     type="button"
                     onClick={handleSendOtp}
-                    className="font-bold text-[#008000] hover:underline cursor-pointer"
+                    className="font-bold text-[#409715] hover:underline cursor-pointer"
                   >
                     Resend Code
                   </button>
@@ -391,7 +391,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
               <button
                 type="submit"
                 disabled={loading || otpValues.join("").length !== 4}
-                className="w-full py-3.5 bg-[#008000] hover:bg-[#076D08] text-white font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-[#008000]/25 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 bg-[#409715] hover:bg-[#337A10] text-white font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-[#409715]/25 transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>

@@ -197,7 +197,7 @@ export default function DietPreferences() {
                 {/* Content Block */}
                 <div className="w-full sm:max-w-md lg:max-w-lg space-y-2.5">
                   {/* Big Number */}
-                  <div className="font-editorial text-6xl sm:text-7xl lg:text-8xl font-light text-[#008000] leading-none select-none">
+                  <div className="font-editorial text-6xl sm:text-7xl lg:text-8xl font-light text-[#409715] leading-none select-none">
                     {pillar.step}
                   </div>
 
@@ -233,7 +233,7 @@ export default function DietPreferences() {
                       return (
                         <div
                           key={p.id}
-                          className="group relative bg-white p-2.5 sm:p-3 rounded-2xl border border-stone-200/90 hover:border-[#008000] transition-all duration-300 hover:shadow-md flex flex-col justify-between text-left max-w-[210px] w-full"
+                          className="group relative bg-white p-2.5 sm:p-3 rounded-2xl border border-stone-200/90 hover:border-[#409715] transition-all duration-300 hover:shadow-md flex flex-col justify-between text-left max-w-[210px] w-full"
                         >
                           {/* Compact Rectangular Image Well */}
                           <div className="h-20 sm:h-22 w-full rounded-xl bg-stone-50 overflow-hidden mb-2 relative flex items-center justify-center p-1.5">
@@ -255,7 +255,7 @@ export default function DietPreferences() {
                               />
                             </div>
                             {p.badge ? (
-                              <span className="absolute top-1 left-1 bg-[#008000] text-white text-[8px] font-mono px-1.5 py-0.5 rounded-full shadow-xs">
+                              <span className="absolute top-1 left-1 bg-[#409715] text-white text-[8px] font-mono px-1.5 py-0.5 rounded-full shadow-xs">
                                 {p.badge}
                               </span>
                             ) : discountPercent > 0 ? (
@@ -267,7 +267,7 @@ export default function DietPreferences() {
 
                           {/* Product Details: Tamil Subtitle, Clean English Name, Pack Pill */}
                           <div className="space-y-0.5">
-                            <p className="text-[10px] font-medium text-[#008000] truncate leading-tight">
+                            <p className="text-[10px] font-medium text-[#409715] truncate leading-tight">
                               {tamilName}
                             </p>
                             <h4 className="text-xs sm:text-[13px] font-bold text-stone-900 truncate leading-snug" title={p.name}>
@@ -284,7 +284,7 @@ export default function DietPreferences() {
                           <div className="flex items-center justify-between mt-2 pt-2 border-t border-stone-100">
                             <div className="flex flex-col">
                               <div className="flex items-baseline gap-1">
-                                <span className="text-xs sm:text-sm font-extrabold text-[#008000]">
+                                <span className="text-xs sm:text-sm font-extrabold text-[#409715]">
                                   ₹{price}
                                 </span>
                                 {strikePrice > price && (
@@ -306,7 +306,7 @@ export default function DietPreferences() {
                               className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition-all flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 ${
                                 isAdded
                                   ? "bg-emerald-700 text-white"
-                                  : "bg-[#008000] hover:bg-[#006400] text-white"
+                                  : "bg-[#409715] hover:bg-[#337A10] text-white"
                               }`}
                               aria-label="Add to cart"
                             >
@@ -334,10 +334,10 @@ export default function DietPreferences() {
         <div className="text-center mt-16 sm:mt-24 pt-8 border-t border-stone-300/80">
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-stone-900 hover:text-[#008000] transition-colors group cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-stone-900 hover:text-[#409715] transition-colors group cursor-pointer"
           >
             <span>Explore Complete Native Pantry</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#008000]" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#409715]" />
           </Link>
         </div>
       </div>

@@ -43,10 +43,10 @@ export default function FeaturedHarvests({ featuredProducts = [], products: prop
         <div className="mt-3 flex justify-center">
           <Link
             to="/shop"
-            className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-900 hover:text-[#008000] transition-colors"
+            className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-900 hover:text-[#409715] transition-colors"
           >
             <span>Explore All Harvests</span>
-            <ArrowRight className="w-4 h-4 text-[#008000] group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-[#409715] group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </SectionHeading>

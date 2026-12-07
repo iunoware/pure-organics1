@@ -172,7 +172,7 @@ export default function CustomersView({ subTab = "customers_directory", showToas
             placeholder="Search by customer name, phone, ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+            className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
           />
         </div>
       </div>
@@ -183,7 +183,7 @@ export default function CustomersView({ subTab = "customers_directory", showToas
       <div className="bg-white p-4 rounded-3xl border border-stone-200/80 shadow-xs space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-xs font-extrabold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#008000]" />
+            <MapPin className="w-3.5 h-3.5 text-[#409715]" />
             District-Wise Customer Distribution
           </span>
           <span className="text-xs text-stone-400 font-medium">Filter patrons by regional clusters</span>
@@ -199,7 +199,7 @@ export default function CustomersView({ subTab = "customers_directory", showToas
                 onClick={() => setSelectedDistrict(district)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                   isSelected
-                    ? "bg-[#008000] text-white shadow-sm ring-1 ring-[#5BFF50]/40"
+                    ? "bg-[#409715] text-white shadow-sm ring-1 ring-[#86D957]/40"
                     : "bg-stone-50 text-stone-600 hover:bg-stone-100 border border-stone-200"
                 }`}
               >
@@ -269,7 +269,7 @@ export default function CustomersView({ subTab = "customers_directory", showToas
       <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs overflow-hidden">
         {filteredCustomers.length === 0 ? (
           <div className="p-12 text-center text-stone-400">
-            <Users2 className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#008000]" />
+            <Users2 className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#409715]" />
             <p className="text-base font-bold text-stone-700">No Customers Found</p>
             <p className="text-xs text-stone-500 mt-1">Adjust your district filter or search terms.</p>
           </div>
@@ -323,7 +323,7 @@ export default function CustomersView({ subTab = "customers_directory", showToas
                           {c.totalOrders} Order{c.totalOrders !== 1 ? "s" : ""}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 font-extrabold text-[#008000] text-sm">
+                      <td className="py-3.5 px-4 font-extrabold text-[#409715] text-sm">
                         ₹{c.totalSpent.toLocaleString("en-IN")}
                       </td>
                       <td className="py-3.5 px-4">
@@ -388,7 +388,7 @@ export default function CustomersView({ subTab = "customers_directory", showToas
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <div>
-                <span className="text-xs font-bold text-[#008000]">{selectedCustomer.id}</span>
+                <span className="text-xs font-bold text-[#409715]">{selectedCustomer.id}</span>
                 <h3 className="text-base font-extrabold text-stone-900">{selectedCustomer.name}'s Order History</h3>
               </div>
               <button
@@ -421,7 +421,7 @@ export default function CustomersView({ subTab = "customers_directory", showToas
                       <p className="text-[11px] text-stone-500">{ord.created_at || "Recent"}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-extrabold text-[#008000]">₹{ord.total_amount}</p>
+                      <p className="font-extrabold text-[#409715]">₹{ord.total_amount}</p>
                       <span className="text-[10px] font-bold text-stone-600 capitalize">{ord.status}</span>
                     </div>
                   </div>

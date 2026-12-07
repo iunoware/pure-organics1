@@ -430,34 +430,23 @@ export default function StoreManagerDashboard({ onLogout, currentUser }) {
 
       {/* WORKSPACE */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#EFE9DD]">
-        <header className="sticky top-0 z-30 bg-[#EFE9DD]/95 backdrop-blur-md border-b border-stone-300/80 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-200 cursor-pointer"
-            >
-              <Menu size={18} />
-            </button>
-            <h1
-              style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-              className="text-xl sm:text-2xl font-bold text-stone-900 capitalize"
-            >
-              {activeTab === "stocks"
-                ? "Stocks & Inventory Health"
-                : "Products & Weights"}
-            </h1>
-          </div>
-
-          <a
-            href="#/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#D97706] text-stone-950 text-xs font-bold hover:bg-amber-600 transition-colors shadow-xs"
+        <div className="lg:hidden sticky top-0 z-30 bg-[#EFE9DD]/95 backdrop-blur-md border-b border-stone-300/80 px-4 py-3 flex items-center gap-3">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="p-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-200 cursor-pointer"
+            aria-label="Toggle navigation menu"
           >
-            <span>Live Storefront</span>
-            <ExternalLink size={12} />
-          </a>
-        </header>
+            <Menu size={18} />
+          </button>
+          <h1
+            style={{ fontFamily: "'Newsreader', Georgia, serif" }}
+            className="text-lg font-bold text-stone-900 capitalize truncate"
+          >
+            {activeTab === "stocks"
+              ? "Stocks & Inventory Health"
+              : "Products & Weights"}
+          </h1>
+        </div>
 
         <div className="p-6 max-w-7xl mx-auto w-full space-y-6">
           {/* NOTICE ESCALATION BAR */}

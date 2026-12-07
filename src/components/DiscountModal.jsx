@@ -362,7 +362,7 @@ export default function DiscountModal({
               <button
                 type="button"
                 onClick={handleClaimWithoutPhone}
-                className="w-full max-w-[260px] sm:max-w-[280px] mx-auto py-2.5 sm:py-3 px-4 rounded-full bg-[#008000] hover:bg-[#006400] text-white text-[11px] sm:text-xs font-editorial font-bold uppercase tracking-widest transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2 group"
+                className="w-full max-w-[260px] sm:max-w-[280px] mx-auto py-2.5 sm:py-3 px-4 rounded-full bg-[#409715] hover:bg-[#337A10] text-white text-[11px] sm:text-xs font-editorial font-bold uppercase tracking-widest transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2 group"
               >
                 <span>CLAIM & APPLY TO BAG</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

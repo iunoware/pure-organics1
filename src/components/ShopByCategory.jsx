@@ -93,12 +93,12 @@ export default function ShopByCategory() {
         <div className="flex justify-end pb-4 max-w-5xl mx-auto">
           <Link
             to="/shop"
-            className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-800 hover:text-[#008000] transition-colors"
+            className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-800 hover:text-[#409715] transition-colors"
           >
             <span>Explore All Harvests</span>
             <ArrowUpRight
               size={15}
-              className="text-[#008000] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              className="text-[#409715] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
             />
           </Link>
         </div>
@@ -119,7 +119,7 @@ export default function ShopByCategory() {
                     isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                   }`}
                 >
-                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full p-1.5 bg-white border-2 border-stone-200/90 group-hover:border-[#008000] shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:-translate-y-1.5 shrink-0">
+                  <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full p-1.5 bg-white border-2 border-stone-200/90 group-hover:border-[#409715] shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:-translate-y-1.5 shrink-0">
                     <div className="w-full h-full rounded-full overflow-hidden relative bg-stone-100 flex items-center justify-center">
                       {resolvedImg ? (
                         <>
@@ -152,7 +152,7 @@ export default function ShopByCategory() {
                       )}
                     </div>
 
-                    <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-[#003403] text-[#CAFFC4] text-[8px] sm:text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-[#008000]/40 shadow-xs whitespace-nowrap group-hover:bg-[#008000] group-hover:text-white transition-colors">
+                    <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-[#1D4708] text-[#D8F2CA] text-[8px] sm:text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-[#409715]/40 shadow-xs whitespace-nowrap group-hover:bg-[#409715] group-hover:text-white transition-colors">
                       {cat.batch_count || "Fresh Batch"}
                     </span>
                   </div>
@@ -160,7 +160,7 @@ export default function ShopByCategory() {
                   <div className="mt-4 space-y-0.5">
                     <h3
                       style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-                      className="text-base sm:text-lg font-medium text-stone-900 group-hover:text-[#008000] transition-colors tracking-tight leading-snug"
+                      className="text-base sm:text-lg font-medium text-stone-900 group-hover:text-[#409715] transition-colors tracking-tight leading-snug"
                     >
                       {cat.name}
                     </h3>

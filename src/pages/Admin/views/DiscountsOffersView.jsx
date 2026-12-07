@@ -301,7 +301,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
       ───────────────────────────────────────────────────────────── */}
       <div className="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center border border-[#008000]/20 shadow-xs shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center border border-[#409715]/20 shadow-xs shrink-0">
             <Tag className="w-6 h-6" />
           </div>
           <div>
@@ -309,7 +309,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
               <h2 className="text-base font-extrabold text-stone-900 tracking-tight">
                 Discounts, Coupons & Popup Manager
               </h2>
-              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#008000] text-white uppercase tracking-wider">
+              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#409715] text-white uppercase tracking-wider">
                 Storefront Live
               </span>
             </div>
@@ -326,7 +326,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
             onClick={() => handleTabSwitch("discount_modal")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               currentTab === "discount_modal"
-                ? "bg-[#008000] text-white shadow-xs"
+                ? "bg-[#409715] text-white shadow-xs"
                 : "text-stone-700 hover:text-stone-900 hover:bg-stone-200/60"
             }`}
           >
@@ -350,7 +350,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
             onClick={() => handleTabSwitch("coupons_manager")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               currentTab === "coupons_manager"
-                ? "bg-[#008000] text-white shadow-xs"
+                ? "bg-[#409715] text-white shadow-xs"
                 : "text-stone-700 hover:text-stone-900 hover:bg-stone-200/60"
             }`}
           >
@@ -366,7 +366,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
             onClick={() => handleTabSwitch("scratch_leads")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               currentTab === "scratch_leads"
-                ? "bg-[#008000] text-white shadow-xs"
+                ? "bg-[#409715] text-white shadow-xs"
                 : "text-stone-700 hover:text-stone-900 hover:bg-stone-200/60"
             }`}
           >
@@ -389,7 +389,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
             <div className="flex items-center justify-between pb-4 border-b border-stone-100">
               <div>
                 <h3 className="text-sm font-extrabold text-stone-900 tracking-tight flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-[#008000]" />
+                  <Sliders className="w-4 h-4 text-[#409715]" />
                   Discount Popup Settings
                 </h3>
                 <p className="text-xs text-stone-600 mt-0.5">
@@ -408,7 +408,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                   onChange={(e) => updateFormField("enabled", e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#008000]"></div>
+                <div className="w-11 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#409715]"></div>
               </label>
             </div>
 
@@ -422,7 +422,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     type="text"
                     value={modalForm.headline}
                     onChange={(e) => updateFormField("headline", e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000] focus:ring-1 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715] focus:ring-1 focus:ring-[#409715]"
                     placeholder="Try your luck"
                   />
                 </div>
@@ -435,7 +435,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     type="text"
                     value={modalForm.subtext}
                     onChange={(e) => updateFormField("subtext", e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000] focus:ring-1 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715] focus:ring-1 focus:ring-[#409715]"
                     placeholder="Scratch below to see what you win"
                   />
                 </div>
@@ -450,7 +450,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     type="text"
                     value={modalForm.offer_text}
                     onChange={(e) => updateFormField("offer_text", e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000] focus:ring-1 focus:ring-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715] focus:ring-1 focus:ring-[#409715]"
                     placeholder="You've Got 15% Off"
                   />
                 </div>
@@ -463,7 +463,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     type="text"
                     value={modalForm.coupon_code}
                     onChange={(e) => updateFormField("coupon_code", e.target.value.toUpperCase())}
-                    className="w-full px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000] focus:ring-1 focus:ring-[#008000] text-[#D97706]"
+                    className="w-full px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715] focus:ring-1 focus:ring-[#409715] text-[#D97706]"
                     placeholder="HARVEST15"
                   />
                 </div>
@@ -481,7 +481,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                       max="100"
                       value={modalForm.discount_percent}
                       onChange={(e) => updateFormField("discount_percent", Number(e.target.value))}
-                      className="w-full pl-3.5 pr-8 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000] focus:ring-1 focus:ring-[#008000]"
+                      className="w-full pl-3.5 pr-8 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715] focus:ring-1 focus:ring-[#409715]"
                     />
                     <span className="absolute right-3 top-2 text-xs text-stone-500 font-bold">%</span>
                   </div>
@@ -498,7 +498,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                       max="60"
                       value={modalForm.delay_seconds}
                       onChange={(e) => updateFormField("delay_seconds", Number(e.target.value))}
-                      className="w-full pl-3.5 pr-12 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000] focus:ring-1 focus:ring-[#008000]"
+                      className="w-full pl-3.5 pr-12 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715] focus:ring-1 focus:ring-[#409715]"
                     />
                     <span className="absolute right-3 top-2 text-xs text-stone-500 font-bold">sec</span>
                   </div>
@@ -665,7 +665,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     type="checkbox"
                     checked={modalForm.require_phone}
                     onChange={(e) => updateFormField("require_phone", e.target.checked)}
-                    className="w-4 h-4 text-[#008000] border-stone-300 rounded focus:ring-[#008000]"
+                    className="w-4 h-4 text-[#409715] border-stone-300 rounded focus:ring-[#409715]"
                   />
                   <div>
                     <span className="text-xs font-bold text-stone-900 block">
@@ -682,7 +682,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                 <button
                   type="submit"
                   disabled={savingModal}
-                  className="px-5 py-2.5 rounded-xl bg-[#008000] hover:bg-[#006400] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <Save className="w-4 h-4" />
                   <span>{savingModal ? "Saving Settings..." : "Save & Sync Storefront"}</span>
@@ -811,7 +811,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                   placeholder="Search coupons by code or details..."
                   value={couponSearch}
                   onChange={(e) => setCouponSearch(e.target.value)}
-                  className="pl-9 pr-4 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#008000] w-64 md:w-80"
+                  className="pl-9 pr-4 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#409715] w-64 md:w-80"
                 />
               </div>
               <button
@@ -827,7 +827,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
             <button
               type="button"
               onClick={openAddCoupon}
-              className="px-4 py-2 rounded-xl bg-[#008000] hover:bg-[#006400] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer self-start sm:self-auto"
+              className="px-4 py-2 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer self-start sm:self-auto"
             >
               <Plus className="w-4 h-4" />
               <span>Create Coupon Code</span>
@@ -953,7 +953,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                   placeholder="Search leads by mobile number or code..."
                   value={leadSearch}
                   onChange={(e) => setLeadSearch(e.target.value)}
-                  className="pl-9 pr-4 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#008000] w-64 md:w-80"
+                  className="pl-9 pr-4 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:border-[#409715] w-64 md:w-80"
                 />
               </div>
               <button
@@ -1003,7 +1003,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                       </td>
                       <td className="py-3 px-5">
                         <div className="flex items-center gap-2 font-mono font-bold text-stone-900">
-                          <Phone className="w-3.5 h-3.5 text-[#008000]" />
+                          <Phone className="w-3.5 h-3.5 text-[#409715]" />
                           <span>+91 {l.phone}</span>
                         </div>
                       </td>
@@ -1042,7 +1042,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <h3 className="text-sm font-extrabold text-stone-900 tracking-tight flex items-center gap-2">
-                <Tag className="w-4 h-4 text-[#008000]" />
+                <Tag className="w-4 h-4 text-[#409715]" />
                 {editingCoupon ? `Edit Coupon: ${editingCoupon.code}` : "Publish New Coupon Code"}
               </h3>
               <button
@@ -1068,7 +1068,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                       setCouponFormData((prev) => ({ ...prev, code: e.target.value.toUpperCase() }))
                     }
                     placeholder="e.g. HARVEST25"
-                    className="w-full px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715]"
                   />
                 </div>
 
@@ -1081,7 +1081,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     onChange={(e) =>
                       setCouponFormData((prev) => ({ ...prev, discount_type: e.target.value }))
                     }
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000] bg-white"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715] bg-white"
                   >
                     <option value="percentage">Percentage (%) Discount</option>
                     <option value="flat">Flat Cash (₹) Discount</option>
@@ -1102,7 +1102,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     onChange={(e) =>
                       setCouponFormData((prev) => ({ ...prev, discount_value: Number(e.target.value) }))
                     }
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715]"
                     placeholder="15"
                   />
                 </div>
@@ -1118,7 +1118,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     onChange={(e) =>
                       setCouponFormData((prev) => ({ ...prev, min_order_value: Number(e.target.value) }))
                     }
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715]"
                     placeholder="499"
                   />
                 </div>
@@ -1139,7 +1139,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                         max_discount: e.target.value ? Number(e.target.value) : "",
                       }))
                     }
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715]"
                     placeholder="Leave blank for no limit"
                   />
                 </div>
@@ -1154,7 +1154,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                     onChange={(e) =>
                       setCouponFormData((prev) => ({ ...prev, expiry_date: e.target.value }))
                     }
-                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000]"
+                    className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715]"
                   />
                 </div>
               </div>
@@ -1169,7 +1169,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                   onChange={(e) =>
                     setCouponFormData((prev) => ({ ...prev, description: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#008000]"
+                  className="w-full px-3.5 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:border-[#409715]"
                   placeholder="e.g. 15% Festive Wood-Pressed Oil Savings"
                 />
               </div>
@@ -1182,7 +1182,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                   onChange={(e) =>
                     setCouponFormData((prev) => ({ ...prev, is_active: e.target.checked ? 1 : 0 }))
                   }
-                  className="w-4 h-4 text-[#008000] border-stone-300 rounded focus:ring-[#008000]"
+                  className="w-4 h-4 text-[#409715] border-stone-300 rounded focus:ring-[#409715]"
                 />
                 <label htmlFor="modal_is_active" className="text-xs font-bold text-stone-900 cursor-pointer">
                   Activate this coupon code immediately on storefront
@@ -1199,7 +1199,7 @@ export default function DiscountsOffersView({ subTab = "discount_modal", onTabCh
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#008000] hover:bg-[#006400] text-white text-xs font-bold shadow-xs cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold shadow-xs cursor-pointer"
                 >
                   {editingCoupon ? "Save Changes" : "Create Coupon"}
                 </button>

@@ -19,6 +19,15 @@ import { useStore } from "../../../context/storecontext";
 import PermissionGuard from "../../../components/PermissionGuard";
 import { resolveImageUrl } from "../../../utils/resolveImage";
 
+function getProductStock(product) {
+  if (!product) return 0;
+  if (Array.isArray(product.variants) && product.variants.length > 0) {
+    return product.variants.reduce((sum, v) => sum + (Number(v.quantity) || 0), 0);
+  }
+  const raw = product.total_stock ?? product.stock_quantity ?? product.stock;
+  return raw !== undefined && raw !== null ? Number(raw) : 0;
+}
+
 export default function StocksView({ subTab = "live_stock", showToast }) {
   const { products = [], updateProduct, orders = [] } = useStore();
   const [activeTab, setActiveTab] = useState(subTab);
@@ -31,11 +40,38 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
 
   // Adjust stock count directly
   const handleAdjustStock = (product, delta) => {
-    const currentStock = Number(product.stock_quantity ?? product.stock ?? 50);
-    const newStock = Math.max(0, currentStock + delta);
-    const updatedVariants = Array.isArray(product.variants) && product.variants.length > 0
-      ? product.variants.map((v, i) => i === 0 ? { ...v, quantity: newStock } : v)
-      : [{ id: Date.now(), variant_name: product.unit || "Standard", price: product.price, strike_price: product.originalPrice, quantity: newStock }];
+    const currentStock = getProductStock(product);
+    let updatedVariants;
+
+    if (Array.isArray(product.variants) && product.variants.length > 0) {
+      if (delta >= 0) {
+        updatedVariants = product.variants.map((v, i) =>
+          i === 0 ? { ...v, quantity: Math.max(0, (Number(v.quantity) || 0) + delta) } : v
+        );
+      } else {
+        let remainingToDeduct = Math.abs(delta);
+        updatedVariants = product.variants.map((v) => {
+          const qty = Number(v.quantity) || 0;
+          if (remainingToDeduct <= 0 || qty <= 0) return v;
+          const taken = Math.min(qty, remainingToDeduct);
+          remainingToDeduct -= taken;
+          return { ...v, quantity: qty - taken };
+        });
+      }
+    } else {
+      const fallbackQty = Math.max(0, currentStock + delta);
+      updatedVariants = [
+        {
+          id: Date.now(),
+          variant_name: product.unit || "Standard",
+          price: product.price,
+          strike_price: product.originalPrice,
+          quantity: fallbackQty,
+        },
+      ];
+    }
+
+    const newStock = updatedVariants.reduce((sum, v) => sum + (Number(v.quantity) || 0), 0);
 
     updateProduct(product.id, {
       stock_quantity: newStock,
@@ -52,7 +88,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
   // Filtered live products
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
-      const stock = Number(p.stock_quantity ?? p.stock ?? 50);
+      const stock = getProductStock(p);
 
       if (stockFilter === "low" && (stock > 20 || stock === 0)) return false;
       if (stockFilter === "out" && stock > 0) return false;
@@ -83,7 +119,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
     return products
       .map((p) => {
         const sold = salesMap[p.id] || Math.floor(Math.random() * 40 + 15);
-        const currentStock = Number(p.stock_quantity ?? p.stock ?? 45);
+        const currentStock = getProductStock(p);
         const dailyBurnRate = (sold / 7).toFixed(1);
         const daysRemaining = Number(dailyBurnRate) > 0 ? Math.round(currentStock / Number(dailyBurnRate)) : 99;
 
@@ -99,12 +135,12 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
 
   // Metrics
   const lowStockCount = products.filter((p) => {
-    const s = Number(p.stock_quantity ?? p.stock ?? 50);
+    const s = getProductStock(p);
     return s > 0 && s <= 20;
   }).length;
 
   const outOfStockCount = products.filter((p) => {
-    const s = Number(p.stock_quantity ?? p.stock ?? 50);
+    const s = getProductStock(p);
     return s === 0;
   }).length;
 
@@ -185,7 +221,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
                 placeholder="Search product stock..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
               />
             </div>
           </div>
@@ -205,7 +241,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
               </thead>
               <tbody className="divide-y divide-stone-100 text-stone-700">
                 {filteredProducts.map((p) => {
-                  const stock = Number(p.stock_quantity ?? p.stock ?? 50);
+                  const stock = getProductStock(p);
                   const isLow = stock > 0 && stock <= 20;
                   const isOut = stock === 0;
 
@@ -289,7 +325,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
                             <button
                               onClick={() => handleAdjustStock(p, +1)}
                               title="Add 1 unit"
-                              className="w-7 h-7 rounded-lg bg-[#008000] hover:bg-[#076D08] text-white flex items-center justify-center font-bold text-xs shadow-2xs cursor-pointer transition-colors"
+                              className="w-7 h-7 rounded-lg bg-[#409715] hover:bg-[#337A10] text-white flex items-center justify-center font-bold text-xs shadow-2xs cursor-pointer transition-colors"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -383,7 +419,7 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
                     </div>
                     <div className="bg-stone-50 p-2 rounded-xl">
                       <span className="text-[10px] font-bold text-stone-500 block uppercase">Burn / Day</span>
-                      <span className="text-sm font-black text-[#008000]">{item.burnRate}</span>
+                      <span className="text-sm font-black text-[#409715]">{item.burnRate}</span>
                     </div>
                     <div className={`p-2 rounded-xl ${isCritical ? "bg-rose-50 text-rose-800" : "bg-stone-50 text-stone-900"}`}>
                       <span className="text-[10px] font-bold block uppercase opacity-80">Stockouts</span>
@@ -395,11 +431,11 @@ export default function StocksView({ subTab = "live_stock", showToast }) {
 
                   <div className="mt-3 flex items-center justify-between text-xs">
                     <span className="text-stone-500 font-medium">
-                      Current: <strong className="text-stone-900">{item.stock_quantity ?? item.stock ?? 45} units</strong>
+                      Current: <strong className="text-stone-900">{getProductStock(item)} units</strong>
                     </span>
                     <button
                       onClick={() => handleAdjustStock(item, 25)}
-                      className="px-3 py-1.5 rounded-xl bg-[#008000] hover:bg-[#076D08] text-white font-bold text-[11px] cursor-pointer shadow-2xs"
+                      className="px-3 py-1.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white font-bold text-[11px] cursor-pointer shadow-2xs"
                     >
                       + Mill 25 Batch
                     </button>

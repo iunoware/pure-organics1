@@ -162,7 +162,7 @@ ${ndr.address}`;
           {/* LEVEL 1: GLOBAL MASTER CARRIER SELECTION */}
           <div className="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs space-y-4">
             <div>
-              <span className="text-xs font-extrabold text-[#008000] uppercase tracking-wider">
+              <span className="text-xs font-extrabold text-[#409715] uppercase tracking-wider">
                 Option 1: Global Store-Wide Carrier
               </span>
               <h3 className="text-lg font-black text-stone-900 mt-0.5">
@@ -195,7 +195,7 @@ ${ndr.address}`;
                       <div className="flex items-center gap-2.5">
                         <div
                           className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white ${
-                            isSelected ? "bg-[#008000]" : "bg-stone-400"
+                            isSelected ? "bg-[#409715]" : "bg-stone-400"
                           }`}
                         >
                           <Truck className="w-5 h-5" />
@@ -207,7 +207,7 @@ ${ndr.address}`;
                       </div>
 
                       {isSelected && (
-                        <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-xs">
+                        <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-xs">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                         </span>
                       )}
@@ -226,7 +226,7 @@ ${ndr.address}`;
           {/* LEVEL 2: PER-PRODUCT COURIER OVERRIDES */}
           <div className="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs space-y-4">
             <div>
-              <span className="text-xs font-extrabold text-[#008000] uppercase tracking-wider">
+              <span className="text-xs font-extrabold text-[#409715] uppercase tracking-wider">
                 Option 2: Per-Product Courier Allocation
               </span>
               <h3 className="text-lg font-black text-stone-900 mt-0.5">
@@ -296,8 +296,8 @@ ${ndr.address}`;
           <div className="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-extrabold text-[#008000] uppercase tracking-wider flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-[#008000]" />
+                <span className="text-xs font-extrabold text-[#409715] uppercase tracking-wider flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-[#409715]" />
                   Weekly Dispatch Schedule (7 Days a Week)
                 </span>
                 <h3 className="text-lg font-black text-stone-900 mt-0.5">
@@ -335,7 +335,7 @@ ${ndr.address}`;
                     onClick={() => handleToggleDay(day.id)}
                     className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[#008000] text-white border-[#008000] shadow-md shadow-[#008000]/25 ring-2 ring-[#5BFF50]/40"
+                        ? "bg-[#409715] text-white border-[#409715] shadow-md shadow-[#409715]/25 ring-2 ring-[#86D957]/40"
                         : "bg-stone-50 text-stone-500 border-stone-200 hover:bg-stone-100"
                     }`}
                   >
@@ -405,7 +405,7 @@ ${ndr.address}`;
                     <tr key={ndr.id} className="hover:bg-stone-50/60 transition-colors">
                       <td className="py-3 px-4">
                         <span className="font-bold text-stone-900 block">{ndr.id}</span>
-                        <span className="font-extrabold text-[#008000] text-[11px]">#{ndr.orderId}</span>
+                        <span className="font-extrabold text-[#409715] text-[11px]">#{ndr.orderId}</span>
                       </td>
                       <td className="py-3 px-4">
                         <p className="font-bold text-stone-900">{ndr.customerName}</p>
@@ -433,7 +433,7 @@ ${ndr.address}`;
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => handleTriggerReattempt(ndr.id)}
-                            className="px-3 py-1.5 rounded-xl bg-[#008000] hover:bg-[#076D08] text-white font-bold text-xs cursor-pointer shadow-2xs"
+                            className="px-3 py-1.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white font-bold text-xs cursor-pointer shadow-2xs"
                           >
                             Re-Attempt
                           </button>
@@ -484,12 +484,12 @@ ${ndr.address}`;
                     <tr key={rto.id} className="hover:bg-stone-50/60 transition-colors">
                       <td className="py-3 px-4">
                         <span className="font-bold text-stone-900 block">{rto.id}</span>
-                        <span className="font-extrabold text-[#008000] text-[11px]">#{rto.orderId}</span>
+                        <span className="font-extrabold text-[#409715] text-[11px]">#{rto.orderId}</span>
                       </td>
                       <td className="py-3 px-4 font-bold text-stone-900">{rto.customerName}</td>
                       <td className="py-3 px-4">
                         <p className="font-bold text-stone-800">{rto.items}</p>
-                        <p className="text-[11px] text-[#008000] font-extrabold">₹{rto.amount}</p>
+                        <p className="text-[11px] text-[#409715] font-extrabold">₹{rto.amount}</p>
                       </td>
                       <td className="py-3 px-4 text-rose-700 font-medium">{rto.rtoReason}</td>
                       <td className="py-3 px-4">

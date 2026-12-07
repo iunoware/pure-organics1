@@ -1250,7 +1250,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   setActiveVideoUrl(item.video_url);
                   setVideoModalOpen(true);
                 }}
-                className="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-stone-900/85 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-1.5 shadow-lg hover:bg-[#008000] transition-colors cursor-pointer"
+                className="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-stone-900/85 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-1.5 shadow-lg hover:bg-[#409715] transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-white" />
                 <span>Watch Video</span>
@@ -1274,7 +1274,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
             {/* Status Pill */}
             <span
               className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                isDraft ? "bg-amber-100 text-amber-800" : "bg-[#E7FFE4] text-[#008000]"
+                isDraft ? "bg-amber-100 text-amber-800" : "bg-[#ECF9E5] text-[#409715]"
               }`}
             >
               {isDraft ? "Draft" : "Active"}
@@ -1314,7 +1314,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               </span>
             )}
             {savingsVal > 0 && (
-              <span className="text-[10px] font-bold text-[#008000] bg-[#E7FFE4] px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-bold text-[#409715] bg-[#ECF9E5] px-2 py-0.5 rounded-md">
                 Save ₹{savingsVal}
               </span>
             )}
@@ -1337,7 +1337,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
           {/* 4 Stock & Inventory Indicators */}
           <div className="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-[11px] font-medium text-stone-600">
             <div className="flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5 text-[#008000]" />
+              <Package className="w-3.5 h-3.5 text-[#409715]" />
               <span>
                 Stock: <strong className="text-stone-900">{item.stock ?? primaryVariant.quantity ?? 25}</strong>
               </span>
@@ -1371,9 +1371,9 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
           {/* Weekly 7-Day Availability Indicator */}
           <div className="pt-2 border-t border-stone-100 flex items-center gap-1.5 text-[11px] font-bold text-stone-700">
-            <Calendar className="w-3.5 h-3.5 text-[#008000] shrink-0" />
+            <Calendar className="w-3.5 h-3.5 text-[#409715] shrink-0" />
             <span className="text-[10px] text-stone-500">Available:</span>
-            <span className="px-2 py-0.5 rounded-md bg-[#E7FFE4] text-[#008000] text-[10px] font-black truncate">
+            <span className="px-2 py-0.5 rounded-md bg-[#ECF9E5] text-[#409715] text-[10px] font-black truncate">
               {formatAvailableDays(item.available_days)}
             </span>
           </div>
@@ -1387,7 +1387,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               onClick={() => handleToggleStatusDirectly(item, isCombo)}
               className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-colors cursor-pointer ${
                 isDraft
-                  ? "bg-[#E7FFE4] text-[#008000] border-[#99FF90]"
+                  ? "bg-[#ECF9E5] text-[#409715] border-[#B5E69A]"
                   : "bg-stone-100 text-stone-600 border-stone-200"
               }`}
             >
@@ -1400,7 +1400,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <button
                 type="button"
                 onClick={() => handleOpenEditModal(item, isCombo)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#008000] hover:bg-[#006600] text-white text-xs font-extrabold transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-extrabold transition-all cursor-pointer shadow-xs"
                 title="Edit Product & Availability"
               >
                 <Edit className="w-3.5 h-3.5" />
@@ -1442,7 +1442,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeSegment === "all_products"
-                  ? "bg-[#008000] text-white shadow-xs"
+                  ? "bg-[#409715] text-white shadow-xs"
                   : "text-stone-600 hover:text-stone-900 hover:bg-white/60"
               }`}
             >
@@ -1458,7 +1458,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeSegment === "value_added_combos"
-                  ? "bg-[#008000] text-white shadow-xs"
+                  ? "bg-[#409715] text-white shadow-xs"
                   : "text-stone-600 hover:text-stone-900 hover:bg-white/60"
               }`}
             >
@@ -1473,7 +1473,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 <button
                   type="button"
                   onClick={() => handleOpenCreateModal(false)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#008000] text-white text-xs font-extrabold hover:bg-[#006600] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#409715] text-white text-xs font-extrabold hover:bg-[#337A10] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4 stroke-[2.5]" />
                   <span>+ Add Product</span>
@@ -1482,7 +1482,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 <button
                   type="button"
                   onClick={handleOpenCreateCategory}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#008000] text-white text-xs font-extrabold hover:bg-[#006600] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#409715] text-white text-xs font-extrabold hover:bg-[#337A10] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
                 >
                   <FolderPlus className="w-4 h-4 stroke-[2.5]" />
                   <span>+ Add Category</span>
@@ -1492,7 +1492,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   <button
                     type="button"
                     onClick={() => handleOpenCreateModal(false)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:text-[#008000] hover:border-[#008000] text-xs font-bold transition-colors cursor-pointer shadow-2xs whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:text-[#409715] hover:border-[#409715] text-xs font-bold transition-colors cursor-pointer shadow-2xs whitespace-nowrap"
                     title={`Add product directly to ${selectedCategory}`}
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -1501,7 +1501,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   <button
                     type="button"
                     onClick={handleOpenCreateSubcategory}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#008000] text-white text-xs font-extrabold hover:bg-[#006600] transition-colors cursor-pointer shadow-xs whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#409715] text-white text-xs font-extrabold hover:bg-[#337A10] transition-colors cursor-pointer shadow-xs whitespace-nowrap"
                   >
                     <FolderPlus className="w-4 h-4 stroke-[2.5]" />
                     <span>+ Add Subcategory</span>
@@ -1511,7 +1511,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 <button
                   type="button"
                   onClick={() => handleOpenCreateModal(false)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#008000] text-white text-xs font-extrabold hover:bg-[#006600] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#409715] text-white text-xs font-extrabold hover:bg-[#337A10] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4 stroke-[2.5]" />
                   <span>
@@ -1523,7 +1523,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <button
                 type="button"
                 onClick={() => handleOpenCreateModal(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#008000] text-white text-xs font-extrabold hover:bg-[#006600] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#409715] text-white text-xs font-extrabold hover:bg-[#337A10] transition-colors cursor-pointer shadow-xs whitespace-nowrap self-start sm:self-auto"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Add Value Added Combo</span>
@@ -1545,7 +1545,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               }
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:border-[#008000]"
+              className="w-full pl-10 pr-4 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:border-[#409715]"
             />
             {searchQuery && (
               <button
@@ -1597,11 +1597,11 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <button
                 type="button"
                 onClick={handleBackToCategories}
-                className={`hover:text-[#008000] transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`hover:text-[#409715] transition-colors cursor-pointer flex items-center gap-1.5 ${
                   catalogLevel === 1 ? "text-stone-900 font-extrabold" : "text-stone-500"
                 }`}
               >
-                <FolderTree className="w-3.5 h-3.5 text-[#008000]" />
+                <FolderTree className="w-3.5 h-3.5 text-[#409715]" />
                 <span>All Categories</span>
               </button>
 
@@ -1611,7 +1611,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   <button
                     type="button"
                     onClick={handleBackToSubcategories}
-                    className={`hover:text-[#008000] transition-colors cursor-pointer ${
+                    className={`hover:text-[#409715] transition-colors cursor-pointer ${
                       catalogLevel === 2 ? "text-stone-900 font-extrabold" : "text-stone-500"
                     }`}
                   >
@@ -1623,7 +1623,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               {catalogLevel === 3 && selectedSubcategory && (
                 <>
                   <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-                  <span className="text-[#008000] font-black">
+                  <span className="text-[#409715] font-black">
                     {selectedSubcategory}
                   </span>
                 </>
@@ -1665,7 +1665,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
         {/* Search Results Alert Notice */}
         {activeSegment === "all_products" && searchQuery && (
-          <div className="bg-[#E7FFE4] border border-[#99FF90] rounded-2xl p-3 px-4 flex items-center justify-between text-xs text-[#008000] font-bold">
+          <div className="bg-[#ECF9E5] border border-[#B5E69A] rounded-2xl p-3 px-4 flex items-center justify-between text-xs text-[#409715] font-bold">
             <span>
               🔍 Showing search results for "{searchQuery}" ({searchResults.length} products found)
             </span>
@@ -1728,7 +1728,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <div
                 key={cat.id}
                 onClick={() => handleSelectCategory(cat.name)}
-                className="bg-white rounded-3xl border border-stone-200/90 hover:border-[#008000]/60 transition-all duration-200 p-5 flex flex-col justify-between shadow-2xs hover:shadow-lg cursor-pointer group"
+                className="bg-white rounded-3xl border border-stone-200/90 hover:border-[#409715]/60 transition-all duration-200 p-5 flex flex-col justify-between shadow-2xs hover:shadow-lg cursor-pointer group"
               >
                 <div className="space-y-4">
                   {/* Category Image Viewport */}
@@ -1748,7 +1748,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     </span>
 
                     {/* Badge Top Right */}
-                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E7FFE4] text-[#008000]">
+                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECF9E5] text-[#409715]">
                       Active
                     </span>
 
@@ -1757,7 +1757,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       <button
                         type="button"
                         onClick={(e) => handleOpenEditCategory(cat, e)}
-                        className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-stone-900/80 hover:bg-[#008000] text-white text-[10px] font-bold flex items-center gap-1.5 shadow-md backdrop-blur-md transition-colors cursor-pointer z-10"
+                        className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-stone-900/80 hover:bg-[#409715] text-white text-[10px] font-bold flex items-center gap-1.5 shadow-md backdrop-blur-md transition-colors cursor-pointer z-10"
                         title="Change Category Cover Photo"
                       >
                         <Camera className="w-3 h-3 text-emerald-300" />
@@ -1774,7 +1774,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
                   {/* Title & Tamil Name */}
                   <div>
-                    <h4 className="text-base font-extrabold text-stone-900 group-hover:text-[#008000] transition-colors tracking-tight leading-snug">
+                    <h4 className="text-base font-extrabold text-stone-900 group-hover:text-[#409715] transition-colors tracking-tight leading-snug">
                       {cat.name}
                     </h4>
                     {displayTamil && (
@@ -1799,7 +1799,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     {subcats.map((sub) => (
                       <span
                         key={sub.id}
-                        className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E7FFE4] text-[#008000] border border-[#99FF90]/60"
+                        className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#ECF9E5] text-[#409715] border border-[#B5E69A]/60"
                       >
                         {sub.name}
                       </span>
@@ -1809,7 +1809,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   {/* Stock & Active Products Summary */}
                   <div className="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-[11px] font-medium text-stone-600">
                     <div className="flex items-center gap-1.5">
-                      <Package className="w-3.5 h-3.5 text-[#008000]" />
+                      <Package className="w-3.5 h-3.5 text-[#409715]" />
                       <span>
                         Active: <strong className="text-stone-900">{activeCount} Products</strong>
                       </span>
@@ -1823,7 +1823,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
                 {/* Explore Action Button + Edit Category Button */}
                 <div className="mt-5 pt-3.5 border-t border-stone-100 flex items-center gap-2">
-                  <div className="flex-1 py-2 px-3 rounded-xl bg-stone-50 group-hover:bg-[#E7FFE4] text-stone-700 group-hover:text-[#008000] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors border border-stone-200/80 group-hover:border-[#008000]/30 shadow-2xs">
+                  <div className="flex-1 py-2 px-3 rounded-xl bg-stone-50 group-hover:bg-[#ECF9E5] text-stone-700 group-hover:text-[#409715] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors border border-stone-200/80 group-hover:border-[#409715]/30 shadow-2xs">
                     <span>Explore Subcategories</span>
                     <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </div>
@@ -1832,7 +1832,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     <button
                       type="button"
                       onClick={(e) => handleOpenEditCategory(cat, e)}
-                      className="p-2 rounded-xl bg-stone-100 hover:bg-[#E7FFE4] text-stone-600 hover:text-[#008000] border border-stone-200 transition-colors cursor-pointer shrink-0 shadow-2xs"
+                      className="p-2 rounded-xl bg-stone-100 hover:bg-[#ECF9E5] text-stone-600 hover:text-[#409715] border border-stone-200 transition-colors cursor-pointer shrink-0 shadow-2xs"
                       title="Edit Category Cover Image & Info"
                     >
                       <Edit className="w-3.5 h-3.5" />
@@ -1851,7 +1851,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h3 className="text-sm font-extrabold text-stone-800">
-                Subcategories under <span className="text-[#008000]">{selectedCategory}</span>
+                Subcategories under <span className="text-[#409715]">{selectedCategory}</span>
               </h3>
               <span className="text-xs font-semibold text-stone-500">
                 Select a subcategory to view products and manage inventory
@@ -1867,9 +1867,9 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   <button
                     type="button"
                     onClick={(e) => handleOpenEditCategory(currentCatObj, e)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-[#008000] text-stone-700 hover:text-[#008000] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-[#409715] text-stone-700 hover:text-[#409715] text-xs font-bold transition-all shadow-2xs cursor-pointer"
                   >
-                    <Camera className="w-3.5 h-3.5 text-[#008000]" />
+                    <Camera className="w-3.5 h-3.5 text-[#409715]" />
                     <span>Edit {selectedCategory} Cover Photo</span>
                   </button>
                 );
@@ -1901,7 +1901,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 <div
                   key={subcat.id}
                   onClick={() => handleSelectSubcategory(subcat.name)}
-                  className="bg-white rounded-3xl border border-stone-200/90 hover:border-[#008000]/60 transition-all duration-200 p-5 flex flex-col justify-between shadow-2xs hover:shadow-lg cursor-pointer group"
+                  className="bg-white rounded-3xl border border-stone-200/90 hover:border-[#409715]/60 transition-all duration-200 p-5 flex flex-col justify-between shadow-2xs hover:shadow-lg cursor-pointer group"
                 >
                   <div className="space-y-4">
                     {/* Subcategory Image Viewport */}
@@ -1921,7 +1921,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       </span>
 
                       {/* Active Status Badge Top Right */}
-                      <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E7FFE4] text-[#008000]">
+                      <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECF9E5] text-[#409715]">
                         Active
                       </span>
 
@@ -1930,7 +1930,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                         <button
                           type="button"
                           onClick={(e) => handleOpenEditSubcategory(subcat, e)}
-                          className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-stone-900/80 hover:bg-[#008000] text-white text-[10px] font-bold flex items-center gap-1.5 shadow-md backdrop-blur-md transition-colors cursor-pointer z-10"
+                          className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-stone-900/80 hover:bg-[#409715] text-white text-[10px] font-bold flex items-center gap-1.5 shadow-md backdrop-blur-md transition-colors cursor-pointer z-10"
                           title="Change Subcategory Cover Photo"
                         >
                           <Camera className="w-3 h-3 text-emerald-300" />
@@ -1947,7 +1947,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
                     {/* Title & Tamil Name */}
                     <div>
-                      <h4 className="text-base font-extrabold text-stone-900 group-hover:text-[#008000] transition-colors tracking-tight leading-snug">
+                      <h4 className="text-base font-extrabold text-stone-900 group-hover:text-[#409715] transition-colors tracking-tight leading-snug">
                         {subcat.name}
                       </h4>
                       {displaySubTamil && (
@@ -1979,7 +1979,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     {/* Stock & Products Metric */}
                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-[11px] font-medium text-stone-600">
                       <div className="flex items-center gap-1.5">
-                        <Package className="w-3.5 h-3.5 text-[#008000]" />
+                        <Package className="w-3.5 h-3.5 text-[#409715]" />
                         <span>
                           Active: <strong className="text-stone-900">{activeCount} Items</strong>
                         </span>
@@ -1993,7 +1993,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
                   {/* View Products Action Button + Edit Button */}
                   <div className="mt-5 pt-3.5 border-t border-stone-100 flex items-center gap-2">
-                    <div className="flex-1 py-2 px-3 rounded-xl bg-stone-50 group-hover:bg-[#E7FFE4] text-stone-700 group-hover:text-[#008000] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors border border-stone-200/80 group-hover:border-[#008000]/30 shadow-2xs">
+                    <div className="flex-1 py-2 px-3 rounded-xl bg-stone-50 group-hover:bg-[#ECF9E5] text-stone-700 group-hover:text-[#409715] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors border border-stone-200/80 group-hover:border-[#409715]/30 shadow-2xs">
                       <span>View Products in Subcategory</span>
                       <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
                     </div>
@@ -2002,7 +2002,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       <button
                         type="button"
                         onClick={(e) => handleOpenEditSubcategory(subcat, e)}
-                        className="p-2 rounded-xl bg-stone-100 hover:bg-[#E7FFE4] text-stone-600 hover:text-[#008000] border border-stone-200 transition-colors cursor-pointer shrink-0 shadow-2xs"
+                        className="p-2 rounded-xl bg-stone-100 hover:bg-[#ECF9E5] text-stone-600 hover:text-[#409715] border border-stone-200 transition-colors cursor-pointer shrink-0 shadow-2xs"
                         title="Edit Subcategory Image & Info"
                       >
                         <Edit className="w-3.5 h-3.5" />
@@ -2022,7 +2022,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h3 className="text-sm font-extrabold text-stone-800">
-                Products in <span className="text-[#008000]">{selectedSubcategory}</span>
+                Products in <span className="text-[#409715]">{selectedSubcategory}</span>
               </h3>
               <p className="text-xs text-stone-500 font-medium">
                 Parent Category: {selectedCategory} • All existing editing, pricing, and 7-day availability features enabled
@@ -2033,7 +2033,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <button
                 type="button"
                 onClick={() => handleOpenCreateModal(false)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#008000] hover:bg-[#006600] text-white text-xs font-extrabold transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-extrabold transition-all cursor-pointer shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>+ Add Product to this Subcategory</span>
@@ -2061,7 +2061,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   <button
                     type="button"
                     onClick={() => handleOpenCreateModal(false)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#008000] text-white text-xs font-extrabold hover:bg-[#006600] transition-colors cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#409715] text-white text-xs font-extrabold hover:bg-[#337A10] transition-colors cursor-pointer shadow-xs"
                   >
                     <Plus className="w-4 h-4 stroke-[2.5]" />
                     <span>+ Add Product Now</span>
@@ -2089,7 +2089,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-stone-100 shrink-0">
               <div className="flex items-center gap-3">
-                <span className="p-2.5 bg-[#E7FFE4] text-[#008000] rounded-2xl">
+                <span className="p-2.5 bg-[#ECF9E5] text-[#409715] rounded-2xl">
                   <Edit className="w-5 h-5" />
                 </span>
                 <div>
@@ -2127,7 +2127,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <div className="lg:col-span-5 space-y-3">
                 <div className="flex items-center justify-between px-1">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-                    <Eye className="w-3.5 h-3.5 text-[#008000]" />
+                    <Eye className="w-3.5 h-3.5 text-[#409715]" />
                     <span>Live Customer Card Preview</span>
                   </span>
                   <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
@@ -2162,7 +2162,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-stone-700 shadow-2xs">
                       {editFormData.subcategory || editFormData.category || editFormData.group || "Harvest"}
                     </span>
-                    <span className="absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E7FFE4] text-[#008000]">
+                    <span className="absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECF9E5] text-[#409715]">
                       {editFormData.status || "ACTIVE"}
                     </span>
                     {editFormData.video_url && (
@@ -2176,8 +2176,8 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   {editFormData.image && (
                     <div className="flex items-center justify-between p-2.5 bg-emerald-50/60 rounded-2xl border border-emerald-200/80 text-xs">
                       <div className="flex items-center gap-1.5">
-                        <ZoomIn className="w-3.5 h-3.5 text-[#008000]" />
-                        <span className="font-extrabold text-[#003403] text-[11px]">Card Image Fit:</span>
+                        <ZoomIn className="w-3.5 h-3.5 text-[#409715]" />
+                        <span className="font-extrabold text-[#1D4708] text-[11px]">Card Image Fit:</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -2186,12 +2186,12 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                             ...prev,
                             image_scale: Math.max(0.5, Number(((prev.image_scale || 1) - 0.05).toFixed(2))),
                           }))}
-                          className="w-6 h-6 rounded-lg bg-white border border-stone-200 hover:border-[#008000] hover:bg-stone-50 flex items-center justify-center font-bold text-stone-700 cursor-pointer shadow-2xs transition-all active:scale-95"
+                          className="w-6 h-6 rounded-lg bg-white border border-stone-200 hover:border-[#409715] hover:bg-stone-50 flex items-center justify-center font-bold text-stone-700 cursor-pointer shadow-2xs transition-all active:scale-95"
                           title="Zoom Out (-5%)"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="font-mono font-bold text-[#008000] text-[11px] w-11 text-center bg-white px-1 py-0.5 rounded border border-emerald-300">
+                        <span className="font-mono font-bold text-[#409715] text-[11px] w-11 text-center bg-white px-1 py-0.5 rounded border border-emerald-300">
                           {Math.round((editFormData.image_scale || 1) * 100)}%
                         </span>
                         <button
@@ -2200,7 +2200,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                             ...prev,
                             image_scale: Math.min(2.5, Number(((prev.image_scale || 1) + 0.05).toFixed(2))),
                           }))}
-                          className="w-6 h-6 rounded-lg bg-white border border-stone-200 hover:border-[#008000] hover:bg-stone-50 flex items-center justify-center font-bold text-stone-700 cursor-pointer shadow-2xs transition-all active:scale-95"
+                          className="w-6 h-6 rounded-lg bg-white border border-stone-200 hover:border-[#409715] hover:bg-stone-50 flex items-center justify-center font-bold text-stone-700 cursor-pointer shadow-2xs transition-all active:scale-95"
                           title="Zoom In (+5%)"
                         >
                           <Plus className="w-3 h-3" />
@@ -2246,7 +2246,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                             </span>
                           )}
                           {curStrike > curPrice && (
-                            <span className="text-[10px] font-bold text-[#008000] bg-[#E7FFE4] px-2 py-0.5 rounded-md">
+                            <span className="text-[10px] font-bold text-[#409715] bg-[#ECF9E5] px-2 py-0.5 rounded-md">
                               Save ₹{curStrike - curPrice}
                             </span>
                           )}
@@ -2267,7 +2267,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   {/* Stock & Validity badges */}
                   <div className="grid grid-cols-2 gap-2 text-[10px] font-medium text-stone-600 pt-1">
                     <div className="flex items-center gap-1">
-                      <Package className="w-3 h-3 text-[#008000]" />
+                      <Package className="w-3 h-3 text-[#409715]" />
                       <span>Stock: <strong>{editFormData.stock || 0}</strong></span>
                     </div>
                     <div className="flex items-center gap-1">
@@ -2287,7 +2287,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   </div>
 
                   {/* Live Weekly Availability Badge */}
-                  <div className="pt-2 border-t border-stone-100 flex items-center gap-1 text-[10px] font-bold text-[#008000]">
+                  <div className="pt-2 border-t border-stone-100 flex items-center gap-1 text-[10px] font-bold text-[#409715]">
                     <Calendar className="w-3 h-3 shrink-0" />
                     <span>Schedule: {formatAvailableDays(editFormData.available_days)}</span>
                   </div>
@@ -2300,7 +2300,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 {/* 1. PRODUCT TITLE & TAMIL TITLE + CATEGORY ASSIGNMENT */}
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
                   <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">1</span>
+                    <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">1</span>
                     <span>Product Title & Tamil Name</span>
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2311,7 +2311,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                         value={editFormData.name}
                         onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
                         placeholder="e.g. Mara Chekku Groundnut Oil"
-                        className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#008000] font-semibold"
+                        className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#409715] font-semibold"
                       />
                     </div>
                     <div>
@@ -2342,7 +2342,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                               subcategory: newSubcats[0]?.name || "General",
                             });
                           }}
-                          className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl font-bold text-stone-800 focus:border-[#008000]"
+                          className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl font-bold text-stone-800 focus:border-[#409715]"
                         >
                           {activeCatalogCategories.map((c) => (
                             <option key={c.id} value={c.name}>
@@ -2357,7 +2357,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                         <select
                           value={editFormData.subcategory}
                           onChange={(e) => setEditFormData({ ...editFormData, subcategory: e.target.value })}
-                          className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl font-bold text-stone-800 focus:border-[#008000]"
+                          className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl font-bold text-stone-800 focus:border-[#409715]"
                         >
                           {(activeCatalogSubcategories[editFormData.category] || []).map((sub) => (
                             <option key={sub.id} value={sub.name}>
@@ -2373,7 +2373,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 {/* 2. DESCRIPTION */}
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
                   <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">2</span>
+                    <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">2</span>
                     <span>Description & Heritage Inclusions</span>
                   </h4>
                   <textarea
@@ -2381,14 +2381,14 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     value={editFormData.description}
                     onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
                     placeholder="Enter detailed traditional extraction notes, health benefits, and packaging notes..."
-                    className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#008000] leading-relaxed"
+                    className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#409715] leading-relaxed"
                   />
                 </div>
 
                 {/* 3. IMAGES & VIDEO UPLOAD FROM DEVICE */}
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
                   <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">3</span>
+                    <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">3</span>
                     <span>Images & Video Upload (From Device)</span>
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2397,7 +2397,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-bold text-stone-700 block">Product Image</span>
                         {editFormData.image && (
-                          <span className="text-[10px] font-mono font-bold text-[#008000] bg-[#E7FFE4] px-2 py-0.5 rounded-full border border-[#008000]/30">
+                          <span className="text-[10px] font-mono font-bold text-[#409715] bg-[#ECF9E5] px-2 py-0.5 rounded-full border border-[#409715]/30">
                             Zoom: {Math.round((editFormData.image_scale || 1) * 100)}%
                           </span>
                         )}
@@ -2418,7 +2418,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                             <Package className="w-6 h-6 text-stone-300" />
                           )}
                         </div>
-                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-[#E7FFE4] hover:text-[#008000] text-stone-700 text-xs font-bold transition-colors cursor-pointer border border-stone-200/80">
+                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-[#ECF9E5] hover:text-[#409715] text-stone-700 text-xs font-bold transition-colors cursor-pointer border border-stone-200/80">
                           <Upload className="w-3.5 h-3.5" />
                           <span>Upload From Device</span>
                           <input type="file" accept="image/*" onChange={handleUploadImageFromDevice} className="hidden" />
@@ -2430,7 +2430,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                         <div className="p-2.5 bg-stone-50 rounded-xl border border-stone-200/90 space-y-2">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-extrabold text-stone-800 flex items-center gap-1.5 text-[11px]">
-                              <ZoomIn className="w-3.5 h-3.5 text-[#008000]" />
+                              <ZoomIn className="w-3.5 h-3.5 text-[#409715]" />
                               <span>Card Image Zoom In / Zoom Out</span>
                             </span>
                             <div className="flex items-center gap-1">
@@ -2441,7 +2441,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                               >
                                 Reset (100%)
                               </button>
-                              <span className="font-mono font-bold text-xs text-[#008000] bg-white px-2 py-0.5 rounded border border-[#008000]/30">
+                              <span className="font-mono font-bold text-xs text-[#409715] bg-white px-2 py-0.5 rounded border border-[#409715]/30">
                                 {Math.round((editFormData.image_scale || 1) * 100)}%
                               </span>
                             </div>
@@ -2455,7 +2455,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                 ...prev,
                                 image_scale: Math.max(0.5, Number(((prev.image_scale || 1) - 0.05).toFixed(2))),
                               }))}
-                              className="w-7 h-7 rounded-lg bg-white border border-stone-200 hover:bg-stone-100 hover:border-[#008000] flex items-center justify-center font-bold text-stone-700 text-sm cursor-pointer shadow-2xs active:scale-95 transition-all"
+                              className="w-7 h-7 rounded-lg bg-white border border-stone-200 hover:bg-stone-100 hover:border-[#409715] flex items-center justify-center font-bold text-stone-700 text-sm cursor-pointer shadow-2xs active:scale-95 transition-all"
                               title="Zoom Out (-5%)"
                             >
                               <Minus className="w-3.5 h-3.5" />
@@ -2471,7 +2471,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                 const val = parseFloat(e.target.value);
                                 setEditFormData((prev) => ({ ...prev, image_scale: val }));
                               }}
-                              className="flex-1 accent-[#008000] cursor-pointer h-1.5 bg-stone-200 rounded-lg"
+                              className="flex-1 accent-[#409715] cursor-pointer h-1.5 bg-stone-200 rounded-lg"
                             />
 
                             <button
@@ -2480,7 +2480,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                 ...prev,
                                 image_scale: Math.min(2.5, Number(((prev.image_scale || 1) + 0.05).toFixed(2))),
                               }))}
-                              className="w-7 h-7 rounded-lg bg-white border border-stone-200 hover:bg-stone-100 hover:border-[#008000] flex items-center justify-center font-bold text-stone-700 text-sm cursor-pointer shadow-2xs active:scale-95 transition-all"
+                              className="w-7 h-7 rounded-lg bg-white border border-stone-200 hover:bg-stone-100 hover:border-[#409715] flex items-center justify-center font-bold text-stone-700 text-sm cursor-pointer shadow-2xs active:scale-95 transition-all"
                               title="Zoom In (+5%)"
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -2505,8 +2505,8 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                   onClick={() => setEditFormData((prev) => ({ ...prev, image_scale: preset.val }))}
                                   className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-all ${
                                     active
-                                      ? "bg-[#008000] text-white shadow-2xs"
-                                      : "bg-white text-stone-600 border border-stone-200 hover:border-[#008000] hover:text-[#008000]"
+                                      ? "bg-[#409715] text-white shadow-2xs"
+                                      : "bg-white text-stone-600 border border-stone-200 hover:border-[#409715] hover:text-[#409715]"
                                   }`}
                                 >
                                   {preset.label}
@@ -2522,7 +2522,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     <div className="p-3 bg-white rounded-xl border border-stone-200 space-y-2">
                       <span className="text-[11px] font-bold text-stone-700 block">Product Video / Reel</span>
                       <div className="flex items-center gap-2">
-                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-[#E7FFE4] hover:text-[#008000] text-stone-700 text-xs font-bold transition-colors cursor-pointer border border-stone-200/80">
+                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-[#ECF9E5] hover:text-[#409715] text-stone-700 text-xs font-bold transition-colors cursor-pointer border border-stone-200/80">
                           <Video className="w-3.5 h-3.5" />
                           <span>Upload Video File</span>
                           <input type="file" accept="video/*" onChange={handleUploadVideoFromDevice} className="hidden" />
@@ -2531,7 +2531,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                           <button
                             type="button"
                             onClick={() => { setActiveVideoUrl(editFormData.video_url); setVideoModalOpen(true); }}
-                            className="p-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-[#008000] transition-colors cursor-pointer"
+                            className="p-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-[#409715] transition-colors cursor-pointer"
                             title="Preview Video"
                           >
                             <Play className="w-3.5 h-3.5 fill-white" />
@@ -2554,7 +2554,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">4</span>
+                        <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">4</span>
                         <span>Packaging Variants, Pricing & SKU Codes</span>
                       </h4>
                       <p className="text-[11px] text-stone-500 font-medium mt-0.5">
@@ -2564,7 +2564,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                     <button
                       type="button"
                       onClick={handleAddNewVariant}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E7FFE4] text-[#008000] text-xs font-extrabold hover:bg-[#CAFFC4] transition-colors cursor-pointer shrink-0 shadow-2xs"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#ECF9E5] text-[#409715] text-xs font-extrabold hover:bg-[#D8F2CA] transition-colors cursor-pointer shrink-0 shadow-2xs"
                     >
                       <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                       <span>+ Add New Variant</span>
@@ -2583,7 +2583,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       return (
                         <div
                           key={v.id || vIdx}
-                          className="p-3.5 bg-white rounded-2xl border border-stone-200/90 shadow-2xs hover:border-[#008000] transition-colors space-y-3"
+                          className="p-3.5 bg-white rounded-2xl border border-stone-200/90 shadow-2xs hover:border-[#409715] transition-colors space-y-3"
                         >
                           {/* Row 1: Size Label, SKU Code, Stock & Trash */}
                           <div className="grid grid-cols-12 gap-2.5 sm:gap-3 items-center">
@@ -2597,7 +2597,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                 value={v.variant_name || ""}
                                 onChange={(e) => handleUpdateVariantField(v.id, "variant_name", e.target.value)}
                                 placeholder="e.g. 1 Litre Glass Bottle, 500g Pouch"
-                                className="w-full px-2.5 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-lg font-bold text-stone-900 focus:outline-none focus:border-[#008000] focus:bg-white"
+                                className="w-full px-2.5 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-lg font-bold text-stone-900 focus:outline-none focus:border-[#409715] focus:bg-white"
                               />
                             </div>
 
@@ -2612,7 +2612,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                 value={v.sku || ""}
                                 onChange={(e) => handleUpdateVariantField(v.id, "sku", e.target.value.toUpperCase())}
                                 placeholder="e.g. PO-OIL-1L-01"
-                                className="w-full px-2.5 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-lg font-mono font-bold text-stone-800 uppercase focus:outline-none focus:border-[#008000] focus:bg-white"
+                                className="w-full px-2.5 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-lg font-mono font-bold text-stone-800 uppercase focus:outline-none focus:border-[#409715] focus:bg-white"
                               />
                             </div>
 
@@ -2627,7 +2627,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                   min="0"
                                   value={v.quantity != null ? v.quantity : 0}
                                   onChange={(e) => handleUpdateVariantField(v.id, "quantity", Number(e.target.value))}
-                                  className="w-full px-2 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-lg font-semibold text-stone-800 focus:outline-none focus:border-[#008000] focus:bg-white"
+                                  className="w-full px-2 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-lg font-semibold text-stone-800 focus:outline-none focus:border-[#409715] focus:bg-white"
                                 />
                               </div>
 
@@ -2647,7 +2647,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                             <div>
                               <label className="text-[10px] text-stone-700 font-bold block mb-1 flex items-center justify-between">
                                 <span>Selling Price (₹) *</span>
-                                <span className="text-[9px] text-[#008000] font-black uppercase tracking-wider">Active Customer Price</span>
+                                <span className="text-[9px] text-[#409715] font-black uppercase tracking-wider">Active Customer Price</span>
                               </label>
                               <div className="relative">
                                 <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-stone-400 font-black">₹</span>
@@ -2657,7 +2657,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                   value={v.price != null ? v.price : ""}
                                   onChange={(e) => handleUpdateVariantField(v.id, "price", Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full pl-6 pr-3 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-xl font-black text-stone-900 focus:outline-none focus:border-[#008000] focus:bg-white"
+                                  className="w-full pl-6 pr-3 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-xl font-black text-stone-900 focus:outline-none focus:border-[#409715] focus:bg-white"
                                 />
                               </div>
                             </div>
@@ -2675,7 +2675,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                                   value={v.strike_price != null ? v.strike_price : ""}
                                   onChange={(e) => handleUpdateVariantField(v.id, "strike_price", e.target.value === "" ? "" : Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full pl-6 pr-3 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-xl font-bold text-stone-600 focus:outline-none focus:border-[#008000] focus:bg-white"
+                                  className="w-full pl-6 pr-3 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-xl font-bold text-stone-600 focus:outline-none focus:border-[#409715] focus:bg-white"
                                 />
                               </div>
                             </div>
@@ -2683,7 +2683,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
                           {/* Live Discount Indicator */}
                           {savings > 0 && (
-                            <div className="flex items-center gap-2 pt-1 border-t border-stone-100 text-[11px] text-[#008000] font-bold">
+                            <div className="flex items-center gap-2 pt-1 border-t border-stone-100 text-[11px] text-[#409715] font-bold">
                               <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] font-black">
                                 {discountPct}% OFF
                               </span>
@@ -2699,7 +2699,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 {/* 5. STOCK, BUFFER, LOW/HIGH, VALIDITY */}
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
                   <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">5</span>
+                    <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">5</span>
                     <span>Stock, Buffer Stock, Alert Levels & Shelf Life</span>
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -2747,7 +2747,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">6</span>
+                      <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">6</span>
                       <span>Weekly Availability & Order Schedule (7 Days)</span>
                     </h4>
 
@@ -2756,7 +2756,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       <button
                         type="button"
                         onClick={() => setEditFormData({ ...editFormData, available_days: [...DAYS_OF_WEEK] })}
-                        className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-[#E7FFE4] text-[#008000] hover:bg-[#CAFFC4] transition-colors cursor-pointer border border-[#99FF90]/60 shadow-2xs"
+                        className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-[#ECF9E5] text-[#409715] hover:bg-[#D8F2CA] transition-colors cursor-pointer border border-[#B5E69A]/60 shadow-2xs"
                       >
                         All 7 Days
                       </button>
@@ -2798,7 +2798,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                           }}
                           className={`py-2 px-1 rounded-xl text-xs font-black transition-all flex flex-col items-center justify-center gap-1 border cursor-pointer ${
                             isSelected
-                              ? "bg-[#008000] text-white border-[#008000] shadow-xs"
+                              ? "bg-[#409715] text-white border-[#409715] shadow-xs"
                               : "bg-white text-stone-600 border-stone-200 hover:border-stone-300 hover:bg-stone-100"
                           }`}
                         >
@@ -2816,10 +2816,10 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
 
                   {/* Live Availability Status Note */}
                   <div className="flex items-center gap-2 pt-2 border-t border-stone-200/60 text-[11px] font-bold">
-                    <Calendar className="w-3.5 h-3.5 text-[#008000]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#409715]" />
                     <span className="text-stone-700">
                       Active Customer Schedule:{" "}
-                      <strong className="text-[#008000]">
+                      <strong className="text-[#409715]">
                         {formatAvailableDays(editFormData.available_days)}
                       </strong>
                     </span>
@@ -2829,7 +2829,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 {/* 8. PAYMENT OPTIONS (COD & ONLINE) */}
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
                   <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">8</span>
+                    <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">8</span>
                     <span>Payment Gateways (Product Level)</span>
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2838,7 +2838,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                         type="checkbox"
                         checked={editFormData.is_cod_allowed}
                         onChange={(e) => setEditFormData({ ...editFormData, is_cod_allowed: e.target.checked })}
-                        className="w-4 h-4 text-[#008000] rounded-sm accent-[#008000] cursor-pointer"
+                        className="w-4 h-4 text-[#409715] rounded-sm accent-[#409715] cursor-pointer"
                       />
                       <div>
                         <p className="text-xs font-extrabold text-stone-800">Cash on Delivery (COD)</p>
@@ -2851,7 +2851,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                         type="checkbox"
                         checked={editFormData.is_online_allowed}
                         onChange={(e) => setEditFormData({ ...editFormData, is_online_allowed: e.target.checked })}
-                        className="w-4 h-4 text-[#008000] rounded-sm accent-[#008000] cursor-pointer"
+                        className="w-4 h-4 text-[#409715] rounded-sm accent-[#409715] cursor-pointer"
                       />
                       <div>
                         <p className="text-xs font-extrabold text-stone-800">Online Payment (Razorpay / UPI)</p>
@@ -2864,13 +2864,13 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 {/* 9. DELIVERY PARTNERS */}
                 <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
                   <h4 className="text-xs font-extrabold text-stone-900 flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#008000] text-white flex items-center justify-center text-[10px] font-black">9</span>
+                    <span className="w-5 h-5 rounded-full bg-[#409715] text-white flex items-center justify-center text-[10px] font-black">9</span>
                     <span>Delivery Partner Selection</span>
                   </h4>
                   <select
                     value={editFormData.delivery_partner}
                     onChange={(e) => setEditFormData({ ...editFormData, delivery_partner: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-200 rounded-xl font-bold text-stone-800 cursor-pointer focus:border-[#008000]"
+                    className="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-200 rounded-xl font-bold text-stone-800 cursor-pointer focus:border-[#409715]"
                   >
                     {DELIVERY_PARTNERS.map((partner) => (
                       <option key={partner} value={partner}>
@@ -2896,7 +2896,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <button
                 type="button"
                 onClick={handleSaveModalForm}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#008000] hover:bg-[#006600] text-white text-xs font-extrabold shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-extrabold shadow-md shadow-[#409715]/25 transition-all cursor-pointer"
               >
                 <Check className="w-4 h-4 stroke-[3]" />
                 <span>Save Changes & Sync Storefront</span>
@@ -2917,7 +2917,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-stone-100">
               <div className="flex items-center gap-3">
-                <span className="p-2.5 bg-[#E7FFE4] text-[#008000] rounded-2xl">
+                <span className="p-2.5 bg-[#ECF9E5] text-[#409715] rounded-2xl">
                   {categoryEditData.isNew ? <FolderPlus className="w-5 h-5" /> : <Camera className="w-5 h-5" />}
                 </span>
                 <div>
@@ -2950,7 +2950,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               {categoryEditData.type === "subcategory" && (
                 <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-between text-xs">
                   <span className="font-bold text-emerald-800">Parent Category:</span>
-                  <span className="font-extrabold text-[#008000]">{categoryEditData.parentCategory}</span>
+                  <span className="font-extrabold text-[#409715]">{categoryEditData.parentCategory}</span>
                 </div>
               )}
 
@@ -2979,7 +2979,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                   
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <label className="px-4 py-2 rounded-xl bg-white text-stone-900 text-xs font-bold flex items-center gap-2 shadow-lg cursor-pointer hover:bg-stone-50">
-                      <Upload className="w-4 h-4 text-[#008000]" />
+                      <Upload className="w-4 h-4 text-[#409715]" />
                       <span>{categoryEditData.image ? "Replace Photo From Device" : "Upload Photo From Device"}</span>
                       <input type="file" accept="image/*" onChange={handleUploadCategoryImage} className="hidden" />
                     </label>
@@ -2987,7 +2987,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                 </div>
 
                 <div className="flex items-center gap-3 pt-1">
-                  <label className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#E7FFE4] hover:text-[#008000] text-stone-800 text-xs font-extrabold transition-colors cursor-pointer border border-stone-200 shadow-2xs">
+                  <label className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#ECF9E5] hover:text-[#409715] text-stone-800 text-xs font-extrabold transition-colors cursor-pointer border border-stone-200 shadow-2xs">
                     <Upload className="w-4 h-4" />
                     <span>Upload New Photo From Device</span>
                     <input type="file" accept="image/*" onChange={handleUploadCategoryImage} className="hidden" />
@@ -3023,7 +3023,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       placeholder={categoryEditData.type === "category" ? "e.g. Cold-Pressed Ghee" : "e.g. Traditional Spices"}
                       className={`w-full px-3 py-2 text-xs border border-stone-200 rounded-xl font-bold ${
                         categoryEditData.isNew
-                          ? "bg-white text-stone-800 focus:border-[#008000]"
+                          ? "bg-white text-stone-800 focus:border-[#409715]"
                           : "bg-stone-100 text-stone-600 cursor-not-allowed"
                       }`}
                     />
@@ -3080,7 +3080,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
                       value={categoryEditData.subcategoriesText || ""}
                       onChange={(e) => setCategoryEditData({ ...categoryEditData, subcategoriesText: e.target.value })}
                       placeholder="e.g. Bilona Cow Ghee, Traditional Buffalo Ghee"
-                      className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#008000]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#409715]"
                     />
                     <p className="text-[10px] text-stone-400 mt-1">
                       Leave empty to default to "General Harvests". You can add more subcategories at any time!
@@ -3118,7 +3118,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
               <button
                 type="button"
                 onClick={handleSaveCategoryEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#008000] hover:bg-[#006600] text-white text-xs font-extrabold shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-extrabold shadow-md shadow-[#409715]/25 transition-all cursor-pointer"
               >
                 <Check className="w-4 h-4 stroke-[3]" />
                 <span>
@@ -3143,7 +3143,7 @@ export default function ProductsView({ subTab = "all_products", showToast }) {
           <div className="bg-black rounded-3xl max-w-2xl w-full border border-stone-800 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between text-white pb-2">
               <span className="text-xs font-bold flex items-center gap-2">
-                <Play className="w-4 h-4 text-[#29FE1D]" /> Product Video Preview
+                <Play className="w-4 h-4 text-[#86D957]" /> Product Video Preview
               </span>
               <button
                 type="button"

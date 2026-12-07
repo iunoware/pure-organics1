@@ -454,19 +454,19 @@ export default function StockInventoryManager({ currentUser }) {
                   src={logoSrc}
                   onError={handleLogoError}
                   alt="Logo"
-                  className="w-10 h-10 rounded-xl object-cover shrink-0 border border-[#E7FFE4]"
+                  className="w-10 h-10 rounded-xl object-cover shrink-0 border border-[#ECF9E5]"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-xl bg-[#008000] text-white flex items-center justify-center font-bold text-base shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#409715] text-white flex items-center justify-center font-bold text-base shrink-0">
                   P
                 </div>
               )}
               {isSidebarOpen && (
                 <div>
-                  <h2 className="text-sm font-black text-[#003403]">
+                  <h2 className="text-sm font-black text-[#1D4708]">
                     Pure Organics
                   </h2>
-                  <p className="text-[10px] font-bold text-[#008000] uppercase">
+                  <p className="text-[10px] font-bold text-[#409715] uppercase">
                     Stock &amp; Inventory
                   </p>
                 </div>
@@ -475,13 +475,13 @@ export default function StockInventoryManager({ currentUser }) {
 
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="p-1.5 rounded-lg bg-[#FAF9F5] hover:bg-[#E7FFE4] text-[#003403] border border-[#E8E5DD] cursor-pointer"
+              className="p-1.5 rounded-lg bg-[#FAF9F5] hover:bg-[#ECF9E5] text-[#1D4708] border border-[#E8E5DD] cursor-pointer"
               title={isSidebarOpen ? "Close menu" : "Open menu"}
             >
               {isSidebarOpen ? (
-                <ChevronLeft className="w-4 h-4 text-[#008000]" />
+                <ChevronLeft className="w-4 h-4 text-[#409715]" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-[#008000]" />
+                <ChevronRight className="w-4 h-4 text-[#409715]" />
               )}
             </button>
           </div>
@@ -525,14 +525,14 @@ export default function StockInventoryManager({ currentUser }) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
                     isActive
-                      ? "bg-[#003403] text-white shadow-sm"
-                      : "text-stone-600 hover:bg-[#E7FFE4] hover:text-[#003403]"
+                      ? "bg-[#1D4708] text-white shadow-sm"
+                      : "text-stone-600 hover:bg-[#ECF9E5] hover:text-[#1D4708]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        isActive ? "text-[#E7FFE4]" : "text-[#008000]"
+                        isActive ? "text-[#ECF9E5]" : "text-[#409715]"
                       }`}
                     />
                     {isSidebarOpen && <span>{tab.label}</span>}
@@ -556,12 +556,12 @@ export default function StockInventoryManager({ currentUser }) {
 
         <div className="p-3 border-t border-[#E8E5DD]">
           {isSidebarOpen ? (
-            <div className="p-2.5 rounded-xl bg-[#E7FFE4]/50 border border-[#E7FFE4] flex items-center justify-between">
+            <div className="p-2.5 rounded-xl bg-[#ECF9E5]/50 border border-[#ECF9E5] flex items-center justify-between">
               <div className="overflow-hidden">
-                <p className="text-xs font-black text-[#003403] truncate">
+                <p className="text-xs font-black text-[#1D4708] truncate">
                   {currentAdmin?.name || currentUser?.name || "Stock Manager"}
                 </p>
-                <p className="text-[10px] font-bold text-[#008000]">
+                <p className="text-[10px] font-bold text-[#409715]">
                   STOCK INVENTORY
                 </p>
               </div>
@@ -591,7 +591,7 @@ export default function StockInventoryManager({ currentUser }) {
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <header className="h-20 bg-white border-b border-[#E8E5DD] px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div>
-            <h1 className="text-lg font-black text-[#003403]">
+            <h1 className="text-lg font-black text-[#1D4708]">
               Stock &amp; Inventory
             </h1>
             <p className="text-xs text-stone-500">
@@ -601,23 +601,23 @@ export default function StockInventoryManager({ currentUser }) {
 
           <div className="flex items-center gap-3">
             {adminAlertSent && (
-              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E7FFE4] border border-[#008000]/20 text-[#003403] text-xs font-bold">
-                <CheckCircle2 className="w-4 h-4 text-[#008000]" />
+              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ECF9E5] border border-[#409715]/20 text-[#1D4708] text-xs font-bold">
+                <CheckCircle2 className="w-4 h-4 text-[#409715]" />
                 <span>Admin Alerted at {alertTime}</span>
               </div>
             )}
 
             <button
               onClick={handleSendAlertNow}
-              className="px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#E7FFE4] border border-[#E8E5DD] text-[#003403] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#ECF9E5] border border-[#E8E5DD] text-[#1D4708] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
-              <Bell className="w-4 h-4 text-[#008000]" />
+              <Bell className="w-4 h-4 text-[#409715]" />
               <span>Send Alert to Admin</span>
             </button>
 
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="px-4 py-2 bg-[#008000] hover:bg-[#003403] text-white rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm"
+              className="px-4 py-2 bg-[#409715] hover:bg-[#1D4708] text-white rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <Plus className="w-4 h-4" />
               <span>Add Product</span>
@@ -631,7 +631,7 @@ export default function StockInventoryManager({ currentUser }) {
               <span className="text-xs font-bold text-stone-500">
                 Total Items
               </span>
-              <p className="text-2xl font-black text-[#003403] mt-1">
+              <p className="text-2xl font-black text-[#1D4708] mt-1">
                 {numbers.totalItems}
               </p>
               <p className="text-[11px] text-stone-400">In shop catalog</p>
@@ -647,14 +647,14 @@ export default function StockInventoryManager({ currentUser }) {
               <p className="text-[11px] text-rose-500">Need more stock</p>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-[#008000]/20 bg-[#E7FFE4]/30">
-              <span className="text-xs font-bold text-[#003403]">
+            <div className="bg-white p-4 rounded-2xl border border-[#409715]/20 bg-[#ECF9E5]/30">
+              <span className="text-xs font-bold text-[#1D4708]">
                 Fast Selling
               </span>
-              <p className="text-2xl font-black text-[#003403] mt-1">
+              <p className="text-2xl font-black text-[#1D4708] mt-1">
                 {numbers.fastItems}
               </p>
-              <p className="text-[11px] text-[#008000]">Under 7 days left</p>
+              <p className="text-[11px] text-[#409715]">Under 7 days left</p>
             </div>
 
             <div className="bg-white p-4 rounded-2xl border border-[#E8E5DD]">
@@ -688,8 +688,8 @@ export default function StockInventoryManager({ currentUser }) {
                       onClick={() => setFilterLevel(btn.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${
                         filterLevel === btn.id
-                          ? "bg-[#003403] text-white"
-                          : "bg-[#FAF9F5] text-stone-600 hover:bg-[#E7FFE4] border border-[#E8E5DD]"
+                          ? "bg-[#1D4708] text-white"
+                          : "bg-[#FAF9F5] text-stone-600 hover:bg-[#ECF9E5] border border-[#E8E5DD]"
                       }`}
                     >
                       {btn.label}
@@ -704,7 +704,7 @@ export default function StockInventoryManager({ currentUser }) {
                     placeholder="Search product name or SKU..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#FAF9F5] border border-[#E8E5DD] rounded-xl focus:outline-none focus:border-[#008000]"
+                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#FAF9F5] border border-[#E8E5DD] rounded-xl focus:outline-none focus:border-[#409715]"
                   />
                 </div>
               </div>
@@ -723,7 +723,7 @@ export default function StockInventoryManager({ currentUser }) {
                       setFilterLevel("ALL");
                       setSearchQuery("");
                     }}
-                    className="mt-2 px-3 py-1.5 bg-[#E7FFE4] text-[#003403] font-bold text-xs rounded-xl cursor-pointer"
+                    className="mt-2 px-3 py-1.5 bg-[#ECF9E5] text-[#1D4708] font-bold text-xs rounded-xl cursor-pointer"
                   >
                     Reset Filter
                   </button>
@@ -744,16 +744,16 @@ export default function StockInventoryManager({ currentUser }) {
                               className="w-12 h-12 object-cover rounded-xl border border-[#E8E5DD]"
                             />
                           ) : (
-                            <div className="w-12 h-12 rounded-xl bg-[#E7FFE4] flex items-center justify-center text-[#008000] font-black">
+                            <div className="w-12 h-12 rounded-xl bg-[#ECF9E5] flex items-center justify-center text-[#409715] font-black">
                               {prod.name.charAt(0)}
                             </div>
                           )}
                           <div>
                             <div className="flex items-center gap-2">
-                              <h3 className="text-sm font-black text-[#003403]">
+                              <h3 className="text-sm font-black text-[#1D4708]">
                                 {prod.name}
                               </h3>
-                              <span className="px-2 py-0.5 rounded-md bg-[#E7FFE4] text-[#003403] text-[10px] font-bold">
+                              <span className="px-2 py-0.5 rounded-md bg-[#ECF9E5] text-[#1D4708] text-[10px] font-bold">
                                 {prod.category}
                               </span>
                             </div>
@@ -770,10 +770,10 @@ export default function StockInventoryManager({ currentUser }) {
                           <button
                             type="button"
                             onClick={() => setEditingProduct(prod)}
-                            className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E7FFE4] border border-[#E8E5DD] hover:border-[#008000] text-[#003403] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all shadow-2xs group"
+                            className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#ECF9E5] border border-[#E8E5DD] hover:border-[#409715] text-[#1D4708] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all shadow-2xs group"
                             title="Edit Product & Packaging Sizes"
                           >
-                            <Pencil className="w-3.5 h-3.5 text-[#008000] group-hover:scale-110 transition-transform" />
+                            <Pencil className="w-3.5 h-3.5 text-[#409715] group-hover:scale-110 transition-transform" />
                             <span>Edit Product</span>
                           </button>
 
@@ -833,7 +833,7 @@ export default function StockInventoryManager({ currentUser }) {
                                   className="hover:bg-[#FAF9F5] transition"
                                 >
                                   <td className="py-3 px-4">
-                                    <div className="font-black text-[#003403]">
+                                    <div className="font-black text-[#1D4708]">
                                       {v.variant_name}
                                     </div>
                                     <div className="font-mono text-[10px] text-stone-400">
@@ -858,7 +858,7 @@ export default function StockInventoryManager({ currentUser }) {
                                         {qty}
                                       </span>
                                       {staged > 0 && (
-                                        <span className="text-xs font-bold text-[#008000]">
+                                        <span className="text-xs font-bold text-[#409715]">
                                           (+{staged})
                                         </span>
                                       )}
@@ -878,7 +878,7 @@ export default function StockInventoryManager({ currentUser }) {
                                           {v.medium_stock_threshold})
                                         </span>
                                       ) : (
-                                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#E7FFE4] text-[#008000]">
+                                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#ECF9E5] text-[#409715]">
                                           🟢 Good
                                         </span>
                                       )}
@@ -920,14 +920,14 @@ export default function StockInventoryManager({ currentUser }) {
                                     <div className="flex items-center justify-end gap-1">
                                       <button
                                         onClick={() => handleAddStock(v.id, 10)}
-                                        className="px-2 py-1 bg-white hover:bg-[#E7FFE4] border border-[#E8E5DD] rounded-lg text-[10px] font-bold text-stone-700 cursor-pointer"
+                                        className="px-2 py-1 bg-white hover:bg-[#ECF9E5] border border-[#E8E5DD] rounded-lg text-[10px] font-bold text-stone-700 cursor-pointer"
                                         title="Add 10"
                                       >
                                         +10
                                       </button>
                                       <button
                                         onClick={() => handleAddStock(v.id, 25)}
-                                        className="px-2 py-1 bg-white hover:bg-[#E7FFE4] border border-[#E8E5DD] rounded-lg text-[10px] font-bold text-stone-700 cursor-pointer"
+                                        className="px-2 py-1 bg-white hover:bg-[#ECF9E5] border border-[#E8E5DD] rounded-lg text-[10px] font-bold text-stone-700 cursor-pointer"
                                         title="Add 25"
                                       >
                                         +25
@@ -944,7 +944,7 @@ export default function StockInventoryManager({ currentUser }) {
                                       {staged > 0 && (
                                         <button
                                           onClick={() => handleSaveStock(v.id)}
-                                          className="px-2.5 py-1 bg-[#008000] hover:bg-[#003403] text-white rounded-lg text-[10px] font-bold cursor-pointer ml-1"
+                                          className="px-2.5 py-1 bg-[#409715] hover:bg-[#1D4708] text-white rounded-lg text-[10px] font-bold cursor-pointer ml-1"
                                         >
                                           Save OK
                                         </button>
@@ -968,7 +968,7 @@ export default function StockInventoryManager({ currentUser }) {
           {activeTab === "FAST_SELLING" && (
             <div className="bg-white rounded-2xl border border-[#E8E5DD] p-6 space-y-4">
               <div>
-                <h2 className="text-base font-black text-[#003403]">
+                <h2 className="text-base font-black text-[#1D4708]">
                   ⚡ Fast Selling Products
                 </h2>
                 <p className="text-xs text-stone-500">
@@ -1012,7 +1012,7 @@ export default function StockInventoryManager({ currentUser }) {
 
                         return (
                           <tr key={v.id} className="hover:bg-[#FAF9F5]">
-                            <td className="py-3 px-4 font-bold text-[#003403]">
+                            <td className="py-3 px-4 font-bold text-[#1D4708]">
                               {v.parentName} ({v.variant_name})
                             </td>
                             <td className="py-3 px-4 font-black">
@@ -1021,7 +1021,7 @@ export default function StockInventoryManager({ currentUser }) {
                             <td className="py-3 px-4 font-bold text-stone-600">
                               {vel.soldIn7Days}
                             </td>
-                            <td className="py-3 px-4 font-bold text-[#008000]">
+                            <td className="py-3 px-4 font-bold text-[#409715]">
                               {vel.soldPerDay} / day
                             </td>
                             <td className="py-3 px-4">
@@ -1034,7 +1034,7 @@ export default function StockInventoryManager({ currentUser }) {
                                   🟡 {vel.daysLeft} Days Left
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded-full bg-[#E7FFE4] text-[#008000] font-bold text-[10px]">
+                                <span className="px-2 py-0.5 rounded-full bg-[#ECF9E5] text-[#409715] font-bold text-[10px]">
                                   🟢 Stock is Good
                                 </span>
                               )}
@@ -1045,7 +1045,7 @@ export default function StockInventoryManager({ currentUser }) {
                                   handleAddStock(v.id, vel.recommendedStock);
                                   setActiveTab("INVENTORY");
                                 }}
-                                className="px-3 py-1 bg-[#008000] hover:bg-[#003403] text-white rounded-lg text-xs font-bold cursor-pointer"
+                                className="px-3 py-1 bg-[#409715] hover:bg-[#1D4708] text-white rounded-lg text-xs font-bold cursor-pointer"
                               >
                                 Add +{vel.recommendedStock}
                               </button>
@@ -1063,7 +1063,7 @@ export default function StockInventoryManager({ currentUser }) {
           {activeTab === "EXPIRY" && (
             <div className="bg-white rounded-2xl border border-[#E8E5DD] p-6 space-y-4">
               <div>
-                <h2 className="text-base font-black text-[#003403]">
+                <h2 className="text-base font-black text-[#1D4708]">
                   ⏳ Product Expiry &amp; Freshness Dates
                 </h2>
                 <p className="text-xs text-stone-500">
@@ -1090,14 +1090,14 @@ export default function StockInventoryManager({ currentUser }) {
                         } space-y-1.5`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-xs text-[#003403]">
+                          <span className="font-bold text-xs text-[#1D4708]">
                             {p.name}
                           </span>
                           <span
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                               exp.daysRemaining <= 60
                                 ? "bg-rose-100 text-rose-700"
-                                : "bg-[#E7FFE4] text-[#008000]"
+                                : "bg-[#ECF9E5] text-[#409715]"
                             }`}
                           >
                             {exp.daysRemaining} days left
@@ -1125,7 +1125,7 @@ export default function StockInventoryManager({ currentUser }) {
             <div className="bg-white rounded-2xl border border-[#E8E5DD] p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-black text-[#003403]">
+                  <h2 className="text-base font-black text-[#1D4708]">
                     📋 Stock History &amp; Waste Log
                   </h2>
                   <p className="text-xs text-stone-500">
@@ -1134,9 +1134,9 @@ export default function StockInventoryManager({ currentUser }) {
                 </div>
                 <button
                   onClick={fetchMovements}
-                  className="px-3 py-1.5 bg-[#FAF9F5] hover:bg-[#E7FFE4] border border-[#E8E5DD] rounded-xl text-xs font-bold text-[#003403] flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 bg-[#FAF9F5] hover:bg-[#ECF9E5] border border-[#E8E5DD] rounded-xl text-xs font-bold text-[#1D4708] flex items-center gap-1 cursor-pointer"
                 >
-                  <RefreshCw className="w-3.5 h-3.5 text-[#008000]" />
+                  <RefreshCw className="w-3.5 h-3.5 text-[#409715]" />
                   <span>Refresh</span>
                 </button>
               </div>
@@ -1179,7 +1179,7 @@ export default function StockInventoryManager({ currentUser }) {
                             <span
                               className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 m.movement_type === "RESTOCK"
-                                  ? "bg-[#E7FFE4] text-[#008000]"
+                                  ? "bg-[#ECF9E5] text-[#409715]"
                                   : m.movement_type === "SALE"
                                     ? "bg-blue-100 text-blue-800"
                                     : "bg-rose-100 text-rose-800"
@@ -1192,7 +1192,7 @@ export default function StockInventoryManager({ currentUser }) {
                             <span
                               className={
                                 m.qty_changed > 0
-                                  ? "text-[#008000]"
+                                  ? "text-[#409715]"
                                   : "text-rose-700"
                               }
                             >
@@ -1225,7 +1225,7 @@ export default function StockInventoryManager({ currentUser }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-[#E8E5DD] shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#E8E5DD] pb-3">
-              <h3 className="text-sm font-black text-[#003403]">
+              <h3 className="text-sm font-black text-[#1D4708]">
                 Record Damaged or Waste Stock
               </h3>
               <button
@@ -1618,7 +1618,7 @@ function FullAddProductModal({
       <div className="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl border border-[#E8E5DD] overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E5DD] bg-[#FAF9F5]">
           <div>
-            <h3 className="text-base font-black text-[#003403]">
+            <h3 className="text-base font-black text-[#1D4708]">
               {isEditMode
                 ? "Edit Product & Packaging Sizes"
                 : "Add New Product & Packaging Sizes"}
@@ -1663,7 +1663,7 @@ function FullAddProductModal({
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                className="w-full px-3 py-2 border border-[#E8E5DD] bg-[#FAF9F5] rounded-xl font-bold text-stone-900 focus:outline-none focus:border-[#008000]"
+                className="w-full px-3 py-2 border border-[#E8E5DD] bg-[#FAF9F5] rounded-xl font-bold text-stone-900 focus:outline-none focus:border-[#409715]"
               />
             </div>
 
@@ -1677,7 +1677,7 @@ function FullAddProductModal({
                 onChange={(e) =>
                   setFormData({ ...formData, category: e.target.value })
                 }
-                className="w-full px-3 py-2 border border-[#E8E5DD] bg-[#FAF9F5] rounded-xl font-bold text-stone-900 focus:outline-none focus:border-[#008000]"
+                className="w-full px-3 py-2 border border-[#E8E5DD] bg-[#FAF9F5] rounded-xl font-bold text-stone-900 focus:outline-none focus:border-[#409715]"
               >
                 {(categories || []).map((cat) => (
                   <option
@@ -1694,7 +1694,7 @@ function FullAddProductModal({
                 <button
                   type="button"
                   onClick={() => setIsAddingNewCategory(!isAddingNewCategory)}
-                  className="text-[11px] font-black text-[#008000] hover:underline cursor-pointer flex items-center gap-1"
+                  className="text-[11px] font-black text-[#409715] hover:underline cursor-pointer flex items-center gap-1"
                 >
                   <Plus size={12} />
                   <span>
@@ -1706,7 +1706,7 @@ function FullAddProductModal({
               </div>
 
               {isAddingNewCategory && (
-                <div className="mt-2 p-3 bg-[#E7FFE4]/50 border border-[#008000]/30 rounded-xl space-y-2">
+                <div className="mt-2 p-3 bg-[#ECF9E5]/50 border border-[#409715]/30 rounded-xl space-y-2">
                   <input
                     type="text"
                     placeholder="New Category Name (e.g. Farm Ghee)"
@@ -1732,7 +1732,7 @@ function FullAddProductModal({
                     <button
                       type="button"
                       onClick={handleSaveNewCategory}
-                      className="px-3 py-1 rounded bg-[#008000] text-white font-bold text-[10px] cursor-pointer"
+                      className="px-3 py-1 rounded bg-[#409715] text-white font-bold text-[10px] cursor-pointer"
                     >
                       Save Category
                     </button>
@@ -1753,7 +1753,7 @@ function FullAddProductModal({
               onChange={(e) =>
                 setFormData({ ...formData, description: e.target.value })
               }
-              className="w-full px-3 py-2 border border-[#E8E5DD] bg-[#FAF9F5] rounded-xl text-stone-800 focus:outline-none focus:border-[#008000]"
+              className="w-full px-3 py-2 border border-[#E8E5DD] bg-[#FAF9F5] rounded-xl text-stone-800 focus:outline-none focus:border-[#409715]"
             />
           </div>
 
@@ -1790,7 +1790,7 @@ function FullAddProductModal({
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition cursor-pointer ${
                   mediaTab === "photo"
-                    ? "bg-white text-[#008000] shadow-xs font-black"
+                    ? "bg-white text-[#409715] shadow-xs font-black"
                     : "text-stone-600 hover:text-stone-900"
                 }`}
               >
@@ -1806,7 +1806,7 @@ function FullAddProductModal({
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition cursor-pointer ${
                   mediaTab === "video"
-                    ? "bg-white text-[#008000] shadow-xs font-black"
+                    ? "bg-white text-[#409715] shadow-xs font-black"
                     : "text-stone-600 hover:text-stone-900"
                 }`}
               >
@@ -1819,8 +1819,8 @@ function FullAddProductModal({
               <div className="space-y-2">
                 {!selectedFile && !formData.image ? (
                   <div className="space-y-2">
-                    <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E8E5DD] bg-white p-4 cursor-pointer hover:border-[#008000] transition">
-                      <ImageIcon size={24} className="text-[#008000] mb-1" />
+                    <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E8E5DD] bg-white p-4 cursor-pointer hover:border-[#409715] transition">
+                      <ImageIcon size={24} className="text-[#409715] mb-1" />
                       <span className="text-xs font-bold text-stone-700">
                         Upload Photo (.jpg, .png, .webp)
                       </span>
@@ -1873,8 +1873,8 @@ function FullAddProductModal({
               <div className="space-y-2">
                 {!selectedFile && !formData.video_url ? (
                   <div className="space-y-2">
-                    <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E8E5DD] bg-white p-4 cursor-pointer hover:border-[#008000] transition">
-                      <VideoIcon size={24} className="text-[#008000] mb-1" />
+                    <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E8E5DD] bg-white p-4 cursor-pointer hover:border-[#409715] transition">
+                      <VideoIcon size={24} className="text-[#409715] mb-1" />
                       <span className="text-xs font-bold text-stone-700">
                         Upload Video (.mp4, .mov, .webm)
                       </span>
@@ -1912,7 +1912,7 @@ function FullAddProductModal({
                     <div className="flex items-center gap-2 truncate">
                       <VideoIcon
                         size={18}
-                        className="text-[#008000] shrink-0"
+                        className="text-[#409715] shrink-0"
                       />
                       <span className="text-xs font-bold text-stone-800 truncate">
                         {selectedFile?.name || formData.video_url}
@@ -1939,7 +1939,7 @@ function FullAddProductModal({
               onChange={(e) =>
                 setFormData({ ...formData, is_cod_allowed: e.target.checked })
               }
-              className="w-4 h-4 accent-[#008000] cursor-pointer"
+              className="w-4 h-4 accent-[#409715] cursor-pointer"
             />
             <span>Allow Cash on Delivery (COD) for this item</span>
           </label>
@@ -1953,7 +1953,7 @@ function FullAddProductModal({
               <button
                 type="button"
                 onClick={handleAddVariant}
-                className="px-3 py-1 bg-[#E7FFE4] hover:bg-[#008000] text-[#003403] hover:text-white font-bold rounded-lg border border-[#008000]/30 flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-3 py-1 bg-[#ECF9E5] hover:bg-[#409715] text-[#1D4708] hover:text-white font-bold rounded-lg border border-[#409715]/30 flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Plus size={13} />
                 <span>+ Add Size Unit</span>
@@ -1967,7 +1967,7 @@ function FullAddProductModal({
                   className="p-3.5 rounded-2xl bg-[#FAF9F5] border border-[#E8E5DD] space-y-2.5 relative"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase text-[#008000]">
+                    <span className="text-[10px] font-black uppercase text-[#409715]">
                       Size #{idx + 1}
                     </span>
                     {variants.length > 1 && (
@@ -2172,7 +2172,7 @@ function FullAddProductModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2 bg-[#008000] hover:bg-[#003403] text-white font-black rounded-xl cursor-pointer shadow-xs transition-colors disabled:opacity-50"
+                className="px-6 py-2 bg-[#409715] hover:bg-[#1D4708] text-white font-black rounded-xl cursor-pointer shadow-xs transition-colors disabled:opacity-50"
               >
                 {isSubmitting
                   ? "Saving..."

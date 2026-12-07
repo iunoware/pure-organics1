@@ -287,7 +287,7 @@ export default function OrdersHistory() {
     return (
       <div className="max-w-md mx-auto px-4 py-20 text-center font-sans select-none min-h-[70vh] flex flex-col justify-center">
         <div className="bg-white rounded-3xl border border-stone-200 p-8 shadow-xs space-y-5">
-          <div className="w-16 h-16 rounded-3xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-16 h-16 rounded-3xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mx-auto shadow-inner">
             <Package className="w-8 h-8" />
           </div>
           <div>
@@ -301,7 +301,7 @@ export default function OrdersHistory() {
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
-            className="w-full py-3.5 px-6 bg-[#008000] hover:bg-[#003403] text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer"
+            className="w-full py-3.5 px-6 bg-[#409715] hover:bg-[#1D4708] text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer"
           >
             Sign In / Register
           </button>
@@ -320,7 +320,7 @@ export default function OrdersHistory() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]">
             <Package className="w-3.5 h-3.5" /> Customer Portal
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mt-1">
@@ -341,7 +341,7 @@ export default function OrdersHistory() {
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === "orders"
-                ? "bg-[#008000] text-white shadow-xs"
+                ? "bg-[#409715] text-white shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
             }`}
           >
@@ -364,7 +364,7 @@ export default function OrdersHistory() {
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === "returns"
-                ? "bg-[#008000] text-white shadow-xs"
+                ? "bg-[#409715] text-white shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
             }`}
           >
@@ -373,7 +373,7 @@ export default function OrdersHistory() {
             {customerReturns.length > 0 && (
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
-                  activeTab === "returns" ? "bg-white/20 text-white" : "bg-[#E7FFE4] text-[#008000]"
+                  activeTab === "returns" ? "bg-white/20 text-white" : "bg-[#ECF9E5] text-[#409715]"
                 }`}
               >
                 {customerReturns.length}
@@ -388,14 +388,14 @@ export default function OrdersHistory() {
         <div className="space-y-4">
           {customerOrders.length === 0 ? (
             <div className="bg-white p-12 text-center rounded-3xl border border-stone-200 shadow-xs space-y-3">
-              <ShoppingBag className="w-12 h-12 mx-auto opacity-30 text-[#008000]" />
+              <ShoppingBag className="w-12 h-12 mx-auto opacity-30 text-[#409715]" />
               <h3 className="text-base font-bold text-stone-800">No Orders Placed Yet</h3>
               <p className="text-xs text-stone-500 max-w-sm mx-auto">
                 You haven't placed any orders with this phone number yet. Explore our farm-fresh harvests and order today!
               </p>
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold shadow-xs transition-all mt-2"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold shadow-xs transition-all mt-2"
               >
                 <span>Browse Shop Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -424,7 +424,7 @@ export default function OrdersHistory() {
                   {/* Order Top Bar */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-3">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-base font-black text-[#008000]">
+                      <span className="font-mono text-base font-black text-[#409715]">
                         #{trackingId}
                       </span>
                       <span className="text-xs text-stone-400 flex items-center gap-1">
@@ -437,7 +437,7 @@ export default function OrdersHistory() {
                       <span
                         className={`text-[11px] font-bold px-3 py-1 rounded-full uppercase font-mono ${
                           status === "Delivered"
-                            ? "bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]"
+                            ? "bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]"
                             : status === "Shipped" || status === "Dispatched"
                             ? "bg-blue-50 text-blue-700 border border-blue-200"
                             : "bg-amber-50 text-amber-700 border border-amber-200"
@@ -486,7 +486,7 @@ export default function OrdersHistory() {
                         Delivery Address
                       </p>
                       <p className="text-stone-800 leading-relaxed">
-                        <span className="font-bold text-[#008000] block">
+                        <span className="font-bold text-[#409715] block">
                           {order.district || "Tamil Nadu"}
                         </span>
                         {order.customer_address}
@@ -512,13 +512,13 @@ export default function OrdersHistory() {
                               setActiveTab("returns");
                               setSearchParams({ tab: "returns" });
                             }}
-                            className="text-[#008000] underline font-bold hover:text-[#003403] cursor-pointer"
+                            className="text-[#409715] underline font-bold hover:text-[#1D4708] cursor-pointer"
                           >
                             View Details
                           </button>
                         </div>
                       ) : eligibility.eligible ? (
-                        <span className="text-[#008000] font-bold flex items-center gap-1">
+                        <span className="text-[#409715] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Eligible for Return or Replacement ({eligibility.daysRemaining} days remaining in 14-day policy)
                         </span>
@@ -541,7 +541,7 @@ export default function OrdersHistory() {
                         <button
                           type="button"
                           onClick={() => handleOpenReturnModal(order)}
-                          className="px-4 py-2 rounded-2xl bg-[#008000] hover:bg-[#003403] text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer hover:scale-102"
+                          className="px-4 py-2 rounded-2xl bg-[#409715] hover:bg-[#1D4708] text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer hover:scale-102"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>{eligibility.label || "Return / Replace"}</span>
@@ -560,9 +560,9 @@ export default function OrdersHistory() {
       {activeTab === "returns" && (
         <div className="space-y-6">
           {/* Policy Guarantee Banner */}
-          <div className="bg-gradient-to-r from-[#008000]/10 via-[#E7FFE4] to-[#008000]/10 border border-[#008000]/30 rounded-3xl p-6 space-y-3">
+          <div className="bg-gradient-to-r from-[#409715]/10 via-[#ECF9E5] to-[#409715]/10 border border-[#409715]/30 rounded-3xl p-6 space-y-3">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-[#008000] shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-[#409715] shrink-0" />
               <h3 className="font-extrabold text-sm sm:text-base text-stone-900">
                 14-Day Free Returns & 100% Purity Guarantee
               </h3>
@@ -589,13 +589,13 @@ export default function OrdersHistory() {
           {/* Active Return Claims */}
           <div className="space-y-3">
             <h2 className="text-base font-extrabold text-stone-900 flex items-center gap-2">
-              <RotateCcw className="w-4 h-4 text-[#008000]" />
+              <RotateCcw className="w-4 h-4 text-[#409715]" />
               <span>Your Return & Refund Claims ({customerReturns.length})</span>
             </h2>
 
             {customerReturns.length === 0 ? (
               <div className="bg-white p-8 text-center rounded-3xl border border-stone-200 shadow-xs">
-                <RotateCcw className="w-10 h-10 mx-auto mb-2 opacity-30 text-[#008000]" />
+                <RotateCcw className="w-10 h-10 mx-auto mb-2 opacity-30 text-[#409715]" />
                 <p className="text-xs font-bold text-stone-700">No return or refund claims currently active.</p>
                 <p className="text-[11px] text-stone-400 mt-1">
                   Delivered orders within the 14-day window can be returned using the section below.
@@ -621,7 +621,7 @@ export default function OrdersHistory() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-3">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-sm font-black text-[#008000]">
+                        <span className="font-mono text-sm font-black text-[#409715]">
                           #RET-{retId}
                         </span>
                         <span className="text-stone-400 text-[11px] flex items-center gap-1">
@@ -638,7 +638,7 @@ export default function OrdersHistory() {
                       <span
                         className={`text-[11px] font-bold px-3 py-1 rounded-full uppercase font-mono ${
                           retStatus.toLowerCase().includes("refund") || retStatus.toLowerCase().includes("completed")
-                            ? "bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]"
+                            ? "bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]"
                             : retStatus.toLowerCase().includes("approved") || retStatus.toLowerCase().includes("pickup")
                             ? "bg-blue-50 text-blue-700 border border-blue-200"
                             : "bg-amber-50 text-amber-700 border border-amber-200"
@@ -654,7 +654,7 @@ export default function OrdersHistory() {
                           Resolution & Reason
                         </p>
                         <p className="font-bold text-stone-900">
-                          {ret.return_type || ret.type || "Refund"} — <span className="text-[#008000]">{ret.reason}</span>
+                          {ret.return_type || ret.type || "Refund"} — <span className="text-[#409715]">{ret.reason}</span>
                         </p>
                         {ret.description && (
                           <p className="text-stone-500 text-[11px] mt-1 italic">
@@ -706,7 +706,7 @@ export default function OrdersHistory() {
           {/* Active Orders Eligible for Return */}
           <div className="space-y-3 pt-4 border-t border-stone-200">
             <h2 className="text-base font-extrabold text-stone-900 flex items-center gap-2">
-              <Package className="w-4 h-4 text-[#008000]" />
+              <Package className="w-4 h-4 text-[#409715]" />
               <span>Orders Eligible for Return / Replace (Within 14 Days)</span>
             </h2>
 
@@ -735,11 +735,11 @@ export default function OrdersHistory() {
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2.5">
-                          <span className="font-mono font-bold text-[#008000] text-sm">
+                          <span className="font-mono font-bold text-[#409715] text-sm">
                             #{trackingId}
                           </span>
                           <span className="text-stone-400 text-[11px]">{date}</span>
-                          <span className="text-[10px] font-mono bg-[#E7FFE4] text-[#008000] px-2 py-0.5 rounded-full font-bold">
+                          <span className="text-[10px] font-mono bg-[#ECF9E5] text-[#409715] px-2 py-0.5 rounded-full font-bold">
                             {el.daysRemaining} days left to return
                           </span>
                           <span className="text-[10px] font-mono bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full font-bold">
@@ -756,7 +756,7 @@ export default function OrdersHistory() {
                       <button
                         type="button"
                         onClick={() => handleOpenReturnModal(order)}
-                        className="px-5 py-2.5 bg-[#008000] hover:bg-[#003403] text-white font-bold text-xs rounded-2xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer self-start sm:self-auto shrink-0"
+                        className="px-5 py-2.5 bg-[#409715] hover:bg-[#1D4708] text-white font-bold text-xs rounded-2xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer self-start sm:self-auto shrink-0"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>Start Return / Replace</span>
@@ -783,7 +783,7 @@ export default function OrdersHistory() {
             {/* Modal Header */}
             <div className="flex items-center justify-between p-5 border-b border-stone-100 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold">
                   <RotateCcw className="w-5 h-5" />
                 </div>
                 <div>
@@ -845,7 +845,7 @@ export default function OrdersHistory() {
                                   [item.id]: { ...prev[item.id], selected: e.target.checked },
                                 }))
                               }
-                              className="accent-[#008000] w-4 h-4 rounded"
+                              className="accent-[#409715] w-4 h-4 rounded"
                             />
                             <div>
                               <p className="font-bold text-stone-900">{item.product_name || item.name}</p>
@@ -891,7 +891,7 @@ export default function OrdersHistory() {
                       onClick={() => setReturnType("Refund")}
                       className={`p-3 rounded-2xl border text-center font-bold cursor-pointer transition-all ${
                         returnType === "Refund"
-                          ? "border-[#008000] bg-[#E7FFE4] text-[#008000] ring-1 ring-[#008000]"
+                          ? "border-[#409715] bg-[#ECF9E5] text-[#409715] ring-1 ring-[#409715]"
                           : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
@@ -903,7 +903,7 @@ export default function OrdersHistory() {
                       onClick={() => setReturnType("Replacement")}
                       className={`p-3 rounded-2xl border text-center font-bold cursor-pointer transition-all ${
                         returnType === "Replacement"
-                          ? "border-[#008000] bg-[#E7FFE4] text-[#008000] ring-1 ring-[#008000]"
+                          ? "border-[#409715] bg-[#ECF9E5] text-[#409715] ring-1 ring-[#409715]"
                           : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
@@ -921,7 +921,7 @@ export default function OrdersHistory() {
                   <select
                     value={returnReason}
                     onChange={(e) => setReturnReason(e.target.value)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-bold text-stone-800 focus:outline-none focus:border-[#008000]"
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-bold text-stone-800 focus:outline-none focus:border-[#409715]"
                   >
                     {REASONS.map((r) => (
                       <option key={r} value={r}>{r}</option>
@@ -939,7 +939,7 @@ export default function OrdersHistory() {
                     value={returnDescription}
                     onChange={(e) => setReturnDescription(e.target.value)}
                     placeholder="Describe the defect, packaging damage, or wrong product received..."
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-medium text-stone-800 focus:outline-none focus:border-[#008000]"
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
                   />
                 </div>
 
@@ -949,14 +949,14 @@ export default function OrdersHistory() {
                     <label className="font-bold text-stone-700 uppercase text-[10px] tracking-wider">
                       Photo / Video Proof (Optional)
                     </label>
-                    <span className="text-[10px] text-[#008000] font-bold">
+                    <span className="text-[10px] text-[#409715] font-bold">
                       {proofImages.length} uploaded
                     </span>
                   </div>
 
                   <label
                     htmlFor="return-proof-file-input"
-                    className="block p-4 border-2 border-dashed border-stone-200 hover:border-[#008000] rounded-2xl bg-stone-50/50 text-center transition-all cursor-pointer select-none"
+                    className="block p-4 border-2 border-dashed border-stone-200 hover:border-[#409715] rounded-2xl bg-stone-50/50 text-center transition-all cursor-pointer select-none"
                   >
                     <Upload className="w-6 h-6 mx-auto mb-1 text-stone-400" />
                     <p className="text-[11px] font-bold text-stone-700">Click to upload photos of damage</p>
@@ -1041,7 +1041,7 @@ export default function OrdersHistory() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-6 py-2.5 bg-[#008000] hover:bg-[#003403] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 bg-[#409715] hover:bg-[#1D4708] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
                   >
                     {submitting ? "Submitting Request..." : "Submit Return Claim"}
                   </button>

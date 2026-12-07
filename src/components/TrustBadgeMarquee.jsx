@@ -51,7 +51,7 @@ export default function TrustBadgeMarquee() {
                   key={`pillar-${badge.id || idx}-${idx}`}
                   className="flex items-center gap-2.5 sm:gap-3 px-4 sm:px-6 py-1.5 shrink-0 hover:bg-stone-50/80 rounded-xl transition-colors cursor-pointer"
                 >
-                  <div className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-[#008000] flex items-center justify-center border border-emerald-100 overflow-hidden shadow-2xs">
+                  <div className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-[#409715] flex items-center justify-center border border-emerald-100 overflow-hidden shadow-2xs">
                     {badge.image ? (
                       isBadgeVideo ? (
                         <video
@@ -70,7 +70,7 @@ export default function TrustBadgeMarquee() {
                         />
                       )
                     ) : (
-                      <FallbackIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#008000]" />
+                      <FallbackIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#409715]" />
                     )}
                   </div>
                   <div className="min-w-0">
@@ -128,7 +128,7 @@ export default function TrustBadgeMarquee() {
                     )
                   ) : (
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 shadow-2xs text-stone-800 text-xs font-bold font-mono">
-                      <ShieldCheck className="w-4 h-4 text-[#008000]" />
+                      <ShieldCheck className="w-4 h-4 text-[#409715]" />
                       <span>{item.name || "Verified Batch"}</span>
                     </div>
                   )}
@@ -144,9 +144,9 @@ export default function TrustBadgeMarquee() {
               onClick={() => {
                 if (marqueeConfig.showPurityModal !== false) setIsCertificateOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono text-[#008000] hover:text-[#005000] bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/80 px-3 py-1 rounded-full transition-all cursor-pointer shadow-2xs group"
+              className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono text-[#409715] hover:text-[#005000] bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/80 px-3 py-1 rounded-full transition-all cursor-pointer shadow-2xs group"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#008000] group-hover:scale-110 transition-transform" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#409715] group-hover:scale-110 transition-transform" />
               <span className="font-bold">
                 {marqueeConfig.buttonText || "Verified Lab Reports & Quality Certifications"}
               </span>

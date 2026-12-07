@@ -88,7 +88,7 @@ export default function AdminLogin() {
                 }}
               />
             ) : (
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#008000] to-emerald-950 flex items-center justify-center text-white shadow-md">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#409715] to-emerald-950 flex items-center justify-center text-white shadow-md">
                 <ShieldCheck className="w-7 h-7 text-emerald-300" />
               </div>
             )}
@@ -131,7 +131,7 @@ export default function AdminLogin() {
                   setErrorMsg("");
                 }}
                 placeholder="Enter username"
-                className="w-full pl-11 pr-4 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#008000)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
+                className="w-full pl-11 pr-4 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#409715)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
               />
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function AdminLogin() {
                   setErrorMsg("");
                 }}
                 placeholder="••••••••"
-                className="w-full pl-11 pr-11 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#008000)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
+                className="w-full pl-11 pr-11 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#409715)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
               />
               <button
                 type="button"
@@ -172,7 +172,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 mt-2 bg-[var(--color-primary-dark,#003403)] hover:bg-[var(--color-primary,#008000)] text-white font-bold text-xs uppercase tracking-wider rounded-2xl shadow-md transition-all active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-4 mt-2 bg-[var(--color-primary-dark,#1D4708)] hover:bg-[var(--color-primary,#409715)] text-white font-bold text-xs uppercase tracking-wider rounded-2xl shadow-md transition-all active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? (
               <>

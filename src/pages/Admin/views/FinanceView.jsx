@@ -174,7 +174,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
           {/* LEVEL 1: MASTER GLOBAL PAYMENT TOGGLES */}
           <div className="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs space-y-4">
             <div>
-              <span className="text-xs font-extrabold text-[#008000] uppercase tracking-wider">
+              <span className="text-xs font-extrabold text-[#409715] uppercase tracking-wider">
                 Level 1: Global Master Controls
               </span>
               <h3 className="text-lg font-black text-stone-900 mt-0.5">
@@ -198,7 +198,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-white shadow-md ${
-                        isCodEnabled ? "bg-[#008000] shadow-[#008000]/30" : "bg-stone-400"
+                        isCodEnabled ? "bg-[#409715] shadow-[#409715]/30" : "bg-stone-400"
                       }`}
                     >
                       <IndianRupee className="w-6 h-6" />
@@ -220,7 +220,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                       if (showToast) showToast(`Global COD ${!isCodEnabled ? "Enabled" : "Disabled"}`);
                     }}
                     className={`relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                      isCodEnabled ? "bg-[#008000]" : "bg-stone-300"
+                      isCodEnabled ? "bg-[#409715]" : "bg-stone-300"
                     }`}
                   >
                     <span
@@ -310,7 +310,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
           <div className="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-extrabold text-[#008000] uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-[#409715] uppercase tracking-wider">
                   Level 2: Per-Product Payment Toggles
                 </span>
                 <h3 className="text-lg font-black text-stone-900 mt-0.5">
@@ -329,7 +329,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                   placeholder="Filter products..."
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+                  className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
                 />
               </div>
             </div>
@@ -441,12 +441,12 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
             <div className="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-xs flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold text-stone-500 uppercase tracking-wider">Net Operating Profit</p>
-                <p className={`text-2xl font-black mt-1 ${financialSummary.netProfit >= 0 ? "text-[#008000]" : "text-rose-600"}`}>
+                <p className={`text-2xl font-black mt-1 ${financialSummary.netProfit >= 0 ? "text-[#409715]" : "text-rose-600"}`}>
                   ₹{financialSummary.netProfit.toLocaleString("en-IN")}
                 </p>
                 <p className="text-[11px] text-stone-400 mt-0.5">After all deductions</p>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold">
                 <Banknote className="w-6 h-6" />
               </div>
             </div>
@@ -510,7 +510,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                 <PermissionGuard permission="finance.create_expense">
                   <button
                     onClick={() => setModalOpen(true)}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold shadow-md shadow-[#008000]/25 cursor-pointer transition-all"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold shadow-md shadow-[#409715]/25 cursor-pointer transition-all"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>+ Add Entry</span>
@@ -521,7 +521,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
 
             {filteredLedger.length === 0 ? (
               <div className="p-12 text-center text-stone-400">
-                <Banknote className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#008000]" />
+                <Banknote className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#409715]" />
                 <p className="text-base font-bold text-stone-700">No Ledger Entries</p>
                 <p className="text-xs text-stone-500 mt-1">Click "+ Add Income / Expense Entry" to record transactions.</p>
               </div>
@@ -653,7 +653,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                   placeholder="e.g. 5000"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+                  className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
                 />
               </div>
 
@@ -665,7 +665,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+                  className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
                 >
                   {(entryType === "Income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES).map((cat) => (
                     <option key={cat} value={cat}>
@@ -685,7 +685,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                   placeholder="e.g. 100 kg groundnuts batch from Tenkasi farm"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+                  className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
                 />
               </div>
 
@@ -726,7 +726,7 @@ export default function FinanceView({ subTab = "payment_gateways", showToast }) 
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-xl shadow-md shadow-[#008000]/25 cursor-pointer"
+                  className="px-5 py-2 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-xl shadow-md shadow-[#409715]/25 cursor-pointer"
                 >
                   Save Entry
                 </button>

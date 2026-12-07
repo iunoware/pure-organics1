@@ -35,7 +35,7 @@ export class ErrorBoundary extends React.Component {
               this.setState({ hasError: false, error: null });
               window.location.reload();
             }}
-            className="px-5 py-2.5 bg-[#008000] text-white text-sm font-bold rounded-xl hover:bg-[#006000] transition-colors cursor-pointer"
+            className="px-5 py-2.5 bg-[#409715] text-white text-sm font-bold rounded-xl hover:bg-[#006000] transition-colors cursor-pointer"
           >
             Reload Section
           </button>

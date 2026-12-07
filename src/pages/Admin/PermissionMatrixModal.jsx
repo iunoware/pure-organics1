@@ -293,7 +293,7 @@ export default function PermissionMatrixModal({
         {/* ── 1. MODAL HEADER ────────────────────────────────────────── */}
         <div className="px-6 py-5 border-b border-stone-200/80 bg-stone-50/70 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center border border-[#008000]/20 shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center border border-[#409715]/20 shadow-xs">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -316,7 +316,7 @@ export default function PermissionMatrixModal({
             <button
               type="button"
               onClick={() => setIsCreateRoleOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold shadow-sm shadow-[#008000]/25 cursor-pointer transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold shadow-sm shadow-[#409715]/25 cursor-pointer transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>+ Create New Role</span>
@@ -344,7 +344,7 @@ export default function PermissionMatrixModal({
                   id="role-select"
                   value={selectedRoleId}
                   onChange={(e) => setSelectedRoleId(e.target.value)}
-                  className="appearance-none bg-stone-100 hover:bg-stone-200/70 text-stone-900 text-xs font-bold py-2 pl-3.5 pr-8 rounded-xl border border-stone-300 focus:outline-hidden focus:ring-2 focus:ring-[#008000] cursor-pointer transition-all"
+                  className="appearance-none bg-stone-100 hover:bg-stone-200/70 text-stone-900 text-xs font-bold py-2 pl-3.5 pr-8 rounded-xl border border-stone-300 focus:outline-hidden focus:ring-2 focus:ring-[#409715] cursor-pointer transition-all"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -363,7 +363,7 @@ export default function PermissionMatrixModal({
                 onClick={handleSelectAll}
                 className="px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <CheckSquare className="w-3.5 h-3.5 text-[#008000]" />
+                <CheckSquare className="w-3.5 h-3.5 text-[#409715]" />
                 <span>Select All</span>
               </button>
               <button
@@ -413,7 +413,7 @@ export default function PermissionMatrixModal({
               </span>
               <div className="w-16 h-2 rounded-full bg-stone-200 overflow-hidden ml-1">
                 <div
-                  className="h-full bg-[#008000] rounded-full transition-all duration-300"
+                  className="h-full bg-[#409715] rounded-full transition-all duration-300"
                   style={{ width: `${(totalEnabled / totalMaster) * 100}%` }}
                 />
               </div>
@@ -443,7 +443,7 @@ export default function PermissionMatrixModal({
                   onClick={() => setActiveModuleFilter(m.name)}
                   className={`px-3 py-1 rounded-lg font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[#008000] text-white font-bold shadow-xs"
+                      ? "bg-[#409715] text-white font-bold shadow-xs"
                       : "bg-stone-100 hover:bg-stone-200/70 text-stone-600"
                   }`}
                 >
@@ -489,7 +489,7 @@ export default function PermissionMatrixModal({
                   <button
                     type="button"
                     onClick={() => handleToggleModule(mod.permissions)}
-                    className="px-3 py-1 rounded-xl text-xs font-bold text-[#008000] hover:bg-[#E7FFE4] border border-[#008000]/25 transition-colors cursor-pointer"
+                    className="px-3 py-1 rounded-xl text-xs font-bold text-[#409715] hover:bg-[#ECF9E5] border border-[#409715]/25 transition-colors cursor-pointer"
                   >
                     {isAllModActive ? "Deselect Module" : "Select All Module"}
                   </button>
@@ -506,7 +506,7 @@ export default function PermissionMatrixModal({
                         key={perm.permission_key}
                         className={`group relative flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
                           isChecked
-                            ? "bg-[#E7FFE4]/30 border-[#008000]/30 shadow-xs"
+                            ? "bg-[#ECF9E5]/30 border-[#409715]/30 shadow-xs"
                             : "bg-white hover:bg-stone-50 border-stone-200/80"
                         }`}
                       >
@@ -515,7 +515,7 @@ export default function PermissionMatrixModal({
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => handleToggleKey(perm.permission_key)}
-                            className="w-4 h-4 rounded text-[#008000] focus:ring-[#008000] border-stone-300 accent-[#008000] cursor-pointer"
+                            className="w-4 h-4 rounded text-[#409715] focus:ring-[#409715] border-stone-300 accent-[#409715] cursor-pointer"
                           />
                         </div>
 
@@ -585,7 +585,7 @@ export default function PermissionMatrixModal({
               type="button"
               disabled={isSaving}
               onClick={handleSave}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#008000] hover:bg-[#076D08] disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#409715] hover:bg-[#337A10] disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-[#409715]/25 transition-all cursor-pointer"
             >
               {isSaving ? (
                 <>
@@ -608,7 +608,7 @@ export default function PermissionMatrixModal({
             <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-stone-200 p-6 space-y-5 animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-3 border-b border-stone-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold">
+                  <div className="w-9 h-9 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold">
                     <Plus className="w-5 h-5" />
                   </div>
                   <div>
@@ -636,7 +636,7 @@ export default function PermissionMatrixModal({
                     placeholder="e.g. Senior Accountant, QC Specialist"
                     value={newRoleName}
                     onChange={(e) => handleNameChange(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#008000] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#409715] focus:outline-hidden"
                   />
                 </div>
 
@@ -662,7 +662,7 @@ export default function PermissionMatrixModal({
                       placeholder="e.g. Finance Team"
                       value={newRoleBadge}
                       onChange={(e) => setNewRoleBadge(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#008000] focus:outline-hidden"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#409715] focus:outline-hidden"
                     />
                   </div>
                 </div>
@@ -696,7 +696,7 @@ export default function PermissionMatrixModal({
                     placeholder="Describe staff responsibilities and authorized features..."
                     value={newRoleDesc}
                     onChange={(e) => setNewRoleDesc(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#008000] focus:outline-hidden resize-none"
+                    className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#409715] focus:outline-hidden resize-none"
                   />
                 </div>
 
@@ -721,7 +721,7 @@ export default function PermissionMatrixModal({
                   <button
                     type="submit"
                     disabled={isCreatingRole}
-                    className="flex items-center gap-2 px-5 py-2 bg-[#008000] hover:bg-[#076D08] disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-md shadow-[#008000]/25 cursor-pointer transition-all"
+                    className="flex items-center gap-2 px-5 py-2 bg-[#409715] hover:bg-[#337A10] disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-md shadow-[#409715]/25 cursor-pointer transition-all"
                   >
                     {isCreatingRole ? "Creating..." : "Save & Create Role"}
                   </button>

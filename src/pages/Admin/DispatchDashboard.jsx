@@ -5,7 +5,6 @@ import {
   LogOut,
   Check,
   MessageCircle,
-  ExternalLink,
   X,
   Menu,
   CheckCircle2,
@@ -210,46 +209,23 @@ export default function DispatchDashboard({ onLogout, currentUser }) {
 
       {/* WORKSPACE */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#EFE9DD]">
-        <header className="sticky top-0 z-30 bg-[#EFE9DD]/95 backdrop-blur-md border-b border-stone-300/80 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-200 cursor-pointer"
-            >
-              <Menu size={18} />
-            </button>
-            <h1
-              style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-              className="text-xl sm:text-2xl font-bold text-stone-900 capitalize"
-            >
-              {activeTab === "delivery_partner"
-                ? "Delivery Partner Logistics"
-                : "Consignments Ledger"}
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1A1613] text-stone-200 text-xs font-mono border border-stone-700 shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[#D97706] animate-pulse" />
-              <span className="text-[11px] text-stone-400">Mode:</span>
-              <span className="font-bold text-amber-300 uppercase">
-                {globalDeliveryMode === "auto"
-                  ? "Shiprocket Engine"
-                  : "Manual Courier"}
-              </span>
-            </div>
-
-            <a
-              href="#/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#D97706] text-stone-950 text-xs font-bold hover:bg-amber-600 transition-colors shadow-xs"
-            >
-              <span>Live Storefront</span>
-              <ExternalLink size={12} />
-            </a>
-          </div>
-        </header>
+        <div className="lg:hidden sticky top-0 z-30 bg-[#EFE9DD]/95 backdrop-blur-md border-b border-stone-300/80 px-4 py-3 flex items-center gap-3">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="p-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-200 cursor-pointer"
+            aria-label="Toggle navigation menu"
+          >
+            <Menu size={18} />
+          </button>
+          <h1
+            style={{ fontFamily: "'Newsreader', Georgia, serif" }}
+            className="text-lg font-bold text-stone-900 capitalize truncate"
+          >
+            {activeTab === "delivery_partner"
+              ? "Delivery Partner Logistics"
+              : "Consignments Ledger"}
+          </h1>
+        </div>
 
         <div className="p-6 max-w-7xl mx-auto w-full space-y-6">
           {activeTab === "all_orders" && (

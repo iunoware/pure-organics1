@@ -73,23 +73,23 @@ Would you like personal guidance from our oil masters or help placing an order? 
       <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-6 rounded-3xl shadow-lg shadow-emerald-900/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center font-bold text-white border border-white/20">
-            <Sparkles className="w-7 h-7 text-[#CAFFC4]" />
+            <Sparkles className="w-7 h-7 text-[#D8F2CA]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-xl font-black tracking-tight">Nila AI Customer Inquiries Hub</h3>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#CAFFC4] text-[#003403]">
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#D8F2CA] text-[#1D4708]">
                 AI 2.0 Live
               </span>
             </div>
-            <p className="text-xs text-[#E7FFE4] mt-1 max-w-xl">
+            <p className="text-xs text-[#ECF9E5] mt-1 max-w-xl">
               Real-time audit log of conversational queries asked by shoppers to Nila AI assistant across Tamil & English. Monitor customer questions, oil recommendations, and health advisory dialogues.
             </p>
           </div>
         </div>
 
         <div className="bg-white/10 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/20 text-center">
-          <span className="text-[10px] uppercase font-bold text-[#CAFFC4] block">Total Queries Handled</span>
+          <span className="text-[10px] uppercase font-bold text-[#D8F2CA] block">Total Queries Handled</span>
           <span className="text-2xl font-black text-white">{nilaAiLogs.length}</span>
         </div>
       </div>
@@ -105,7 +105,7 @@ Would you like personal guidance from our oil masters or help placing an order? 
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#008000] text-white shadow-sm"
+                  ? "bg-[#409715] text-white shadow-sm"
                   : "bg-stone-50 text-stone-600 hover:bg-stone-100 border border-stone-200"
               }`}
             >
@@ -121,7 +121,7 @@ Would you like personal guidance from our oil masters or help placing an order? 
             placeholder="Search inquiries or customer..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#008000]/20 focus:border-[#008000]"
+            className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#409715]/20 focus:border-[#409715]"
           />
         </div>
       </div>
@@ -132,7 +132,7 @@ Would you like personal guidance from our oil masters or help placing an order? 
       <div className="space-y-4">
         {filteredLogs.length === 0 ? (
           <div className="bg-white rounded-3xl border border-stone-200/80 p-12 text-center text-stone-400">
-            <Sparkles className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#008000]" />
+            <Sparkles className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#409715]" />
             <p className="text-base font-bold text-stone-700">No Nila AI Inquiries Found</p>
             <p className="text-xs text-stone-500 mt-1">Try another category filter or search query.</p>
           </div>
@@ -140,7 +140,7 @@ Would you like personal guidance from our oil masters or help placing an order? 
           filteredLogs.map((log) => (
             <div
               key={log.id}
-              className="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-xs hover:border-[#008000]/40 transition-all space-y-3"
+              className="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-xs hover:border-[#409715]/40 transition-all space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -183,7 +183,7 @@ Would you like personal guidance from our oil masters or help placing an order? 
 
               {/* AI Answer */}
               <div className="flex items-start gap-3 bg-emerald-50/50 p-3.5 rounded-2xl border border-emerald-200/70">
-                <div className="w-7 h-7 rounded-lg bg-[#008000] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-lg bg-[#409715] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>

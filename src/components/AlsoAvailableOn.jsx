@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading";
 const DEFAULT_BRAND_RENDERERS = {
   blinkit: () => (
     <span className="font-extrabold text-2xl tracking-tight text-stone-800 flex items-center">
-      blink<span className="text-[#008000]">it</span>
+      blink<span className="text-[#409715]">it</span>
     </span>
   ),
   zepto: () => (
@@ -16,14 +16,14 @@ const DEFAULT_BRAND_RENDERERS = {
   ),
   instamart: () => (
     <span className="font-bold text-xl tracking-tight text-stone-800 flex items-center gap-1">
-      <span className="w-2.5 h-2.5 rounded-full bg-[#008000] inline-block" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#409715] inline-block" />
       instamart
     </span>
   ),
   amazon: () => (
     <span className="font-black text-2xl tracking-tight text-stone-800 lowercase flex items-baseline">
       amazon
-      <span className="text-[#008000] text-xs font-bold ml-0.5">now</span>
+      <span className="text-[#409715] text-xs font-bold ml-0.5">now</span>
     </span>
   ),
   bigbasket: () => (
@@ -36,7 +36,7 @@ const DEFAULT_BRAND_RENDERERS = {
   ),
   "dmart ready": () => (
     <span className="font-extrabold text-xl tracking-wide text-stone-800 uppercase flex items-center">
-      D<span className="text-[#008000]">★</span>Mart{" "}
+      D<span className="text-[#409715]">★</span>Mart{" "}
       <span className="text-[10px] font-semibold text-stone-500 ml-1">
         READY
       </span>
@@ -44,7 +44,7 @@ const DEFAULT_BRAND_RENDERERS = {
   ),
   dmart: () => (
     <span className="font-extrabold text-xl tracking-wide text-stone-800 uppercase flex items-center">
-      D<span className="text-[#008000]">★</span>Mart{" "}
+      D<span className="text-[#409715]">★</span>Mart{" "}
       <span className="text-[10px] font-semibold text-stone-500 ml-1">
         READY
       </span>
@@ -101,7 +101,7 @@ export default function AlsoAvailableOn() {
                     className="h-8 sm:h-10 max-w-[130px] object-contain filter drop-shadow-2xs"
                   />
                   {p.note && (
-                    <span className="text-[10px] font-mono font-bold text-[#008000] hidden sm:inline-block">
+                    <span className="text-[10px] font-mono font-bold text-[#409715] hidden sm:inline-block">
                       {p.note}
                     </span>
                   )}
@@ -117,7 +117,7 @@ export default function AlsoAvailableOn() {
                   {p.name}
                 </span>
                 {p.note && (
-                  <span className="text-[10px] font-mono text-[#008000] font-bold">
+                  <span className="text-[10px] font-mono text-[#409715] font-bold">
                     • {p.note}
                   </span>
                 )}
@@ -151,7 +151,7 @@ export default function AlsoAvailableOn() {
         className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium text-stone-950 tracking-tight leading-[1.15]"
       >
         {parts.join(" ")}{" "}
-        <span className="text-[#008000] italic font-normal">{last}</span>
+        <span className="text-[#409715] italic font-normal">{last}</span>
       </h2>
     );
   };

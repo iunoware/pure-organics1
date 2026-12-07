@@ -171,7 +171,7 @@ export default function TrackOrder() {
     return (
       <div className="max-w-md mx-auto px-4 py-20 text-center font-sans select-none min-h-[70vh] flex flex-col justify-center">
         <div className="bg-white rounded-3xl border border-stone-200 p-8 shadow-xs space-y-5">
-          <div className="w-16 h-16 rounded-3xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-16 h-16 rounded-3xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center mx-auto shadow-inner">
             <Truck className="w-8 h-8" />
           </div>
           <div>
@@ -185,7 +185,7 @@ export default function TrackOrder() {
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
-            className="w-full py-3.5 px-6 bg-[#008000] hover:bg-[#003403] text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer"
+            className="w-full py-3.5 px-6 bg-[#409715] hover:bg-[#1D4708] text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer"
           >
             Sign In / Register
           </button>
@@ -203,7 +203,7 @@ export default function TrackOrder() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 font-sans select-none text-left bg-white text-stone-900 min-h-screen">
       {/* Header */}
       <div className="text-center space-y-2 max-w-xl mx-auto">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]">
           <Truck className="w-3.5 h-3.5" /> Order Status
         </span>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
@@ -213,7 +213,7 @@ export default function TrackOrder() {
           {subtitle}
         </p>
         {dispatchNotice && (
-          <p className="text-[11px] text-[#008000] font-mono font-medium pt-1">
+          <p className="text-[11px] text-[#409715] font-mono font-medium pt-1">
             ⚡ {dispatchNotice}
           </p>
         )}
@@ -240,8 +240,8 @@ export default function TrackOrder() {
                   }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isSelected
-                      ? "bg-[#008000] text-white shadow-xs"
-                      : "bg-stone-50 text-stone-700 border border-stone-200 hover:border-[#008000]"
+                      ? "bg-[#409715] text-white shadow-xs"
+                      : "bg-stone-50 text-stone-700 border border-stone-200 hover:border-[#409715]"
                   }`}
                 >
                   #{trk} • {ord.status || "Placed"}
@@ -266,12 +266,12 @@ export default function TrackOrder() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Enter Tracking ID (e.g., PO-123456)"
-              className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#008000] font-mono transition-all"
+              className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-2xl text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#409715] font-mono transition-all"
             />
           </div>
           <button
             type="submit"
-            className="px-6 py-3 bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-xs transition-all cursor-pointer shrink-0"
+            className="px-6 py-3 bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-xs transition-all cursor-pointer shrink-0"
           >
             Track Order
           </button>
@@ -298,7 +298,7 @@ export default function TrackOrder() {
                   {searchedOrder.trackingId || searchedOrder.tracking_id}
                 </span>
               </div>
-              <span className="self-start sm:self-auto px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]">
+              <span className="self-start sm:self-auto px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]">
                 Status: {searchedOrder.status || "Placed"}
               </span>
             </div>
@@ -308,7 +308,7 @@ export default function TrackOrder() {
             {/* Checkpoint / Dispatch Note */}
             {(searchedOrder.dispatchNote || searchedOrder.dispatch_note) && (
               <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-[#008000] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#409715] shrink-0" />
                 <div className="text-xs text-stone-700">
                   <span className="font-bold text-stone-900">
                     Dispatch Note:{" "}
@@ -347,7 +347,7 @@ export default function TrackOrder() {
                 </div>
               ) : (
                 <div className="py-4 text-xs text-stone-500 flex items-center gap-2">
-                  <Package className="w-4 h-4 text-[#008000]" />
+                  <Package className="w-4 h-4 text-[#409715]" />
                   <span>Items confirmed and recorded in packing manifest.</span>
                 </div>
               )}
@@ -390,7 +390,7 @@ export default function TrackOrder() {
                       "Registered Address"}
                   </span>
                 </p>
-                <p className="text-[#008000] font-bold pt-1">
+                <p className="text-[#409715] font-bold pt-1">
                   Payment:{" "}
                   {searchedOrder.paymentMethod ||
                     searchedOrder.payment_method ||
@@ -416,7 +416,7 @@ export default function TrackOrder() {
             return (
               <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold shrink-0">
                     <RotateCcw className="w-5 h-5" />
                   </div>
                   <div>
@@ -443,7 +443,7 @@ export default function TrackOrder() {
                       setReturnSuccessMsg("");
                       setProofImages([]);
                     }}
-                    className="px-5 py-2.5 bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold rounded-2xl shadow-xs transition-all flex items-center gap-2 cursor-pointer shrink-0"
+                    className="px-5 py-2.5 bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold rounded-2xl shadow-xs transition-all flex items-center gap-2 cursor-pointer shrink-0"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Request Return / Replace</span>
@@ -467,7 +467,7 @@ export default function TrackOrder() {
             {/* Modal Header */}
             <div className="flex items-center justify-between p-5 border-b border-stone-100 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold">
                   <RotateCcw className="w-5 h-5" />
                 </div>
                 <div>
@@ -580,7 +580,7 @@ export default function TrackOrder() {
                       onClick={() => setReturnType("Refund")}
                       className={`p-3 rounded-2xl border text-center font-bold cursor-pointer transition-all ${
                         returnType === "Refund"
-                          ? "border-[#008000] bg-[#E7FFE4] text-[#008000] ring-1 ring-[#008000]"
+                          ? "border-[#409715] bg-[#ECF9E5] text-[#409715] ring-1 ring-[#409715]"
                           : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
@@ -592,7 +592,7 @@ export default function TrackOrder() {
                       onClick={() => setReturnType("Replacement")}
                       className={`p-3 rounded-2xl border text-center font-bold cursor-pointer transition-all ${
                         returnType === "Replacement"
-                          ? "border-[#008000] bg-[#E7FFE4] text-[#008000] ring-1 ring-[#008000]"
+                          ? "border-[#409715] bg-[#ECF9E5] text-[#409715] ring-1 ring-[#409715]"
                           : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
@@ -610,7 +610,7 @@ export default function TrackOrder() {
                   <select
                     value={returnReason}
                     onChange={(e) => setReturnReason(e.target.value)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-bold text-stone-800 focus:outline-none focus:border-[#008000]"
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-bold text-stone-800 focus:outline-none focus:border-[#409715]"
                   >
                     {RETURN_REASONS.map((r) => (
                       <option key={r} value={r}>{r}</option>
@@ -628,7 +628,7 @@ export default function TrackOrder() {
                     value={returnDescription}
                     onChange={(e) => setReturnDescription(e.target.value)}
                     placeholder="Describe the issue with the delivered item..."
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-medium text-stone-800 focus:outline-none focus:border-[#008000]"
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
                   />
                 </div>
 
@@ -638,14 +638,14 @@ export default function TrackOrder() {
                     <label className="font-bold text-stone-700 uppercase text-[10px] tracking-wider">
                       Photo / Video Proof (Optional)
                     </label>
-                    <span className="text-[10px] text-[#008000] font-bold">
+                    <span className="text-[10px] text-[#409715] font-bold">
                       {proofImages.length} uploaded
                     </span>
                   </div>
 
                   <label
                     htmlFor="track-proof-file-input"
-                    className="block p-4 border-2 border-dashed border-stone-200 hover:border-[#008000] rounded-2xl bg-stone-50/50 text-center transition-all cursor-pointer select-none"
+                    className="block p-4 border-2 border-dashed border-stone-200 hover:border-[#409715] rounded-2xl bg-stone-50/50 text-center transition-all cursor-pointer select-none"
                   >
                     <Upload className="w-6 h-6 mx-auto mb-1 text-stone-400" />
                     <p className="text-[11px] font-bold text-stone-700">Click or Drag damage proof photos</p>
@@ -738,7 +738,7 @@ export default function TrackOrder() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-6 py-2.5 bg-[#008000] hover:bg-[#003403] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 bg-[#409715] hover:bg-[#1D4708] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
                   >
                     {submitting ? "Submitting..." : "Submit Return Claim"}
                   </button>
@@ -754,7 +754,7 @@ export default function TrackOrder() {
       <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/80 text-center max-w-md mx-auto space-y-1">
         <p className="text-xs text-stone-500 font-medium">Need immediate assistance with your dispatch?</p>
         <p className="text-xs font-bold text-stone-800">
-          Direct Mill Helpline: <span className="text-[#008000] font-mono">{helpline}</span>
+          Direct Mill Helpline: <span className="text-[#409715] font-mono">{helpline}</span>
         </p>
       </div>
 
@@ -762,7 +762,7 @@ export default function TrackOrder() {
       <div className="text-center pt-2">
         <Link
           to="/shop"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-800 hover:text-[#008000] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-800 hover:text-[#409715] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Catalog
         </Link>

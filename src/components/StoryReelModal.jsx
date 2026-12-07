@@ -176,7 +176,7 @@ export default function StoryReelModal({ isOpen, onClose, reel, onAddToCart }) {
           {/* Progress Bar */}
           <div className="w-full h-1 bg-white/25 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-emerald-400 to-[#CAFFC4] transition-all duration-100 ease-linear rounded-full"
+              className="h-full bg-gradient-to-r from-emerald-400 to-[#D8F2CA] transition-all duration-100 ease-linear rounded-full"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -235,7 +235,7 @@ export default function StoryReelModal({ isOpen, onClose, reel, onAddToCart }) {
         <div className="relative z-20 p-4 sm:p-5 text-left text-white space-y-3">
           {/* Tag and Regional Authenticity Label */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] font-mono font-bold bg-[#008000] text-[#CAFFC4] px-2.5 py-0.5 rounded-full border border-emerald-400/40 uppercase tracking-wider">
+            <span className="text-[10px] font-mono font-bold bg-[#409715] text-[#D8F2CA] px-2.5 py-0.5 rounded-full border border-emerald-400/40 uppercase tracking-wider">
               {reel.tag || "Mara Chekku Heritage"}
             </span>
             {reel.tamilTitle && (
@@ -270,7 +270,7 @@ export default function StoryReelModal({ isOpen, onClose, reel, onAddToCart }) {
           <button
             type="button"
             onClick={handleAction}
-            className="w-full py-3 px-4 rounded-full bg-[#008000] hover:bg-[#006000] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 transition-all cursor-pointer active:scale-95 border border-emerald-400/30"
+            className="w-full py-3 px-4 rounded-full bg-[#409715] hover:bg-[#006000] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 transition-all cursor-pointer active:scale-95 border border-emerald-400/30"
           >
             {added ? (
               <>

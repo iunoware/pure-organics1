@@ -190,7 +190,7 @@ export default function FestiveAndHero() {
             <div className="w-full min-h-[320px] sm:min-h-[440px] md:min-h-[500px] bg-gradient-to-br from-emerald-950 via-[#0a2315] to-[#081c0f] flex items-center justify-center p-6 sm:p-12 text-center text-white relative">
               <div className="max-w-3xl mx-auto space-y-4">
                 {festiveConfig.discountBadge && (
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#E7FFE4] text-[#008000] text-xs font-black uppercase tracking-wider shadow-sm">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#ECF9E5] text-[#409715] text-xs font-black uppercase tracking-wider shadow-sm">
                     {festiveConfig.discountBadge}
                   </span>
                 )}
@@ -205,7 +205,7 @@ export default function FestiveAndHero() {
                 <div className="pt-2">
                   <Link
                     to={festiveConfig.ctaLink || "/shop"}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#008000] hover:bg-[#076D08] text-white text-xs sm:text-sm font-bold transition-all shadow-lg hover:scale-105 active:scale-95"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#409715] hover:bg-[#337A10] text-white text-xs sm:text-sm font-bold transition-all shadow-lg hover:scale-105 active:scale-95"
                   >
                     <span>{festiveConfig.ctaText || "Shop Collection"}</span>
                     <ArrowRight className="w-4 h-4" />

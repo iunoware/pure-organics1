@@ -263,7 +263,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
         {/* Card 1: Total Orders */}
         <div className="bg-white rounded-2xl p-5 border border-stone-200/90 shadow-2xs hover:shadow-md transition-shadow">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#E7FFE4] text-[#008000] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[#ECF9E5] text-[#409715] flex items-center justify-center shrink-0">
               <ShoppingBag className="w-6 h-6 stroke-[2.3]" />
             </div>
             <div>
@@ -274,7 +274,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
             </div>
           </div>
           <div className="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px]">
-            <span className="inline-flex items-center gap-0.5 font-bold text-[#008000]">
+            <span className="inline-flex items-center gap-0.5 font-bold text-[#409715]">
               <ArrowUpRight className="w-3.5 h-3.5" /> {growthStats.orders >= 0 ? `+${growthStats.orders}%` : `${growthStats.orders}%`}
             </span>
             <span className="text-stone-400 font-medium">vs last month</span>
@@ -295,7 +295,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
             </div>
           </div>
           <div className="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px]">
-            <span className="inline-flex items-center gap-0.5 font-bold text-[#008000]">
+            <span className="inline-flex items-center gap-0.5 font-bold text-[#409715]">
               <ArrowUpRight className="w-3.5 h-3.5" /> {growthStats.revenue >= 0 ? `+${growthStats.revenue}%` : `${growthStats.revenue}%`}
             </span>
             <span className="text-stone-400 font-medium">vs last month</span>
@@ -316,7 +316,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
             </div>
           </div>
           <div className="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px]">
-            <span className="inline-flex items-center gap-0.5 font-bold text-[#008000]">
+            <span className="inline-flex items-center gap-0.5 font-bold text-[#409715]">
               <ArrowUpRight className="w-3.5 h-3.5" /> {growthStats.customers >= 0 ? `+${growthStats.customers}%` : `${growthStats.customers}%`}
             </span>
             <span className="text-stone-400 font-medium">vs last month</span>
@@ -337,7 +337,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
             </div>
           </div>
           <div className="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px]">
-            <span className="inline-flex items-center gap-0.5 font-bold text-[#008000]">
+            <span className="inline-flex items-center gap-0.5 font-bold text-[#409715]">
               <ArrowUpRight className="w-3.5 h-3.5" /> {totalProductsCount > 0 ? "Live" : "0%"}
             </span>
             <span className="text-stone-400 font-medium">in store catalog</span>
@@ -364,7 +364,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                 <select
                   value={salesTimeframe}
                   onChange={(e) => setSalesTimeframe(e.target.value)}
-                  className="px-3.5 py-1.5 text-xs font-bold bg-stone-50 border border-stone-200 rounded-xl text-stone-700 cursor-pointer focus:outline-hidden focus:border-[#008000]"
+                  className="px-3.5 py-1.5 text-xs font-bold bg-stone-50 border border-stone-200 rounded-xl text-stone-700 cursor-pointer focus:outline-hidden focus:border-[#409715]"
                 >
                   <option value="7_days">Last 7 Days</option>
                   <option value="30_days">Last 30 Days</option>
@@ -377,8 +377,8 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
               <svg className="w-full h-full overflow-visible" viewBox="0 0 380 220" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="salesGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#008000" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#008000" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#409715" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#409715" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -398,7 +398,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
 
                 {/* Area and Curve */}
                 <path d={areaPath} fill="url(#salesGrad)" />
-                <path d={linePath} fill="none" stroke="#008000" strokeWidth="2.5" strokeLinecap="round" />
+                <path d={linePath} fill="none" stroke="#409715" strokeWidth="2.5" strokeLinecap="round" />
 
                 {/* Interactive Points */}
                 {chartPoints.map((pt, idx) => (
@@ -407,7 +407,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                       cx={pt.x}
                       cy={pt.y}
                       r="4.5"
-                      fill="#008000"
+                      fill="#409715"
                       stroke="#FFFFFF"
                       strokeWidth="2"
                       className="cursor-pointer hover:scale-125 transition-transform"
@@ -428,7 +428,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                   style={{ left: `${(hoveredPoint.x / 380) * 100}%`, top: `${(hoveredPoint.y / 220) * 100}%` }}
                 >
                   <p className="text-[10px] text-stone-400 font-medium">{hoveredPoint.label}</p>
-                  <p className="text-[#99FF90]">₹{hoveredPoint.rev.toLocaleString("en-IN")}</p>
+                  <p className="text-[#B5E69A]">₹{hoveredPoint.rev.toLocaleString("en-IN")}</p>
                 </div>
               )}
             </div>
@@ -441,7 +441,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
               <button
                 type="button"
                 onClick={() => onNavigate?.("orders", "all_orders")}
-                className="text-xs font-bold text-[#008000] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#409715] hover:underline cursor-pointer"
               >
                 View All
               </button>
@@ -490,7 +490,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                               isDelivered
-                                ? "bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]"
+                                ? "bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]"
                                 : isPending
                                 ? "bg-amber-100 text-amber-800 border border-amber-200"
                                 : isShipped
@@ -510,7 +510,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                           <button
                             type="button"
                             onClick={() => onNavigate?.("orders", "all_orders")}
-                            className="text-[#008000] font-bold hover:underline cursor-pointer"
+                            className="text-[#409715] font-bold hover:underline cursor-pointer"
                           >
                             View
                           </button>
@@ -541,12 +541,12 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                     key={i}
                     type="button"
                     onClick={act.action}
-                    className="p-4 rounded-2xl border border-stone-200/90 hover:border-[#008000] hover:bg-[#E7FFE4]/20 transition-all flex flex-col items-center justify-center gap-2.5 text-center group cursor-pointer"
+                    className="p-4 rounded-2xl border border-stone-200/90 hover:border-[#409715] hover:bg-[#ECF9E5]/20 transition-all flex flex-col items-center justify-center gap-2.5 text-center group cursor-pointer"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-stone-100 group-hover:bg-[#E7FFE4] text-stone-700 group-hover:text-[#008000] flex items-center justify-center transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-stone-100 group-hover:bg-[#ECF9E5] text-stone-700 group-hover:text-[#409715] flex items-center justify-center transition-colors">
                       <Icon className="w-5 h-5 stroke-[2.2]" />
                     </div>
-                    <span className="text-xs font-bold text-stone-800 group-hover:text-[#008000]">
+                    <span className="text-xs font-bold text-stone-800 group-hover:text-[#409715]">
                       {act.title}
                     </span>
                   </button>
@@ -576,7 +576,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                   cy="50"
                   r="38"
                   fill="none"
-                  stroke="#008000"
+                  stroke="#409715"
                   strokeWidth="12"
                   strokeDasharray={`${(statusStats.delivered.pct * 238) / 100} 238`}
                   strokeDashoffset="0"
@@ -634,7 +634,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
             <div className="mt-5 space-y-2 pt-4 border-t border-stone-100 text-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#008000]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#409715]" />
                   <span className="font-semibold text-stone-700">Delivered</span>
                 </div>
                 <div className="space-x-3 text-stone-500 font-medium">
@@ -685,7 +685,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
               <button
                 type="button"
                 onClick={() => onNavigate?.("orders", "all_orders")}
-                className="text-xs font-bold text-[#008000] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#409715] hover:underline cursor-pointer"
               >
                 View All
               </button>
@@ -725,7 +725,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                           </p>
                           <span
                             className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md inline-block ${
-                              isDelivered ? "bg-[#E7FFE4] text-[#008000]" : isPending ? "bg-amber-100 text-amber-800" : "bg-blue-50 text-blue-700"
+                              isDelivered ? "bg-[#ECF9E5] text-[#409715]" : isPending ? "bg-amber-100 text-amber-800" : "bg-blue-50 text-blue-700"
                             }`}
                           >
                             {ord.status || "Pending"}
@@ -755,7 +755,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
               <button
                 type="button"
                 onClick={() => onNavigate?.("stocks", "fast_selling")}
-                className="text-xs font-bold text-[#008000] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#409715] hover:underline cursor-pointer"
               >
                 View All
               </button>
@@ -796,7 +796,7 @@ export default function DashboardOverviewView({ onNavigate, onOpenAddProduct }) 
                       {/* Green Progress Bar */}
                       <div className="w-full h-1.5 rounded-full bg-stone-100 overflow-hidden">
                         <div
-                          className="h-full bg-[#008000] rounded-full transition-all duration-500"
+                          className="h-full bg-[#409715] rounded-full transition-all duration-500"
                           style={{ width: `${pct}%` }}
                         />
                       </div>

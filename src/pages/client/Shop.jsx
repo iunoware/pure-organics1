@@ -404,14 +404,14 @@ export default function Shop() {
 
         {/* Primary Page Header in Home Theme */}
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E7FFE4] border border-[#008000]/35 text-[#008000] shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#008000]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ECF9E5] border border-[#409715]/35 text-[#409715] shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#409715]" />
             <span className="text-[11px] font-mono font-bold tracking-widest uppercase">
               Festive harvest direct from chekku
             </span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#003403] tracking-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#1D4708] tracking-tight">
             {heroHeading}
           </h1>
 
@@ -424,13 +424,13 @@ export default function Shop() {
         <div className="bg-white p-4 sm:p-5 rounded-3xl border border-stone-200/90 shadow-xs space-y-4">
           <div className="flex flex-col md:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
-              <Search className="w-4 h-4 text-[#008000] absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#409715] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="search by product name, variant or sku..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-11 pr-10 py-2.5 text-sm rounded-2xl bg-[var(--color-canvas)]/70 border border-stone-200 text-stone-900 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/20 font-body placeholder-stone-400"
+                className="w-full pl-11 pr-10 py-2.5 text-sm rounded-2xl bg-[var(--color-canvas)]/70 border border-stone-200 text-stone-900 focus:outline-none focus:border-[#409715] focus:ring-2 focus:ring-[#409715]/20 font-body placeholder-stone-400"
               />
               {searchTerm && (
                 <button
@@ -444,11 +444,11 @@ export default function Shop() {
             </div>
 
             <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
-              <ArrowUpDown className="w-4 h-4 text-[#008000]" />
+              <ArrowUpDown className="w-4 h-4 text-[#409715]" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full md:w-auto px-4 py-2.5 text-sm rounded-2xl bg-[var(--color-canvas)]/70 border border-stone-200 text-stone-800 focus:outline-none focus:border-[#008000] focus:ring-2 focus:ring-[#008000]/20 cursor-pointer font-body"
+                className="w-full md:w-auto px-4 py-2.5 text-sm rounded-2xl bg-[var(--color-canvas)]/70 border border-stone-200 text-stone-800 focus:outline-none focus:border-[#409715] focus:ring-2 focus:ring-[#409715]/20 cursor-pointer font-body"
               >
                 <option value="bestseller">sort: fresh and in stock</option>
                 <option value="price-low">price: low to high</option>
@@ -471,8 +471,8 @@ export default function Shop() {
                   onClick={() => handleCategoryChange(tab.query)}
                   className={`px-4 py-1.5 rounded-full text-xs sm:text-sm transition-all duration-200 cursor-pointer border font-body font-bold whitespace-nowrap ${
                     isSelected
-                      ? "bg-[#008000] text-white border-[#008000] shadow-sm shadow-[#008000]/20"
-                      : "bg-[var(--color-canvas)]/60 text-stone-700 border-stone-200/80 hover:border-[#008000] hover:bg-[#E7FFE4] hover:text-[#008000]"
+                      ? "bg-[#409715] text-white border-[#409715] shadow-sm shadow-[#409715]/20"
+                      : "bg-[var(--color-canvas)]/60 text-stone-700 border-stone-200/80 hover:border-[#409715] hover:bg-[#ECF9E5] hover:text-[#409715]"
                   }`}
                 >
                   {tab.name}
@@ -481,7 +481,7 @@ export default function Shop() {
                       className={`ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                         isSelected
                           ? "bg-white/25 text-white"
-                          : "bg-[#E7FFE4] text-[#008000] border border-[#008000]/30"
+                          : "bg-[#ECF9E5] text-[#409715] border border-[#409715]/30"
                       }`}
                     >
                       8
@@ -497,7 +497,7 @@ export default function Shop() {
         <div className="flex items-center justify-between border-b border-stone-200 pb-3 text-left">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#003403]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1D4708]">
                 {selectedCategory === "All" ? "All Harvests" : selectedCategory}
                 {selectedSubItem && (
                   <span className="text-base sm:text-lg font-sans font-medium text-stone-500 ml-2">
@@ -505,7 +505,7 @@ export default function Shop() {
                   </span>
                 )}
               </h2>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E7FFE4] text-[#008000] border border-[#008000]/30 shadow-2xs">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#ECF9E5] text-[#409715] border border-[#409715]/30 shadow-2xs">
                 active inventory
               </span>
             </div>
@@ -521,7 +521,7 @@ export default function Shop() {
                 handleCategoryChange("All");
                 setSearchTerm("");
               }}
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#008000] hover:text-[#076D08] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-sm font-bold text-[#409715] hover:text-[#337A10] hover:underline cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> reset filters
             </button>
@@ -549,7 +549,7 @@ export default function Shop() {
           </div>
         ) : (
           <div className="bg-white border border-emerald-200 rounded-3xl p-12 text-center space-y-4 shadow-sm">
-            <SlidersHorizontal className="w-10 h-10 text-[#008000]/40 mx-auto" />
+            <SlidersHorizontal className="w-10 h-10 text-[#409715]/40 mx-auto" />
             <h3 className="font-serif text-2xl font-bold text-[#083015]">
               No products found
             </h3>
@@ -562,7 +562,7 @@ export default function Shop() {
                 handleCategoryChange("All");
                 setSearchTerm("");
               }}
-              className="px-6 py-2.5 rounded-full bg-[#008000] hover:bg-[#076D08] text-white text-sm transition-all cursor-pointer shadow-md shadow-emerald-700/20 font-bold"
+              className="px-6 py-2.5 rounded-full bg-[#409715] hover:bg-[#337A10] text-white text-sm transition-all cursor-pointer shadow-md shadow-emerald-700/20 font-bold"
             >
               Reset Filters and View All
             </button>

@@ -78,10 +78,10 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="relative bg-[#002702] text-stone-200 pt-16 pb-10 mt-16 font-sans select-none border-t border-[#033b06]">
+      <footer className="relative bg-gradient-to-b from-[#409715] to-[#2F720F] text-white pt-16 pb-10 mt-16 font-sans select-none border-t border-[#337A10]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ── TOP BANNER: BIG SERIF HEADLINE & SCRIPT SUBTITLE ── */}
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-white/20 pb-8 mb-12 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-white/25 pb-8 mb-12 gap-4">
             <div
               style={{
                 fontFamily: "'Newsreader', Georgia, serif",
@@ -94,7 +94,7 @@ export default function Footer() {
             <p
               style={{
                 fontFamily: "'Newsreader', Georgia, serif",
-                color: "#4ADE80",
+                color: "#ECF9E5",
               }}
               className="italic text-xl sm:text-2xl md:text-3xl tracking-wide font-medium"
             >
@@ -123,7 +123,7 @@ export default function Footer() {
 
               {/* Tagline */}
               <p
-                style={{ color: "#E2E8F0" }}
+                style={{ color: "#FFFFFF" }}
                 className="text-sm leading-relaxed max-w-sm pt-1"
               >
                 {config.tagline}
@@ -141,8 +141,8 @@ export default function Footer() {
                     key={badge}
                     style={{
                       color: "#FFFFFF",
-                      borderColor: "rgba(255, 255, 255, 0.35)",
-                      backgroundColor: "rgba(255, 255, 255, 0.08)",
+                      borderColor: "rgba(255, 255, 255, 0.45)",
+                      backgroundColor: "rgba(255, 255, 255, 0.14)",
                     }}
                     className="px-3.5 py-1 rounded-full border text-xs font-semibold shadow-xs"
                   >
@@ -155,7 +155,7 @@ export default function Footer() {
             {/* COLUMN 2: SHOP (Actual Catalog Categories from our store) (Cols: 3) */}
             <div className="lg:col-span-3 space-y-3.5 text-left">
               <div
-                style={{ color: "#4ADE80" }}
+                style={{ color: "#ECF9E5" }}
                 className="text-xs font-extrabold uppercase tracking-widest mb-4"
               >
                 SHOP
@@ -164,8 +164,8 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/shop"
-                    style={{ color: "#E2E8F0" }}
-                    className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                    style={{ color: "#FFFFFF" }}
+                    className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                   >
                     Shop All Harvests
                   </Link>
@@ -173,8 +173,8 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/shop?category=Wood-Pressed%20Oils"
-                    style={{ color: "#E2E8F0" }}
-                    className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                    style={{ color: "#FFFFFF" }}
+                    className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                   >
                     Wood-Pressed Oils
                   </Link>
@@ -182,8 +182,8 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/shop?category=Wood-Pressed%20Oils"
-                    style={{ color: "#E2E8F0" }}
-                    className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                    style={{ color: "#FFFFFF" }}
+                    className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                   >
                     Bilona Cow Ghee
                   </Link>
@@ -191,8 +191,8 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/shop?category=Heirloom%20Rice%20%26%20Millets"
-                    style={{ color: "#E2E8F0" }}
-                    className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                    style={{ color: "#FFFFFF" }}
+                    className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                   >
                     Heritage Rice &amp; Millets
                   </Link>
@@ -200,8 +200,8 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/shop?category=Natural%20Sweetners"
-                    style={{ color: "#E2E8F0" }}
-                    className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                    style={{ color: "#FFFFFF" }}
+                    className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                   >
                     Natural Sweeteners (Karupatti)
                   </Link>
@@ -209,8 +209,8 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/shop?category=Forest%20Raw%20Honey"
-                    style={{ color: "#E2E8F0" }}
-                    className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                    style={{ color: "#FFFFFF" }}
+                    className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                   >
                     Forest Raw Honey
                   </Link>
@@ -218,8 +218,8 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/shop?category=Value%20Added"
-                    style={{ color: "#E2E8F0" }}
-                    className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                    style={{ color: "#FFFFFF" }}
+                    className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                   >
                     Value Added Combos
                   </Link>
@@ -232,7 +232,7 @@ export default function Footer() {
               {/* COMPANY SECTION */}
               <div className="space-y-3">
                 <div
-                  style={{ color: "#4ADE80" }}
+                  style={{ color: "#ECF9E5" }}
                   className="text-xs font-extrabold uppercase tracking-widest mb-3"
                 >
                   COMPANY
@@ -241,8 +241,8 @@ export default function Footer() {
                   <li>
                     <a
                       href="#mill-heritage"
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                     >
                       Our Mill Heritage
                     </a>
@@ -250,8 +250,8 @@ export default function Footer() {
                   <li>
                     <Link
                       to="/track"
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                     >
                       Track Order
                     </Link>
@@ -259,8 +259,8 @@ export default function Footer() {
                   <li>
                     <Link
                       to="/orders"
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors block"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors block"
                     >
                       My Orders
                     </Link>
@@ -269,11 +269,11 @@ export default function Footer() {
                     <button
                       type="button"
                       onClick={handleOpenNila}
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors text-left flex items-center gap-1.5 cursor-pointer"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors text-left flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Ask Nila Assistant</span>
-                      <Sparkles className="w-3.5 h-3.5 text-[#4ADE80]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#ECF9E5]" />
                     </button>
                   </li>
                 </ul>
@@ -282,7 +282,7 @@ export default function Footer() {
               {/* POLICIES SECTION */}
               <div className="space-y-3 pt-1">
                 <div
-                  style={{ color: "#4ADE80" }}
+                  style={{ color: "#ECF9E5" }}
                   className="text-xs font-extrabold uppercase tracking-widest mb-3"
                 >
                   POLICIES
@@ -292,8 +292,8 @@ export default function Footer() {
                     <button
                       type="button"
                       onClick={() => setActivePolicy("privacy")}
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors text-left cursor-pointer"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors text-left cursor-pointer"
                     >
                       Privacy Policy
                     </button>
@@ -302,8 +302,8 @@ export default function Footer() {
                     <button
                       type="button"
                       onClick={() => setActivePolicy("terms")}
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors text-left cursor-pointer"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors text-left cursor-pointer"
                     >
                       Terms of Service
                     </button>
@@ -312,8 +312,8 @@ export default function Footer() {
                     <button
                       type="button"
                       onClick={() => setActivePolicy("shipping")}
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors text-left cursor-pointer"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors text-left cursor-pointer"
                     >
                       Shipping Policy
                     </button>
@@ -321,8 +321,8 @@ export default function Footer() {
                   <li>
                     <Link
                       to="/returns"
-                      style={{ color: "#E2E8F0" }}
-                      className="hover:!text-[#4ADE80] hover:underline transition-colors block text-left"
+                      style={{ color: "#FFFFFF" }}
+                      className="hover:!text-[#ECF9E5] hover:underline transition-colors block text-left"
                     >
                       Refund Policy
                     </Link>
@@ -334,7 +334,7 @@ export default function Footer() {
             {/* COLUMN 4: CONTACT US (Cols: 3) */}
             <div className="lg:col-span-3 space-y-4 text-left">
               <div
-                style={{ color: "#4ADE80" }}
+                style={{ color: "#ECF9E5" }}
                 className="text-xs font-extrabold uppercase tracking-widest mb-4"
               >
                 CONTACT US
@@ -342,11 +342,11 @@ export default function Footer() {
               <div className="space-y-3.5 text-sm font-medium">
                 {/* Phone */}
                 <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#ECF9E5] shrink-0" />
                   <a
                     href={`tel:${config.phone.replace(/\s+/g, "")}`}
                     style={{ color: "#FFFFFF" }}
-                    className="hover:!text-[#4ADE80] transition-colors font-mono font-semibold"
+                    className="hover:!text-[#ECF9E5] transition-colors font-mono font-semibold"
                   >
                     {config.phone}
                   </a>
@@ -354,11 +354,11 @@ export default function Footer() {
 
                 {/* Email */}
                 <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#ECF9E5] shrink-0" />
                   <a
                     href={`mailto:${config.email}`}
                     style={{ color: "#FFFFFF" }}
-                    className="hover:!text-[#4ADE80] transition-colors font-medium"
+                    className="hover:!text-[#ECF9E5] transition-colors font-medium"
                   >
                     {config.email}
                   </a>
@@ -366,9 +366,9 @@ export default function Footer() {
 
                 {/* Address */}
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#4ADE80] shrink-0 mt-1" />
+                  <MapPin className="w-4 h-4 text-[#ECF9E5] shrink-0 mt-1" />
                   <span
-                    style={{ color: "#E2E8F0" }}
+                    style={{ color: "#FFFFFF" }}
                     className="leading-relaxed text-xs sm:text-sm font-normal"
                   >
                     {config.address}
@@ -377,9 +377,9 @@ export default function Footer() {
 
                 {/* Operating Hours */}
                 <div className="flex items-center gap-3">
-                  <Clock className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                  <Clock className="w-4 h-4 text-[#ECF9E5] shrink-0" />
                   <span
-                    style={{ color: "#CBD5E1" }}
+                    style={{ color: "#ECF9E5" }}
                     className="text-xs sm:text-sm font-normal"
                   >
                     Mon – Sat: 9:00 AM – 7:00 PM
@@ -390,8 +390,8 @@ export default function Footer() {
           </div>
 
           {/* ── BOTTOM COPYRIGHT BAR ── */}
-          <div className="border-t border-white/15 pt-6 flex items-center justify-center text-xs text-center">
-            <p style={{ color: "#CBD5E1" }} className="font-normal">
+          <div className="border-t border-white/25 pt-6 flex items-center justify-center text-xs text-center">
+            <p style={{ color: "#ECF9E5" }} className="font-normal">
               {config.copyright}
             </p>
           </div>
@@ -423,8 +423,8 @@ export default function Footer() {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200 text-stone-900 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-5 h-5 text-[#008000]" />
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#003403]">
+                <ShieldCheck className="w-5 h-5 text-[#409715]" />
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1D4708]">
                   {POLICY_DETAILS[activePolicy]?.title}
                 </h3>
               </div>
@@ -445,7 +445,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => setActivePolicy(null)}
-                className="px-5 py-2 rounded-full bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 Understood & Close
               </button>

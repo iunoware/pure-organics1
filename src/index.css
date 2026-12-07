@@ -6,11 +6,36 @@
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Strict Swatch 700 Green Theme (#008000) with Zero Orange */
-  --color-primary: #008000;
-  --color-primary-accent: #03B800;
-  --color-primary-dark: #003403;
-  --color-primary-light: #E7FFE4;
+  /* Valam Logo Leaf Green Theme (#409715) */
+  --color-primary: #409715;
+  --color-primary-accent: #4FB81A;
+  --color-primary-dark: #1D4708;
+  --color-primary-light: #ECF9E5;
+
+  /* Align Tailwind emerald & green utility classes to #409715 */
+  --color-emerald-50: #f2fbed;
+  --color-emerald-100: #e2f6d6;
+  --color-emerald-200: #c7edb1;
+  --color-emerald-300: #a2df81;
+  --color-emerald-400: #7acc4f;
+  --color-emerald-500: #4fb81a;
+  --color-emerald-600: #409715;
+  --color-emerald-700: #337a10;
+  --color-emerald-800: #28600d;
+  --color-emerald-900: #1d4708;
+  --color-emerald-950: #102804;
+
+  --color-green-50: #f2fbed;
+  --color-green-100: #e2f6d6;
+  --color-green-200: #c7edb1;
+  --color-green-300: #a2df81;
+  --color-green-400: #7acc4f;
+  --color-green-500: #4fb81a;
+  --color-green-600: #409715;
+  --color-green-700: #337a10;
+  --color-green-800: #28600d;
+  --color-green-900: #1d4708;
+  --color-green-950: #102804;
 
   /* Soft Natural Light Green Homepage Background */
   --color-canvas: #F0F7F0;
@@ -19,10 +44,10 @@
 }
 
 :root {
-  --color-primary: #008000;
-  --color-primary-accent: #03B800;
-  --color-primary-dark: #003403;
-  --color-primary-light: #E7FFE4;
+  --color-primary: #409715;
+  --color-primary-accent: #4FB81A;
+  --color-primary-dark: #1D4708;
+  --color-primary-light: #ECF9E5;
   --color-canvas: #F0F7F0;
   --color-card: #FFFFFF;
   --color-border: transparent;
@@ -65,41 +90,41 @@ input[type="number"] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Map legacy amber brand hex (#D97706) to brand green (#008000) while preserving UI status badges */
+/* Map legacy amber brand hex (#D97706) to Valam green (#409715) while preserving UI status badges */
 [class*="text-[#D97706]"],
 [class*="text-[#d97706]"] {
-  color: #008000 !important;
+  color: #409715 !important;
 }
 
 [class*="bg-[#D97706]"],
 [class*="bg-[#d97706]"] {
-  background-color: #008000 !important;
+  background-color: #409715 !important;
   color: #FFFFFF !important;
 }
 
 [class*="border-[#D97706]"],
 [class*="border-[#d97706]"] {
-  border-color: #008000 !important;
+  border-color: #409715 !important;
 }
 
 [class*="hover:border-[#D97706]"]:hover,
 [class*="hover:border-[#d97706]"]:hover {
-  border-color: #03B800 !important;
+  border-color: #4FB81A !important;
 }
 
 [class*="hover:bg-[#D97706]"]:hover,
 [class*="hover:bg-[#d97706]"]:hover {
-  background-color: #03B800 !important;
+  background-color: #4FB81A !important;
   color: #FFFFFF !important;
 }
 
 [class*="hover:text-[#D97706]"]:hover,
 [class*="hover:text-[#d97706]"]:hover {
-  color: #008000 !important;
+  color: #409715 !important;
 }
 
 ::selection {
-  background-color: #008000 !important;
+  background-color: #409715 !important;
   color: #FFFFFF !important;
 }
 
@@ -124,10 +149,10 @@ input[type="number"] {
   -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
   border-top: 2px solid rgba(255, 255, 255, 1) !important;
-  box-shadow: 0 12px 36px -6px rgba(0, 128, 0, 0.12),
+  box-shadow: 0 12px 36px -6px rgba(64, 151, 21, 0.12),
               0 4px 16px -2px rgba(0, 0, 0, 0.05),
               inset 0 1.5px 1px 0 rgba(255, 255, 255, 1),
-              inset 0 -1.5px 2px 0 rgba(0, 128, 0, 0.06) !important;
+              inset 0 -1.5px 2px 0 rgba(64, 151, 21, 0.06) !important;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   overflow: hidden;
 }
@@ -147,16 +172,16 @@ input[type="number"] {
 
 .glass-card:hover {
   transform: translateY(-6px) scale(1.01) !important;
-  border-color: rgba(0, 128, 0, 0.45) !important;
+  border-color: rgba(64, 151, 21, 0.45) !important;
   border-top-color: #FFFFFF !important;
-  box-shadow: 0 24px 50px -10px rgba(0, 128, 0, 0.22),
+  box-shadow: 0 24px 50px -10px rgba(64, 151, 21, 0.22),
               0 10px 25px -5px rgba(0, 0, 0, 0.08),
               inset 0 2px 2px 0 rgba(255, 255, 255, 1),
-              inset 0 -2px 3px 0 rgba(0, 128, 0, 0.12) !important;
+              inset 0 -2px 3px 0 rgba(64, 151, 21, 0.12) !important;
 }
 
 .glass-well {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(238, 252, 238, 0.45) 100%) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(236, 249, 229, 0.45) 100%) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid rgba(255, 255, 255, 0.9) !important;
@@ -167,16 +192,16 @@ input[type="number"] {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.6) 100%) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(0, 128, 0, 0.25) !important;
-  box-shadow: 0 2px 6px rgba(0, 128, 0, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(64, 151, 21, 0.25) !important;
+  box-shadow: 0 2px 6px rgba(64, 151, 21, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
 }
 
 .glass-badge {
-  background: rgba(0, 128, 0, 0.92) !important;
+  background: rgba(64, 151, 21, 0.94) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
-  box-shadow: 0 4px 12px rgba(0, 128, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 4px 12px rgba(64, 151, 21, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
 }
 
 /* ─────────────────────────────────────────────────────────────

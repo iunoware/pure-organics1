@@ -295,7 +295,7 @@ export default function Cart({ isOpen, onClose }) {
           contact: customer.phone || "",
           email: customer.email || "orders@pureorganics.com",
         },
-        theme: { color: "#008000" },
+        theme: { color: "#409715" },
         handler: async function (response) {
           try {
             const verifyRes = await fetch(
@@ -451,12 +451,12 @@ export default function Cart({ isOpen, onClose }) {
       <div className="min-h-screen bg-stone-50 text-stone-900 py-10 px-4 sm:px-6 lg:px-8 font-sans select-none text-left">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-xs text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-[#E7FFE4] border border-[#CAFFC4] text-[#008000] flex items-center justify-center mx-auto shadow-2xs">
+            <div className="w-16 h-16 rounded-full bg-[#ECF9E5] border border-[#D8F2CA] text-[#409715] flex items-center justify-center mx-auto shadow-2xs">
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#008000]">
+              <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#409715]">
                 Order Confirmed
               </span>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
@@ -491,7 +491,7 @@ export default function Cart({ isOpen, onClose }) {
             </div>
 
             {copied && (
-              <p className="text-xs font-semibold text-[#008000]">
+              <p className="text-xs font-semibold text-[#409715]">
                 ✓ Copied to clipboard!
               </p>
             )}
@@ -511,12 +511,12 @@ export default function Cart({ isOpen, onClose }) {
                   <span className="text-stone-900 font-black font-mono text-base">
                     ₹{completedOrder.total}
                   </span>
-                  <span className="text-[#008000] font-bold font-mono text-[11px] bg-[#E7FFE4] px-2 py-0.5 rounded-md border border-[#CAFFC4]">
+                  <span className="text-[#409715] font-bold font-mono text-[11px] bg-[#ECF9E5] px-2 py-0.5 rounded-md border border-[#D8F2CA]">
                     Saved ₹{completedOrder.discount}
                   </span>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]">
+              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]">
                 {completedOrder.status}
               </span>
             </div>
@@ -524,7 +524,7 @@ export default function Cart({ isOpen, onClose }) {
             <TrackingStepper currentStatus={completedOrder.status} />
 
             <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center gap-3">
-              <MapPin className="w-4 h-4 text-[#008000] shrink-0" />
+              <MapPin className="w-4 h-4 text-[#409715] shrink-0" />
               <div className="text-xs text-stone-800">
                 <span className="font-bold text-stone-900">
                   Dispatch Note:{" "}
@@ -611,7 +611,7 @@ export default function Cart({ isOpen, onClose }) {
                     {completedOrder.customer.address}
                   </span>
                 </p>
-                <p className="text-[#008000] font-bold pt-1">
+                <p className="text-[#409715] font-bold pt-1">
                   Payment: {completedOrder.paymentMethod}
                 </p>
               </div>
@@ -624,12 +624,12 @@ export default function Cart({ isOpen, onClose }) {
               onClick={() => navigate(`/track?id=${encodeURIComponent(completedOrder.trackingId || "")}`)}
               className="inline-flex items-center gap-2 px-7 py-3 bg-white border border-stone-200 hover:border-stone-400 text-stone-900 text-xs font-bold uppercase tracking-wider rounded-full shadow-xs transition-all cursor-pointer"
             >
-              <Truck className="w-4 h-4 text-[#008000]" /> Track Order
+              <Truck className="w-4 h-4 text-[#409715]" /> Track Order
             </button>
 
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-md shadow-[#409715]/25 transition-all cursor-pointer"
             >
               <Compass className="w-4 h-4" /> Continue Shopping
             </Link>
@@ -644,7 +644,7 @@ export default function Cart({ isOpen, onClose }) {
     const emptyContent = (
       <div className="min-h-screen bg-stone-50 flex items-center justify-center py-20 px-4">
         <div className="max-w-md w-full bg-white border border-stone-200 rounded-3xl p-8 text-center space-y-6 shadow-xs font-sans select-none">
-          <div className="w-20 h-20 rounded-full bg-[#E7FFE4] text-[#008000] flex items-center justify-center mx-auto shadow-xs">
+          <div className="w-20 h-20 rounded-full bg-[#ECF9E5] text-[#409715] flex items-center justify-center mx-auto shadow-xs">
             <ShoppingBag className="w-9 h-9" />
           </div>
           <div className="space-y-1.5">
@@ -658,7 +658,7 @@ export default function Cart({ isOpen, onClose }) {
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 px-7 py-3 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-3 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#409715]/25 transition-all cursor-pointer"
           >
             Browse Products <ArrowRight className="w-4 h-4" />
           </Link>
@@ -732,7 +732,7 @@ export default function Cart({ isOpen, onClose }) {
                   }}
                   className={`flex items-center justify-center sm:justify-start gap-2.5 p-2.5 rounded-xl transition-all ${
                     isActive
-                      ? "bg-white text-[#008000] shadow-xs font-bold"
+                      ? "bg-white text-[#409715] shadow-xs font-bold"
                       : isPast
                         ? "bg-transparent text-stone-700 hover:bg-white/60 cursor-pointer font-semibold"
                         : "bg-transparent text-stone-400 font-medium cursor-not-allowed"
@@ -741,9 +741,9 @@ export default function Cart({ isOpen, onClose }) {
                   <div
                     className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 transition-colors ${
                       isActive
-                        ? "bg-[#008000] text-white"
+                        ? "bg-[#409715] text-white"
                         : isPast
-                          ? "bg-[#E7FFE4] text-[#008000]"
+                          ? "bg-[#ECF9E5] text-[#409715]"
                           : "bg-stone-200 text-stone-400"
                     }`}
                   >
@@ -773,20 +773,20 @@ export default function Cart({ isOpen, onClose }) {
         {currentStep === 1 && (
           <div className="space-y-6">
             {/* Free Delivery Threshold Bar from CMS */}
-            <div className="p-3.5 bg-[#E7FFE4] rounded-2xl border border-[#CAFFC4] space-y-1.5 text-left">
-              <div className="flex items-center justify-between text-xs font-bold text-[#003403]">
+            <div className="p-3.5 bg-[#ECF9E5] rounded-2xl border border-[#D8F2CA] space-y-1.5 text-left">
+              <div className="flex items-center justify-between text-xs font-bold text-[#1D4708]">
                 <span>
                   {remainingForFree === 0
                     ? "🎉 You have qualified for FREE delivery across South India!"
                     : `Add ₹${remainingForFree} more for FREE Delivery! (Threshold: ₹${freeThreshold})`}
                 </span>
-                <span className="font-mono text-[11px] text-[#008000]">
+                <span className="font-mono text-[11px] text-[#409715]">
                   {progressPercent}%
                 </span>
               </div>
               <div className="w-full h-2 bg-white/80 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#008000] rounded-full transition-all duration-500"
+                  className="h-full bg-[#409715] rounded-full transition-all duration-500"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -797,7 +797,7 @@ export default function Cart({ isOpen, onClose }) {
                 <h2 className="text-base font-bold text-stone-900">
                   Selected Items ({totalCartItems})
                 </h2>
-                <span className="text-xs text-[#008000] font-bold font-mono uppercase bg-[#E7FFE4] px-2.5 py-0.5 rounded-md border border-[#CAFFC4]">
+                <span className="text-xs text-[#409715] font-bold font-mono uppercase bg-[#ECF9E5] px-2.5 py-0.5 rounded-md border border-[#D8F2CA]">
                   Mill Fresh
                 </span>
               </div>
@@ -877,20 +877,20 @@ export default function Cart({ isOpen, onClose }) {
               {/* Coupon Box Inline */}
               <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/80 space-y-3">
                 <div className="flex items-center gap-2">
-                  <Tag className="w-4 h-4 text-[#008000]" />
+                  <Tag className="w-4 h-4 text-[#409715]" />
                   <h3 className="font-bold text-xs text-stone-900">
                     Have a Harvest Coupon Code?
                   </h3>
                 </div>
 
                 {appliedCoupon ? (
-                  <div className="flex items-center justify-between p-3 bg-[#E7FFE4]/70 border border-[#CAFFC4] rounded-xl">
+                  <div className="flex items-center justify-between p-3 bg-[#ECF9E5]/70 border border-[#D8F2CA] rounded-xl">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-xs text-[#008000]">
+                        <span className="font-mono font-bold text-xs text-[#409715]">
                           {appliedCoupon.code}
                         </span>
-                        <span className="text-[10px] bg-[#008000] text-white px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[10px] bg-[#409715] text-white px-2 py-0.5 rounded-full font-bold">
                           Applied
                         </span>
                       </div>
@@ -919,11 +919,11 @@ export default function Cart({ isOpen, onClose }) {
                           setCouponInput(e.target.value.toUpperCase());
                           setCouponError("");
                         }}
-                        className="flex-1 px-4 py-2 text-xs rounded-xl bg-white border border-stone-200 text-stone-900 uppercase tracking-wider font-mono placeholder-stone-400 focus:outline-hidden focus:border-[#008000]"
+                        className="flex-1 px-4 py-2 text-xs rounded-xl bg-white border border-stone-200 text-stone-900 uppercase tracking-wider font-mono placeholder-stone-400 focus:outline-hidden focus:border-[#409715]"
                       />
                       <button
                         type="submit"
-                        className="px-5 py-2 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-xl cursor-pointer transition-all active:scale-95 shadow-xs"
+                        className="px-5 py-2 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-xl cursor-pointer transition-all active:scale-95 shadow-xs"
                       >
                         Apply
                       </button>
@@ -990,7 +990,7 @@ export default function Cart({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={handleProceedToShipping}
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#409715]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
               >
                 <span>Proceed to Shipping Details</span>
                 <ChevronRight className="w-4 h-4" />
@@ -1013,7 +1013,7 @@ export default function Cart({ isOpen, onClose }) {
                   </p>
                 </div>
                 {isPhoneVerified && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4] text-[11px] font-bold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA] text-[11px] font-bold">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Verified +91 {customer.phone}
                   </span>
@@ -1033,7 +1033,7 @@ export default function Cart({ isOpen, onClose }) {
                     onChange={(e) =>
                       setCustomer({ ...customer, name: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#008000] focus:bg-white transition-all font-semibold"
+                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#409715] focus:bg-white transition-all font-semibold"
                   />
                 </div>
 
@@ -1053,12 +1053,12 @@ export default function Cart({ isOpen, onClose }) {
                     onClick={() => setAllowWhatsApp(!allowWhatsApp)}
                     className={`mt-2.5 p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 select-none ${
                       allowWhatsApp
-                        ? "bg-[#E7FFE4]/50 border-[#CAFFC4] shadow-2xs"
+                        ? "bg-[#ECF9E5]/50 border-[#D8F2CA] shadow-2xs"
                         : "bg-stone-50 border-stone-200 opacity-80"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-xl bg-[#008000] text-white flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-xl bg-[#409715] text-white flex items-center justify-center shrink-0">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                       </div>
                       <div>
@@ -1074,7 +1074,7 @@ export default function Cart({ isOpen, onClose }) {
                     <div
                       className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
                         allowWhatsApp
-                          ? "bg-[#008000] border-[#008000] text-white"
+                          ? "bg-[#409715] border-[#409715] text-white"
                           : "bg-white border-stone-300"
                       }`}
                     >
@@ -1100,7 +1100,7 @@ export default function Cart({ isOpen, onClose }) {
                     onChange={(e) =>
                       setCustomer({ ...customer, address: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#008000] focus:bg-white transition-all resize-none font-medium"
+                    className="w-full px-4 py-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#409715] focus:bg-white transition-all resize-none font-medium"
                   />
                 </div>
               </div>
@@ -1119,7 +1119,7 @@ export default function Cart({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={handleProceedToPayment}
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#409715]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
               >
                 <span>Continue to Payment</span>
                 <ChevronRight className="w-4 h-4" />
@@ -1148,7 +1148,7 @@ export default function Cart({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={() => setCurrentStep(2)}
-                    className="text-[#008000] hover:underline font-bold cursor-pointer"
+                    className="text-[#409715] hover:underline font-bold cursor-pointer"
                   >
                     Edit Address
                   </button>
@@ -1176,11 +1176,11 @@ export default function Cart({ isOpen, onClose }) {
                     onClick={() => setPaymentMethod("cod")}
                     className={`p-4 rounded-2xl border text-xs font-bold text-center cursor-pointer transition-all flex flex-col items-center gap-2 ${
                       paymentMethod === "cod"
-                        ? "border-[#008000] bg-[#E7FFE4]/40 text-[#008000] ring-2 ring-[#008000]/20 shadow-xs"
+                        ? "border-[#409715] bg-[#ECF9E5]/40 text-[#409715] ring-2 ring-[#409715]/20 shadow-xs"
                         : "border-stone-200 bg-white text-stone-600 hover:border-stone-300"
                     }`}
                   >
-                    <Banknote className="w-5 h-5 text-[#008000]" />
+                    <Banknote className="w-5 h-5 text-[#409715]" />
                     <span>Cash on Delivery (COD)</span>
                     <span className="text-[10px] text-stone-500 font-normal">
                       Pay at your doorstep upon delivery
@@ -1195,11 +1195,11 @@ export default function Cart({ isOpen, onClose }) {
                     onClick={() => setPaymentMethod("online")}
                     className={`p-4 rounded-2xl border text-xs font-bold text-center cursor-pointer transition-all flex flex-col items-center gap-2 ${
                       paymentMethod === "online"
-                        ? "border-[#008000] bg-[#E7FFE4]/40 text-[#008000] ring-2 ring-[#008000]/20 shadow-xs"
+                        ? "border-[#409715] bg-[#ECF9E5]/40 text-[#409715] ring-2 ring-[#409715]/20 shadow-xs"
                         : "border-stone-200 bg-white text-stone-600 hover:border-stone-300"
                     }`}
                   >
-                    <CreditCard className="w-5 h-5 text-[#008000]" />
+                    <CreditCard className="w-5 h-5 text-[#409715]" />
                     <span>UPI / Cards / NetBanking</span>
                     <span className="text-[10px] text-stone-500 font-normal">
                       Instant 256-bit encrypted checkout via Razorpay
@@ -1245,25 +1245,25 @@ export default function Cart({ isOpen, onClose }) {
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center text-[#008000] font-bold bg-[#E7FFE4]/60 p-2.5 rounded-xl border border-[#CAFFC4]">
+                <div className="flex justify-between items-center text-[#409715] font-bold bg-[#ECF9E5]/60 p-2.5 rounded-xl border border-[#D8F2CA]">
                   <span className="flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-[#008000]" />
+                    <Tag className="w-3.5 h-3.5 text-[#409715]" />
                     <span>
                       Mill Direct Harvest Discount{" "}
                       {appliedCoupon ? `(${appliedCoupon.code})` : ""}
                     </span>
-                    <span className="text-[10px] bg-[#008000] text-white px-1.5 py-0.5 rounded-md font-mono">
+                    <span className="text-[10px] bg-[#409715] text-white px-1.5 py-0.5 rounded-md font-mono">
                       {appliedCoupon ? "OFFER APPLIED" : "DIRECT HARVEST"}
                     </span>
                   </span>
-                  <span className="font-mono text-sm tracking-tight text-[#008000]">
+                  <span className="font-mono text-sm tracking-tight text-[#409715]">
                     - ₹{totalSavings}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-stone-600">
                   <span>Shipping &amp; Packaging</span>
-                  <span className="text-[#008000] font-bold">
+                  <span className="text-[#409715] font-bold">
                     Free Sunday Delivery
                   </span>
                 </div>
@@ -1275,7 +1275,7 @@ export default function Cart({ isOpen, onClose }) {
                         ? "Payable Online Now"
                         : "Payable on Delivery"}
                     </span>
-                    <span className="text-[11px] text-[#008000] font-bold">
+                    <span className="text-[11px] text-[#409715] font-bold">
                       You save ₹{totalSavings} on this native harvest!
                     </span>
                   </div>
@@ -1284,7 +1284,7 @@ export default function Cart({ isOpen, onClose }) {
                     <span className="text-xs text-stone-400 line-through font-mono block">
                       ₹{originalMRP}
                     </span>
-                    <span className="text-xl font-black font-mono text-[#008000]">
+                    <span className="text-xl font-black font-mono text-[#409715]">
                       ₹{finalPayable}
                     </span>
                   </div>
@@ -1295,7 +1295,7 @@ export default function Cart({ isOpen, onClose }) {
                 <button
                   type="submit"
                   disabled={isProcessingPayment}
-                  className="w-full py-4 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#008000]/25 transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full py-4 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md shadow-[#409715]/25 transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {isProcessingPayment && (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1316,7 +1316,7 @@ export default function Cart({ isOpen, onClose }) {
                 </button>
 
                 <p className="flex items-center justify-center gap-1.5 text-[11px] text-stone-400 pt-1 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#008000]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#409715]" />
                   {paymentMethod === "online"
                     ? "Secured 256-bit encrypted checkout via Razorpay"
                     : "No advance payment required • Inspect parcel on arrival"}

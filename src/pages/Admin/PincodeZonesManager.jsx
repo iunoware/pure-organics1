@@ -300,7 +300,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center font-bold shadow-xs">
+              <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center font-bold shadow-xs">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
@@ -308,7 +308,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                   <h2 className="text-lg font-black text-stone-900 tracking-tight">
                     Tamil Nadu 38-District Delivery & Geo-Fencing
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]">
                     38 Districts Synchronized
                   </span>
                 </div>
@@ -340,7 +340,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
               disabled={savingZones}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-md cursor-pointer ${
                 dirtyCount > 0
-                  ? "bg-[#008000] hover:bg-[#076D08] text-white shadow-[#008000]/25 animate-pulse"
+                  ? "bg-[#409715] hover:bg-[#337A10] text-white shadow-[#409715]/25 animate-pulse"
                   : "bg-stone-900 hover:bg-stone-800 text-white shadow-stone-900/15"
               } disabled:opacity-50`}
             >
@@ -366,7 +366,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
           <div className="p-4 bg-emerald-50/60 rounded-2xl border border-emerald-200/80 space-y-3 animate-in fade-in">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#008000]" />
+                <Sparkles className="w-4 h-4 text-[#409715]" />
                 <span className="text-xs font-extrabold text-stone-900">
                   Global Standard Baseline (Apply across all districts with 1 click)
                 </span>
@@ -390,7 +390,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                     onChange={(e) =>
                       setGlobalDefaults({ ...globalDefaults, radius: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                    className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                   />
                   <span className="text-xs font-bold text-stone-500">KM</span>
                 </div>
@@ -409,7 +409,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                       shippingFee: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                       freeDeliveryAbove: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 />
               </div>
 
@@ -442,7 +442,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                       scheduleType: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl text-stone-800 focus:border-[#008000] focus:outline-hidden"
+                  className="w-full px-3 py-1.5 text-xs font-bold bg-white border border-stone-200 rounded-xl text-stone-800 focus:border-[#409715] focus:outline-hidden"
                 >
                   <option value="sunday_only">Sunday Batch</option>
                   <option value="standard_daily">Standard Daily</option>
@@ -461,7 +461,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
               <button
                 type="button"
                 onClick={() => handleApplyDefaultsToAll(false)}
-                className="px-4 py-1.5 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer transition-colors"
+                className="px-4 py-1.5 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer transition-colors"
               >
                 Apply to All 38 Districts
               </button>
@@ -481,7 +481,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search district by name (Tirunelveli, Madurai), PIN (627001), or Tamil (மது)..."
-              className="w-full pl-10 pr-12 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:bg-white focus:outline-hidden transition-all"
+              className="w-full pl-10 pr-12 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:bg-white focus:outline-hidden transition-all"
             />
             {searchQuery && (
               <button
@@ -511,7 +511,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
               onClick={() => setFilterStatus("active")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
                 filterStatus === "active"
-                  ? "bg-[#008000] text-white shadow-xs"
+                  ? "bg-[#409715] text-white shadow-xs"
                   : "bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
               }`}
             >
@@ -539,7 +539,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
       <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs overflow-hidden">
         {loadingZones ? (
           <div className="p-16 text-center flex flex-col items-center justify-center space-y-3">
-            <RefreshCw className="w-8 h-8 text-[#008000] animate-spin" />
+            <RefreshCw className="w-8 h-8 text-[#409715] animate-spin" />
             <p className="text-sm font-bold text-stone-800">
               Loading Tamil Nadu 38 District Zones...
             </p>
@@ -555,7 +555,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                 setSearchQuery("");
                 setFilterStatus("all");
               }}
-              className="text-xs font-bold text-[#008000] hover:underline"
+              className="text-xs font-bold text-[#409715] hover:underline"
             >
               Reset Filters
             </button>
@@ -590,7 +590,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                           type="button"
                           onClick={() => handleToggleDistrict(d.id)}
                           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                            isActive ? "bg-[#008000]" : "bg-stone-300"
+                            isActive ? "bg-[#409715]" : "bg-stone-300"
                           }`}
                           title={isActive ? "Disable District" : "Enable District"}
                         >
@@ -665,7 +665,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                           className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg ${
                             d.schedule_type === "standard_daily"
                               ? "bg-stone-100 text-stone-700"
-                              : "bg-emerald-50 text-[#008000] border border-[#CAFFC4]"
+                              : "bg-emerald-50 text-[#409715] border border-[#D8F2CA]"
                           }`}
                         >
                           {d.schedule_type === "standard_daily" ? (
@@ -726,7 +726,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         activeEditingDistrict.is_active
-                          ? "bg-[#E7FFE4] text-[#008000]"
+                          ? "bg-[#ECF9E5] text-[#409715]"
                           : "bg-stone-100 text-stone-500"
                       }`}
                     >
@@ -762,7 +762,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                     type="button"
                     onClick={() => handleToggleDistrict(activeEditingDistrict.id)}
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                      activeEditingDistrict.is_active ? "bg-[#008000]" : "bg-stone-300"
+                      activeEditingDistrict.is_active ? "bg-[#409715]" : "bg-stone-300"
                     }`}
                   >
                     <span
@@ -795,7 +795,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                         )
                       }
                       placeholder="e.g. 627001"
-                      className="w-full pl-10 pr-4 py-2.5 text-xs font-bold font-mono text-stone-800 bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                      className="w-full pl-10 pr-4 py-2.5 text-xs font-bold font-mono text-stone-800 bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                     />
                   </div>
                 </div>
@@ -806,7 +806,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                     <label className="text-xs font-bold text-stone-700">
                       Maximum Service Radius
                     </label>
-                    <span className="text-xs font-black text-[#008000] px-2 py-0.5 rounded-lg bg-[#E7FFE4]">
+                    <span className="text-xs font-black text-[#409715] px-2 py-0.5 rounded-lg bg-[#ECF9E5]">
                       {activeEditingDistrict.max_radius_km || 30} KM
                     </span>
                   </div>
@@ -824,7 +824,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                           Number(e.target.value)
                         )
                       }
-                      className="flex-1 accent-[#008000] cursor-pointer"
+                      className="flex-1 accent-[#409715] cursor-pointer"
                     />
                     <input
                       type="number"
@@ -838,7 +838,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                           Number(e.target.value)
                         )
                       }
-                      className="w-16 px-2.5 py-1.5 text-xs font-bold text-center bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                      className="w-16 px-2.5 py-1.5 text-xs font-bold text-center bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                     />
                   </div>
                   <p className="text-[11px] text-stone-500">
@@ -866,7 +866,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                             Number(e.target.value)
                           )
                         }
-                        className="w-full pl-7 pr-3 py-2 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                        className="w-full pl-7 pr-3 py-2 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -889,7 +889,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                             Number(e.target.value)
                           )
                         }
-                        className="w-full pl-7 pr-3 py-2 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                        className="w-full pl-7 pr-3 py-2 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -908,7 +908,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                       }
                       className={`py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                         activeEditingDistrict.schedule_type === "sunday_only"
-                          ? "bg-white text-[#008000] shadow-xs"
+                          ? "bg-white text-[#409715] shadow-xs"
                           : "text-stone-500 hover:text-stone-800"
                       }`}
                     >
@@ -939,7 +939,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
               <button
                 type="button"
                 onClick={() => setEditingDistrictId(null)}
-                className="w-full py-2.5 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-2xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-2xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <Check className="w-4 h-4" />
                 <span>Done Editing {activeEditingDistrict.district_name}</span>
@@ -983,7 +983,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                   setNewOverride({ ...newOverride, pincode: e.target.value.replace(/\D/g, "") })
                 }
                 placeholder="Pincode (6 digits)"
-                className="w-full px-3 py-2 text-xs font-semibold bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                className="w-full px-3 py-2 text-xs font-semibold bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
                 required
               />
             </div>
@@ -1005,14 +1005,14 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                 value={newOverride.reason}
                 onChange={(e) => setNewOverride({ ...newOverride, reason: e.target.value })}
                 placeholder="Reason (e.g. VIP client, road damage...)"
-                className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
               />
             </div>
 
             <button
               type="submit"
               disabled={submittingOverride}
-              className="w-full md:w-auto px-4 py-2 bg-[#008000] hover:bg-[#076D08] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="w-full md:w-auto px-4 py-2 bg-[#409715] hover:bg-[#337A10] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Plus className="w-4 h-4" />
               <span>Add Rule</span>
@@ -1049,7 +1049,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                         <span
                           className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] uppercase ${
                             row.status === "allow"
-                              ? "bg-[#E7FFE4] text-[#008000] border border-[#CAFFC4]"
+                              ? "bg-[#ECF9E5] text-[#409715] border border-[#D8F2CA]"
                               : "bg-rose-50 text-rose-600 border border-rose-200"
                           }`}
                         >
@@ -1078,7 +1078,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
         <div className="lg:col-span-5 bg-white rounded-3xl p-6 border border-stone-200/80 shadow-xs flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center gap-3 pb-3 border-b border-stone-100">
-              <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center">
                 <Compass className="w-5 h-5" />
               </div>
               <div>
@@ -1098,12 +1098,12 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                 value={testPin}
                 onChange={(e) => setTestPin(e.target.value.replace(/\D/g, ""))}
                 placeholder="Enter 6-digit Pincode (e.g. 627002)"
-                className="flex-1 px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#008000] focus:outline-hidden"
+                className="flex-1 px-3.5 py-2 text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl focus:border-[#409715] focus:outline-hidden"
               />
               <button
                 type="submit"
                 disabled={testingPin}
-                className="px-4 py-2 bg-[#008000] text-white text-xs font-bold rounded-xl hover:bg-[#076D08] transition-colors cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 bg-[#409715] text-white text-xs font-bold rounded-xl hover:bg-[#337A10] transition-colors cursor-pointer disabled:opacity-50"
               >
                 {testingPin ? "Checking..." : "Verify"}
               </button>
@@ -1114,13 +1114,13 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
               <div
                 className={`mt-4 p-4 rounded-2xl border text-xs space-y-2 animate-in fade-in ${
                   testResult.deliverable
-                    ? "bg-[#E7FFE4]/50 border-[#99FF90] text-stone-800"
+                    ? "bg-[#ECF9E5]/50 border-[#B5E69A] text-stone-800"
                     : "bg-rose-50 border-rose-200 text-rose-800"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   {testResult.deliverable ? (
-                    <CheckCircle2 className="w-5 h-5 text-[#008000] shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[#409715] shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
                   )}
@@ -1132,7 +1132,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                 <p className="text-xs opacity-90">{testResult.message}</p>
 
                 {testResult.deliverable && (
-                  <div className="pt-2 border-t border-[#99FF90]/60 grid grid-cols-2 gap-2 text-[11px] font-semibold">
+                  <div className="pt-2 border-t border-[#B5E69A]/60 grid grid-cols-2 gap-2 text-[11px] font-semibold">
                     <div>
                       <span className="text-stone-500 block">District:</span>
                       <span className="text-stone-900 font-bold">
@@ -1151,7 +1151,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
                     </div>
                     <div>
                       <span className="text-stone-500 block">Next Harvest Batch:</span>
-                      <span className="text-[#008000] font-bold">
+                      <span className="text-[#409715] font-bold">
                         {testResult.nextSundayDate || "Upcoming Sunday"}
                       </span>
                     </div>
@@ -1162,7 +1162,7 @@ export default function PincodeZonesManager({ showToast = () => {} }) {
           </div>
 
           <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200/60 text-[11px] text-stone-500 flex items-start gap-2">
-            <Info className="w-4 h-4 text-[#008000] shrink-0 mt-0.5" />
+            <Info className="w-4 h-4 text-[#409715] shrink-0 mt-0.5" />
             <span>
               Storefront buyers are validated against Tamil Nadu prefixes (60–64), active district zones, hub radius, and manual override lists.
             </span>

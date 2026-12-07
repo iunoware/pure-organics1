@@ -52,7 +52,7 @@ export default function UnboxComboModal({ isOpen, onClose, combo, onAddToCart })
         {/* Modal Header */}
         <div className="p-6 bg-gradient-to-b from-[#E2F2E2] to-[#FBF9F5] border-b border-stone-200">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#008000] bg-white px-2.5 py-0.5 rounded-full border border-emerald-300 shadow-2xs">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#409715] bg-white px-2.5 py-0.5 rounded-full border border-emerald-300 shadow-2xs">
               {combo.badge || "Pantry Combo"}
             </span>
             {combo.serves && (
@@ -89,7 +89,7 @@ export default function UnboxComboModal({ isOpen, onClose, combo, onAddToCart })
                 className="bg-white rounded-xl p-3 border border-stone-200 shadow-2xs flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#008000] flex items-center justify-center text-xs font-mono font-bold shrink-0 border border-emerald-200">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#409715] flex items-center justify-center text-xs font-mono font-bold shrink-0 border border-emerald-200">
                     {idx + 1}
                   </div>
                   <div>
@@ -101,7 +101,7 @@ export default function UnboxComboModal({ isOpen, onClose, combo, onAddToCart })
                     </span>
                   </div>
                 </div>
-                <CheckCircle2 className="w-4 h-4 text-[#008000] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#409715] shrink-0" />
               </div>
             ))}
           </div>
@@ -139,7 +139,7 @@ export default function UnboxComboModal({ isOpen, onClose, combo, onAddToCart })
           <button
             type="button"
             onClick={handleAdd}
-            className="px-6 py-2.5 rounded-full bg-[#003403] hover:bg-[#008000] text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2 active:scale-95"
+            className="px-6 py-2.5 rounded-full bg-[#1D4708] hover:bg-[#409715] text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2 active:scale-95"
           >
             {added ? (
               <>

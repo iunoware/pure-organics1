@@ -107,7 +107,7 @@ export default function CartDrawer() {
               {/* 1. TOP HEADER (FROSTED GLASS) */}
               <div className="p-4 sm:p-5 bg-white/70 backdrop-blur-xl border-b border-stone-200/50 flex items-center justify-between text-stone-900 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#E7FFE4]/90 backdrop-blur-md text-[#008000] border border-[#008000]/20 flex items-center justify-center font-bold shadow-xs">
+                  <div className="w-10 h-10 rounded-2xl bg-[#ECF9E5]/90 backdrop-blur-md text-[#409715] border border-[#409715]/20 flex items-center justify-center font-bold shadow-xs">
                     <ShoppingBag className="w-5 h-5" />
                   </div>
                   <div>
@@ -131,17 +131,17 @@ export default function CartDrawer() {
 
               {/* Free Delivery Progress Banner */}
               {cart.length > 0 && (
-                <div className="px-5 py-3 bg-[#E7FFE4]/80 backdrop-blur-md border-b border-[#CAFFC4] space-y-1.5 shrink-0">
+                <div className="px-5 py-3 bg-[#ECF9E5]/80 backdrop-blur-md border-b border-[#D8F2CA] space-y-1.5 shrink-0">
                   <div className="flex items-center justify-between text-xs text-stone-800">
                     {subtotal >= 499 ? (
-                      <div className="flex items-center gap-1.5 text-[#008000] font-bold">
+                      <div className="flex items-center gap-1.5 text-[#409715] font-bold">
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
                         <span>Free Sunday farm dispatch unlocked!</span>
                       </div>
                     ) : (
                       <span>
                         Add items worth{" "}
-                        <strong className="text-[#008000]">
+                        <strong className="text-[#409715]">
                           ₹{499 - subtotal}
                         </strong>{" "}
                         more for Free Delivery
@@ -154,7 +154,7 @@ export default function CartDrawer() {
                   {/* Progress Bar */}
                   <div className="w-full bg-stone-200/80 h-1.5 rounded-full overflow-hidden">
                     <div
-                      className="bg-[#008000] h-full rounded-full transition-all duration-300"
+                      className="bg-[#409715] h-full rounded-full transition-all duration-300"
                       style={{ width: `${Math.min(100, (subtotal / 499) * 100)}%` }}
                     />
                   </div>
@@ -165,7 +165,7 @@ export default function CartDrawer() {
               <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-stone-50/40 backdrop-blur-sm space-y-3">
                 {!cart || cart.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4">
-                    <div className="w-16 h-16 rounded-3xl bg-[#E7FFE4] text-[#008000] flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-3xl bg-[#ECF9E5] text-[#409715] flex items-center justify-center">
                       <ShoppingBag className="w-8 h-8" />
                     </div>
                     <div>
@@ -179,7 +179,7 @@ export default function CartDrawer() {
                     <Link
                       to="/shop"
                       onClick={closeCart}
-                      className="px-6 py-2.5 bg-[#008000] hover:bg-[#076D08] text-white font-bold rounded-2xl text-xs uppercase tracking-wider transition-all shadow-md shadow-[#008000]/20 cursor-pointer"
+                      className="px-6 py-2.5 bg-[#409715] hover:bg-[#337A10] text-white font-bold rounded-2xl text-xs uppercase tracking-wider transition-all shadow-md shadow-[#409715]/20 cursor-pointer"
                     >
                       Browse Harvest Catalog
                     </Link>
@@ -194,7 +194,7 @@ export default function CartDrawer() {
                     return (
                       <div
                         key={item.id}
-                        className="p-3.5 bg-white/75 backdrop-blur-xl rounded-2xl border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03),0_1px_2px_rgba(255,255,255,0.8)_inset] flex gap-3.5 items-center text-left transition-all hover:border-[#008000]/40 hover:shadow-[0_8px_24px_rgba(0,128,0,0.08)]"
+                        className="p-3.5 bg-white/75 backdrop-blur-xl rounded-2xl border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03),0_1px_2px_rgba(255,255,255,0.8)_inset] flex gap-3.5 items-center text-left transition-all hover:border-[#409715]/40 hover:shadow-[0_8px_24px_rgba(64,151,21,0.08)]"
                       >
                         {/* Image Thumbnail */}
                         <div className="w-16 h-16 rounded-xl bg-white/60 backdrop-blur-sm border border-stone-100 shrink-0 p-1 flex items-center justify-center overflow-hidden">
@@ -220,7 +220,7 @@ export default function CartDrawer() {
                             {item.name}
                           </h4>
                           <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[10px] font-bold text-[#008000] px-2 py-0.5 rounded-md bg-[#E7FFE4] border border-[#008000]/20">
+                            <span className="text-[10px] font-bold text-[#409715] px-2 py-0.5 rounded-md bg-[#ECF9E5] border border-[#409715]/20">
                               {item.unit || "Standard Pack"}
                             </span>
                             {discount > 0 && (
@@ -286,7 +286,7 @@ export default function CartDrawer() {
                     </div>
 
                     {totalSaved > 0 && (
-                      <div className="flex justify-between text-[#008000] font-bold">
+                      <div className="flex justify-between text-[#409715] font-bold">
                         <span>Harvest Direct Discount</span>
                         <span className="font-mono">-₹{totalSaved}</span>
                       </div>
@@ -302,7 +302,7 @@ export default function CartDrawer() {
                     <div className="flex justify-between text-stone-600 font-medium">
                       <span>Sunday Delivery Fee</span>
                       {deliveryCharge === 0 ? (
-                        <span className="text-[#008000] font-bold">
+                        <span className="text-[#409715] font-bold">
                           FREE{" "}
                           <span className="line-through text-stone-400 font-normal ml-1">
                             ₹50
@@ -317,19 +317,19 @@ export default function CartDrawer() {
 
                     <div className="flex justify-between text-sm font-bold text-stone-900 pt-2.5 border-t border-stone-200/60">
                       <span>Total Payable</span>
-                      <span className="text-lg font-black text-[#008000] font-mono">
+                      <span className="text-lg font-black text-[#409715] font-mono">
                         ₹{finalTotal}
                       </span>
                     </div>
                   </div>
 
                   {isPhoneVerified && (
-                    <div className="px-3.5 py-2 rounded-xl bg-[#E7FFE4]/90 backdrop-blur-md border border-[#CAFFC4] flex items-center justify-between text-[11px]">
-                      <span className="text-[#008000] font-bold flex items-center gap-1.5">
+                    <div className="px-3.5 py-2 rounded-xl bg-[#ECF9E5]/90 backdrop-blur-md border border-[#D8F2CA] flex items-center justify-between text-[11px]">
+                      <span className="text-[#409715] font-bold flex items-center gap-1.5">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         Verified Account: +91 {customerSession?.phone}
                       </span>
-                      <span className="text-[#008000] font-bold text-[10px] uppercase">
+                      <span className="text-[#409715] font-bold text-[10px] uppercase">
                         Ready
                       </span>
                     </div>
@@ -339,14 +339,14 @@ export default function CartDrawer() {
                   <button
                     type="button"
                     onClick={handleCheckoutClick}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 bg-[#008000] hover:bg-[#076D08] text-white font-bold rounded-2xl text-xs uppercase tracking-wider shadow-md shadow-[#008000]/25 transition-all cursor-pointer active:scale-[0.99]"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 bg-[#409715] hover:bg-[#337A10] text-white font-bold rounded-2xl text-xs uppercase tracking-wider shadow-md shadow-[#409715]/25 transition-all cursor-pointer active:scale-[0.99]"
                   >
                     <span>Proceed to Checkout</span>
                     <ArrowRight className="w-4 h-4 text-white" />
                   </button>
 
                   <p className="flex items-center justify-center gap-1.5 text-[11px] text-stone-500 font-medium">
-                    <Truck className="w-3.5 h-3.5 text-[#008000]" />
+                    <Truck className="w-3.5 h-3.5 text-[#409715]" />
                     Cash on Delivery (COD) & Online UPI Available
                   </p>
                 </div>

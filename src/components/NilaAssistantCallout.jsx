@@ -44,37 +44,37 @@ export default function NilaAssistantCallout() {
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-8 select-none font-sans">
-      <div className="relative rounded-3xl bg-gradient-to-br from-[#071f11] via-[#05170d] to-[#020d07] text-stone-100 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-2xl border border-emerald-500/25">
+      <div className="relative rounded-3xl bg-gradient-to-br from-[#409715] via-[#337A10] to-[#2B680D] text-white p-6 sm:p-10 lg:p-12 overflow-hidden shadow-2xl border border-white/20">
         {/* Ambient Warm Glows */}
-        <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#008000]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 -right-28 w-96 h-96 rounded-full bg-emerald-900/20 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-white/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -right-28 w-96 h-96 rounded-full bg-[#ECF9E5]/10 blur-3xl" />
 
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
           {/* ================= LEFT: TEXT & QUESTIONS ================= */}
           <div className="space-y-4 max-w-xl text-center lg:text-left w-full">
             <div
               style={{
-                color: "#4ADE80",
-                borderColor: "rgba(74, 222, 128, 0.35)",
-                backgroundColor: "rgba(74, 222, 128, 0.1)",
+                color: "#FFFFFF",
+                borderColor: "rgba(255, 255, 255, 0.45)",
+                backgroundColor: "rgba(255, 255, 255, 0.14)",
               }}
               className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full border"
             >
-              <MessageCircle className="w-3.5 h-3.5" style={{ color: "#4ADE80" }} />
+              <MessageCircle className="w-3.5 h-3.5" style={{ color: "#FFFFFF" }} />
               <span>Ask Nila • Traditional Nutrition Guide</span>
             </div>
 
             <div
               style={{
                 fontFamily: "'Newsreader', Georgia, serif",
-                color: "#4ADE80",
+                color: "#FFFFFF",
               }}
               className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-tight"
             >
               {heading}
             </div>
 
-            <p className="text-xs sm:text-sm md:text-base text-stone-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm md:text-base text-white/90 leading-relaxed font-normal">
               {subtext}
             </p>
 
@@ -87,7 +87,7 @@ export default function NilaAssistantCallout() {
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleOpenNilaChat}
-                  className="text-[11px] sm:text-xs font-medium px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-stone-300 hover:border-[#008000]/60 hover:text-emerald-200 hover:bg-white/10 transition-all cursor-pointer text-left"
+                  className="text-[11px] sm:text-xs font-medium px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white hover:border-white hover:text-[#1D4708] hover:bg-white transition-all cursor-pointer text-left"
                 >
                   {chip}
                 </motion.button>
@@ -108,18 +108,18 @@ export default function NilaAssistantCallout() {
                   <img
                     src={mascot}
                     alt="Nila Assistant"
-                    className="w-full h-full object-contain filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.6)] transform transition-transform duration-300 hover:scale-105"
+                    className="w-full h-full object-contain filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.4)] transform transition-transform duration-300 hover:scale-105"
                     loading="lazy"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}
                   />
                 ) : (
-                  <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-emerald-600/30 via-emerald-400/20 to-teal-300/10 border-2 border-emerald-400/40 backdrop-blur-md flex flex-col items-center justify-center p-4 shadow-[0_0_50px_rgba(16,185,129,0.3)]">
-                    <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mb-2">
-                      <Sparkles className="w-8 h-8 text-emerald-300 animate-pulse" />
+                  <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-white/25 via-white/15 to-white/5 border-2 border-white/40 backdrop-blur-md flex flex-col items-center justify-center p-4 shadow-[0_0_50px_rgba(255,255,255,0.2)]">
+                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-2">
+                      <Sparkles className="w-8 h-8 text-white animate-pulse" />
                     </div>
-                    <span className="text-xs font-mono font-bold tracking-widest text-emerald-300 uppercase">
+                    <span className="text-xs font-mono font-bold tracking-widest text-white uppercase">
                       Nila AI
                     </span>
                   </div>
@@ -128,8 +128,8 @@ export default function NilaAssistantCallout() {
 
               {/* Online Indicator Badge */}
               <span className="absolute bottom-2 right-4 flex h-4 w-4">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-[#1A1613]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-[#ECF9E5] border-2 border-[#1D4708]" />
               </span>
             </div>
 
@@ -138,18 +138,18 @@ export default function NilaAssistantCallout() {
               <button
                 type="button"
                 onClick={handleOpenNilaChat}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#008000] hover:bg-[#03B800] text-stone-950 text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-[#ECF9E5] text-[#1D4708] text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-stone-950" />
+                <Sparkles className="w-4 h-4 text-[#409715]" />
                 <span>{chatButtonText}</span>
               </button>
 
               <Link
                 to="/shop"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-stone-200 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1D4708]/35 hover:bg-[#1D4708]/55 border border-white/30 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center"
               >
                 <span>{catalogButtonText}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-stone-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-white" />
               </Link>
             </div>
           </div>

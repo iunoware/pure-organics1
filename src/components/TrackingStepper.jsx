@@ -23,7 +23,7 @@ export default function TrackingStepper({ currentStatus = "Placed" }) {
 
         {/* Brand green active progress line */}
         <div
-          className="absolute left-8 top-4 h-1 bg-[#008000] transition-all duration-500 ease-in-out z-0"
+          className="absolute left-8 top-4 h-1 bg-[#409715] transition-all duration-500 ease-in-out z-0"
           style={{
             width: `${Math.max(
               0,
@@ -44,7 +44,7 @@ export default function TrackingStepper({ currentStatus = "Placed" }) {
               <div
                 className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all duration-300 ring-4 ring-white ${
                   isDone
-                    ? "bg-[#008000] text-white shadow-xs font-extrabold"
+                    ? "bg-[#409715] text-white shadow-xs font-extrabold"
                     : "bg-white text-stone-400 border border-stone-300"
                 }`}
               >
@@ -55,7 +55,7 @@ export default function TrackingStepper({ currentStatus = "Placed" }) {
                   isCurrent
                     ? "text-stone-900 font-bold"
                     : isDone
-                      ? "text-[#008000] font-semibold"
+                      ? "text-[#409715] font-semibold"
                       : "text-stone-400"
                 }`}
               >

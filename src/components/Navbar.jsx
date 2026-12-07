@@ -370,14 +370,14 @@ export default function Navbar() {
                 />
               ) : (
                 <div className="flex items-center gap-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-[#008000] flex items-center justify-center text-white font-serif font-bold text-xl shadow-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-[#409715] flex items-center justify-center text-white font-serif font-bold text-xl shadow-xs">
                     V
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-serif font-bold text-2xl tracking-tight text-stone-900 group-hover:text-[#008000] transition-colors leading-tight">
+                    <span className="font-serif font-bold text-2xl tracking-tight text-stone-900 group-hover:text-[#409715] transition-colors leading-tight">
                       {cmsData?.navbar?.brandName || "Pure Organics"}
                     </span>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#008000] font-semibold">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#409715] font-semibold">
                       Farm Harvests
                     </span>
                   </div>
@@ -403,14 +403,14 @@ export default function Navbar() {
                     className={`text-[13px] xl:text-[14px] font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 px-3 py-1.5 rounded-full ${
                       isOpen
                         ? "bg-stone-100 text-stone-900 font-semibold"
-                        : "text-stone-800 hover:text-[#008000]"
+                        : "text-stone-800 hover:text-[#409715]"
                     }`}
                   >
                     <span>{item.name}</span>
                     {item.hasDropdown && (
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-[#008000]" : "text-stone-400 opacity-70"
+                          isOpen ? "rotate-180 text-[#409715]" : "text-stone-400 opacity-70"
                         }`}
                       />
                     )}
@@ -434,7 +434,7 @@ export default function Navbar() {
                             />
                           </div>
                           <div className="min-w-0 text-left">
-                            <p className="text-[13px] font-bold text-stone-900 group-hover/sub:text-[#008000] transition-colors leading-snug">
+                            <p className="text-[13px] font-bold text-stone-900 group-hover/sub:text-[#409715] transition-colors leading-snug">
                               {sub.title}
                             </p>
                             <p className="text-[11px] text-stone-400 font-normal leading-tight mt-0.5">
@@ -456,7 +456,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
-              className="p-2 rounded-xl text-stone-800 hover:text-[#008000] hover:bg-stone-200/40 transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-stone-800 hover:text-[#409715] hover:bg-stone-200/40 transition-colors cursor-pointer"
               aria-label="Search Products"
               title="Search"
             >
@@ -470,12 +470,12 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setCustomerDropdownOpen((prev) => !prev)}
-                    className="p-2 rounded-xl text-stone-800 hover:text-[#008000] hover:bg-stone-200/40 transition-colors cursor-pointer relative"
+                    className="p-2 rounded-xl text-stone-800 hover:text-[#409715] hover:bg-stone-200/40 transition-colors cursor-pointer relative"
                     aria-label="Account Menu"
                     title={customerSession.full_name || "Account"}
                   >
                     <User className="w-5 h-5 stroke-[1.8]" />
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#008000] ring-2 ring-white" />
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#409715] ring-2 ring-white" />
                   </button>
 
                   {/* Account Dropdown Menu */}
@@ -493,27 +493,27 @@ export default function Navbar() {
                       <Link
                         to="/track"
                         onClick={() => setCustomerDropdownOpen(false)}
-                        className="w-full flex items-center gap-3 px-3 py-2 text-xs sm:text-sm font-semibold text-stone-800 hover:bg-[#E7FFE4] hover:text-[#008000] rounded-xl transition-colors"
+                        className="w-full flex items-center gap-3 px-3 py-2 text-xs sm:text-sm font-semibold text-stone-800 hover:bg-[#ECF9E5] hover:text-[#409715] rounded-xl transition-colors"
                       >
-                        <Truck className="w-4 h-4 text-[#008000] shrink-0" />
+                        <Truck className="w-4 h-4 text-[#409715] shrink-0" />
                         <span>Track Order</span>
                       </Link>
 
                       <Link
                         to="/orders"
                         onClick={() => setCustomerDropdownOpen(false)}
-                        className="w-full flex items-center gap-3 px-3 py-2 text-xs sm:text-sm font-semibold text-stone-800 hover:bg-[#E7FFE4] hover:text-[#008000] rounded-xl transition-colors"
+                        className="w-full flex items-center gap-3 px-3 py-2 text-xs sm:text-sm font-semibold text-stone-800 hover:bg-[#ECF9E5] hover:text-[#409715] rounded-xl transition-colors"
                       >
-                        <Package className="w-4 h-4 text-[#008000] shrink-0" />
+                        <Package className="w-4 h-4 text-[#409715] shrink-0" />
                         <span>My Orders</span>
                       </Link>
 
                       <Link
                         to="/returns"
                         onClick={() => setCustomerDropdownOpen(false)}
-                        className="w-full flex items-center gap-3 px-3 py-2 text-xs sm:text-sm font-semibold text-stone-800 hover:bg-[#E7FFE4] hover:text-[#008000] rounded-xl transition-colors"
+                        className="w-full flex items-center gap-3 px-3 py-2 text-xs sm:text-sm font-semibold text-stone-800 hover:bg-[#ECF9E5] hover:text-[#409715] rounded-xl transition-colors"
                       >
-                        <RotateCcw className="w-4 h-4 text-[#008000] shrink-0" />
+                        <RotateCcw className="w-4 h-4 text-[#409715] shrink-0" />
                         <span>Return & Refund</span>
                       </Link>
 
@@ -534,7 +534,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsAuthOpen(true)}
-                  className="p-2 rounded-xl text-stone-800 hover:text-[#008000] hover:bg-stone-200/40 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-stone-800 hover:text-[#409715] hover:bg-stone-200/40 transition-colors cursor-pointer"
                   aria-label="Sign In"
                   title="Sign In / Register"
                 >
@@ -547,7 +547,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openCart}
-              className="relative p-2 rounded-xl text-stone-800 hover:text-[#008000] hover:bg-stone-200/40 transition-colors cursor-pointer"
+              className="relative p-2 rounded-xl text-stone-800 hover:text-[#409715] hover:bg-stone-200/40 transition-colors cursor-pointer"
               aria-label="Open Shopping Bag"
               title="Cart Bag"
             >
@@ -577,7 +577,7 @@ export default function Navbar() {
               />
               <button
                 type="submit"
-                className="px-3 py-1 bg-[#008000] hover:bg-[#003403] text-white text-xs font-bold rounded-lg cursor-pointer transition-colors"
+                className="px-3 py-1 bg-[#409715] hover:bg-[#1D4708] text-white text-xs font-bold rounded-lg cursor-pointer transition-colors"
               >
                 Search
               </button>
@@ -599,7 +599,7 @@ export default function Navbar() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between p-3 bg-stone-50 rounded-2xl border border-stone-200/70">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-[#008000] text-white flex items-center justify-center text-xs font-black shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#409715] text-white flex items-center justify-center text-xs font-black shrink-0">
                       {(customerSession.full_name || "U").charAt(0).toUpperCase()}
                     </div>
                     <div className="text-left">
@@ -628,25 +628,25 @@ export default function Navbar() {
                   <Link
                     to="/track"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2.5 bg-stone-50 hover:bg-[#E7FFE4] hover:text-[#008000] rounded-2xl text-xs font-bold text-stone-800 text-center flex flex-col items-center justify-center gap-1 transition-colors"
+                    className="p-2.5 bg-stone-50 hover:bg-[#ECF9E5] hover:text-[#409715] rounded-2xl text-xs font-bold text-stone-800 text-center flex flex-col items-center justify-center gap-1 transition-colors"
                   >
-                    <Truck className="w-4 h-4 text-[#008000]" />
+                    <Truck className="w-4 h-4 text-[#409715]" />
                     <span className="text-[11px]">Track</span>
                   </Link>
                   <Link
                     to="/orders"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2.5 bg-stone-50 hover:bg-[#E7FFE4] hover:text-[#008000] rounded-2xl text-xs font-bold text-stone-800 text-center flex flex-col items-center justify-center gap-1 transition-colors"
+                    className="p-2.5 bg-stone-50 hover:bg-[#ECF9E5] hover:text-[#409715] rounded-2xl text-xs font-bold text-stone-800 text-center flex flex-col items-center justify-center gap-1 transition-colors"
                   >
-                    <Package className="w-4 h-4 text-[#008000]" />
+                    <Package className="w-4 h-4 text-[#409715]" />
                     <span className="text-[11px]">Orders</span>
                   </Link>
                   <Link
                     to="/returns"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2.5 bg-stone-50 hover:bg-[#E7FFE4] hover:text-[#008000] rounded-2xl text-xs font-bold text-stone-800 text-center flex flex-col items-center justify-center gap-1 transition-colors"
+                    className="p-2.5 bg-stone-50 hover:bg-[#ECF9E5] hover:text-[#409715] rounded-2xl text-xs font-bold text-stone-800 text-center flex flex-col items-center justify-center gap-1 transition-colors"
                   >
-                    <RotateCcw className="w-4 h-4 text-[#008000]" />
+                    <RotateCcw className="w-4 h-4 text-[#409715]" />
                     <span className="text-[11px]">Returns</span>
                   </Link>
                 </div>
@@ -658,7 +658,7 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   setIsAuthOpen(true);
                 }}
-                className="w-full flex items-center justify-center gap-2 p-3 bg-[#008000] hover:bg-[#003403] text-white rounded-2xl text-xs font-bold shadow-xs cursor-pointer transition-colors"
+                className="w-full flex items-center justify-center gap-2 p-3 bg-[#409715] hover:bg-[#1D4708] text-white rounded-2xl text-xs font-bold shadow-xs cursor-pointer transition-colors"
               >
                 <User className="w-4 h-4" />
                 <span>Sign In / Register</span>
@@ -675,7 +675,7 @@ export default function Navbar() {
                   key={cat.id || idx}
                   to={cat.target_link}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between p-2.5 rounded-xl text-xs font-bold text-stone-700 hover:bg-[#E7FFE4] hover:text-[#008000] transition-colors"
+                  className="flex items-center justify-between p-2.5 rounded-xl text-xs font-bold text-stone-700 hover:bg-[#ECF9E5] hover:text-[#409715] transition-colors"
                 >
                   <span>{cat.name}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-stone-400" />
@@ -684,10 +684,10 @@ export default function Navbar() {
               <Link
                 to="/shop"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between p-2.5 rounded-xl text-xs font-bold text-[#008000] bg-[#E7FFE4] transition-colors"
+                className="flex items-center justify-between p-2.5 rounded-xl text-xs font-bold text-[#409715] bg-[#ECF9E5] transition-colors"
               >
                 <span>Shop All Products</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#008000]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#409715]" />
               </Link>
             </div>
           </div>
@@ -705,7 +705,7 @@ export default function Navbar() {
                 className="group flex flex-col items-center text-center cursor-pointer transition-transform duration-200 hover:-translate-y-0.5"
               >
                 {/* Circular Product Thumbnail with fine warm ring border */}
-                <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-[82px] lg:h-[82px] rounded-full p-[3px] bg-white border border-[#E8DFD5] group-hover:border-[#008000] shadow-2xs group-hover:shadow-md transition-all duration-300 group-hover:scale-105 shrink-0 flex items-center justify-center">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-[82px] lg:h-[82px] rounded-full p-[3px] bg-white border border-[#E8DFD5] group-hover:border-[#409715] shadow-2xs group-hover:shadow-md transition-all duration-300 group-hover:scale-105 shrink-0 flex items-center justify-center">
                   <div className="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
                     {cat.image ? (
                       <img
@@ -715,7 +715,7 @@ export default function Navbar() {
                         loading="eager"
                       />
                     ) : (
-                      <div className="w-full h-full rounded-full bg-emerald-50 text-[#008000] flex items-center justify-center font-bold text-xs sm:text-sm">
+                      <div className="w-full h-full rounded-full bg-emerald-50 text-[#409715] flex items-center justify-center font-bold text-xs sm:text-sm">
                         {cat.name.charAt(0)}
                       </div>
                     )}
@@ -723,7 +723,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Centered Category Label */}
-                <span className="mt-2 text-xs sm:text-[13px] font-semibold text-stone-800 group-hover:text-[#008000] transition-colors leading-tight text-center max-w-[85px] sm:max-w-[95px] line-clamp-2">
+                <span className="mt-2 text-xs sm:text-[13px] font-semibold text-stone-800 group-hover:text-[#409715] transition-colors leading-tight text-center max-w-[85px] sm:max-w-[95px] line-clamp-2">
                   {cat.name}
                 </span>
               </Link>
@@ -734,10 +734,10 @@ export default function Navbar() {
               to="/shop"
               className="group flex flex-col items-center text-center cursor-pointer transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-[82px] lg:h-[82px] rounded-full bg-[#008000] hover:bg-[#003403] text-white flex items-center justify-center shadow-xs hover:shadow-md transition-all duration-300 group-hover:scale-105 shrink-0 border border-[#008000]">
+              <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-[82px] lg:h-[82px] rounded-full bg-[#409715] hover:bg-[#1D4708] text-white flex items-center justify-center shadow-xs hover:shadow-md transition-all duration-300 group-hover:scale-105 shrink-0 border border-[#409715]">
                 <LayoutGrid className="w-6 h-6 sm:w-7 sm:h-7 text-white stroke-[2]" />
               </div>
-              <span className="mt-2 text-xs sm:text-[13px] font-semibold text-stone-800 group-hover:text-[#008000] transition-colors leading-tight text-center">
+              <span className="mt-2 text-xs sm:text-[13px] font-semibold text-stone-800 group-hover:text-[#409715] transition-colors leading-tight text-center">
                 Shop all
               </span>
             </Link>

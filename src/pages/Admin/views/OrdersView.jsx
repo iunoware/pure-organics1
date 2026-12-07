@@ -591,7 +591,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
             activeTab === "all_orders"
-              ? "bg-[#003403] text-[#29FE1D]"
+              ? "bg-[#1D4708] text-[#86D957]"
               : activeTab === "returns_refund"
               ? "bg-amber-900 text-amber-400"
               : "bg-rose-900 text-rose-400"
@@ -634,7 +634,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                   : "text-stone-600 hover:text-stone-900"
               }`}
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#29FE1D]" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#86D957]" />
               <span>All Orders</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20">
                 {orders.length}
@@ -756,7 +756,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                     : "bg-stone-50 text-stone-600 hover:bg-stone-100 hover:text-stone-900 border border-stone-200"
                 }`}
               >
-                <ShoppingBag className="w-4 h-4 text-[#008000]" />
+                <ShoppingBag className="w-4 h-4 text-[#409715]" />
                 <span>All Orders</span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold bg-white/20 text-white">
                   {orders.length}
@@ -767,7 +767,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 onClick={() => setOrderSegment("cod")}
                 className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                   orderSegment === "cod"
-                    ? "bg-[#008000] text-white shadow-sm ring-2 ring-[#5BFF50]/30"
+                    ? "bg-[#409715] text-white shadow-sm ring-2 ring-[#86D957]/30"
                     : "bg-stone-50 text-stone-600 hover:bg-stone-100 hover:text-stone-900 border border-stone-200"
                 }`}
               >
@@ -782,7 +782,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 onClick={() => setOrderSegment("district")}
                 className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                   orderSegment === "district"
-                    ? "bg-[#008000] text-white shadow-sm ring-2 ring-[#5BFF50]/30"
+                    ? "bg-[#409715] text-white shadow-sm ring-2 ring-[#86D957]/30"
                     : "bg-stone-50 text-stone-600 hover:bg-stone-100 hover:text-stone-900 border border-stone-200"
                 }`}
               >
@@ -797,7 +797,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 onClick={() => setOrderSegment("delivery_partner")}
                 className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                   orderSegment === "delivery_partner"
-                    ? "bg-[#008000] text-white shadow-sm ring-2 ring-[#5BFF50]/30"
+                    ? "bg-[#409715] text-white shadow-sm ring-2 ring-[#86D957]/30"
                     : "bg-stone-50 text-stone-600 hover:bg-stone-100 hover:text-stone-900 border border-stone-200"
                 }`}
               >
@@ -849,18 +849,18 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                   onClick={() => setSelectedPartnerFilter(selectedPartnerFilter === grp.partner ? "all" : grp.partner)}
                   className={`p-4 rounded-3xl border transition-all cursor-pointer shadow-2xs ${
                     selectedPartnerFilter === grp.partner
-                      ? "bg-stone-900 text-white border-stone-900 ring-2 ring-[#5BFF50]/40"
+                      ? "bg-stone-900 text-white border-stone-900 ring-2 ring-[#86D957]/40"
                       : "bg-white text-stone-800 border-stone-200 hover:border-stone-400"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <Truck className={`w-4 h-4 ${selectedPartnerFilter === grp.partner ? "text-[#5BFF50]" : "text-[#008000]"}`} />
+                    <Truck className={`w-4 h-4 ${selectedPartnerFilter === grp.partner ? "text-[#86D957]" : "text-[#409715]"}`} />
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-stone-100 text-stone-700">
                       {grp.orders.length} orders
                     </span>
                   </div>
                   <p className="text-xs font-extrabold mt-2 truncate">{grp.partner}</p>
-                  <p className={`text-[11px] font-mono font-bold mt-1 ${selectedPartnerFilter === grp.partner ? "text-[#5BFF50]" : "text-[#008000]"}`}>
+                  <p className={`text-[11px] font-mono font-bold mt-1 ${selectedPartnerFilter === grp.partner ? "text-[#86D957]" : "text-[#409715]"}`}>
                     ₹{grp.totalAmount.toLocaleString("en-IN")}
                   </p>
                 </div>
@@ -874,7 +874,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
               <div className="bg-white p-5 rounded-3xl border border-stone-200 shadow-xs space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-2xl bg-emerald-100 text-[#008000] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-2xl bg-emerald-100 text-[#409715] flex items-center justify-center">
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div>
@@ -889,7 +889,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
 
                   {selectedDistrict !== "All Districts" ? (
                     <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-full bg-[#E7FFE4] text-[#008000] text-xs font-bold border border-[#CAFFC4] flex items-center gap-1.5">
+                      <span className="px-3 py-1 rounded-full bg-[#ECF9E5] text-[#409715] text-xs font-bold border border-[#D8F2CA] flex items-center gap-1.5">
                         <span>Viewing: {selectedDistrict}</span>
                         <button
                           onClick={() => setSelectedDistrict("All Districts")}
@@ -916,7 +916,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                       placeholder="Search among all 38 TN Districts (e.g., Chennai, Madurai, Tiruchirappalli, Salem, Coimbatore)..."
                       value={districtSearchQuery}
                       onChange={(e) => setDistrictSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-8 py-2.5 bg-stone-50 border border-stone-200 rounded-2xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#008000] focus:bg-white transition-all"
+                      className="w-full pl-9 pr-8 py-2.5 bg-stone-50 border border-stone-200 rounded-2xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715] focus:bg-white transition-all"
                     />
                     {districtSearchQuery && (
                       <button
@@ -945,7 +945,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                       onClick={() => setDistrictViewFilter("active")}
                       className={`px-3.5 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
                         districtViewFilter === "active"
-                          ? "bg-[#008000] text-white shadow-2xs"
+                          ? "bg-[#409715] text-white shadow-2xs"
                           : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                       }`}
                     >
@@ -979,7 +979,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                         onClick={() => setSelectedDistrict(isSelected ? "All Districts" : dist)}
                         className={`p-3 rounded-2xl border text-left transition-all duration-150 cursor-pointer relative group ${
                           isSelected
-                            ? "bg-[#008000] text-white border-[#008000] shadow-md ring-2 ring-[#5BFF50]/50"
+                            ? "bg-[#409715] text-white border-[#409715] shadow-md ring-2 ring-[#86D957]/50"
                             : hasOrders
                             ? "bg-emerald-50/70 border-emerald-200 text-stone-900 hover:border-emerald-400 hover:bg-emerald-100/60 shadow-2xs"
                             : "bg-stone-50/80 border-stone-200/80 text-stone-600 hover:border-stone-300 hover:bg-stone-100/70 opacity-75"
@@ -994,7 +994,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                               isSelected
                                 ? "bg-white/25 text-white"
                                 : hasOrders
-                                ? "bg-[#008000] text-white"
+                                ? "bg-[#409715] text-white"
                                 : "bg-stone-200 text-stone-500"
                             }`}
                           >
@@ -1004,9 +1004,9 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                         <p
                           className={`text-[11px] font-mono font-bold mt-1 ${
                             isSelected
-                              ? "text-[#CAFFC4]"
+                              ? "text-[#D8F2CA]"
                               : hasOrders
-                              ? "text-[#008000]"
+                              ? "text-[#409715]"
                               : "text-stone-400"
                           }`}
                         >
@@ -1024,7 +1024,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
           {orderSegment !== "district" && (
             <div className="bg-white p-3.5 rounded-3xl border border-stone-200 shadow-xs flex items-center justify-between gap-3 overflow-x-auto scrollbar-none">
               <div className="flex items-center gap-2 shrink-0">
-                <MapPin className="w-4 h-4 text-[#008000]" />
+                <MapPin className="w-4 h-4 text-[#409715]" />
                 <span className="text-xs font-bold text-stone-800">Quick District Filter:</span>
               </div>
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
@@ -1049,13 +1049,13 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                       onClick={() => setSelectedDistrict(dist)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                         isSelected
-                          ? "bg-[#008000] text-white shadow-2xs ring-1 ring-[#5BFF50]/40"
+                          ? "bg-[#409715] text-white shadow-2xs ring-1 ring-[#86D957]/40"
                           : "bg-stone-50 text-stone-600 hover:bg-stone-100 hover:text-stone-900 border border-stone-200"
                       }`}
                     >
                       <span>{dist}</span>
                       <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        isSelected ? "bg-white/20 text-white" : "bg-emerald-100 text-[#008000]"
+                        isSelected ? "bg-white/20 text-white" : "bg-emerald-100 text-[#409715]"
                       }`}>
                         {count}
                       </span>
@@ -1096,7 +1096,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 placeholder="Search by ID, name, phone, district..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
               />
             </div>
           </div>
@@ -1105,7 +1105,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
           <div className="bg-white rounded-3xl border border-stone-200 shadow-xs overflow-hidden">
             {filteredOrders.length === 0 ? (
               <div className="p-12 text-center text-stone-400">
-                <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#008000]" />
+                <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#409715]" />
                 <p className="text-base font-bold text-stone-700">No Orders Match Filter Criteria</p>
                 <p className="text-xs text-stone-500 mt-1">
                   Try adjusting the district filter, payment segment, or search query.
@@ -1146,7 +1146,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                       return (
                         <tr key={safeRowKey} className="hover:bg-stone-50/60 transition-colors">
                           <td className="py-3.5 px-4">
-                            <span className="font-extrabold text-[#008000] font-mono">{trackingId}</span>
+                            <span className="font-extrabold text-[#409715] font-mono">{trackingId}</span>
                             <p className="text-[11px] text-stone-400 mt-0.5 flex items-center gap-1">
                               <Calendar className="w-3 h-3" />
                               {date}
@@ -1176,7 +1176,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                             <select
                               value={partner}
                               onChange={(e) => handlePartnerChange(order.id, e.target.value)}
-                              className="text-xs font-bold px-2.5 py-1 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 cursor-pointer focus:outline-none focus:border-[#008000]"
+                              className="text-xs font-bold px-2.5 py-1 rounded-xl bg-stone-50 border border-stone-200 text-stone-800 cursor-pointer focus:outline-none focus:border-[#409715]"
                             >
                               {DELIVERY_PARTNERS.map((p) => (
                                 <option key={p} value={p}>{p}</option>
@@ -1367,7 +1367,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 placeholder="Search return by ID, order, name..."
                 value={returnSearchQuery}
                 onChange={(e) => setReturnSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
               />
             </div>
           </div>
@@ -1406,7 +1406,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                       return (
                         <tr key={ret.id} className="hover:bg-stone-50/60 transition-colors">
                           <td className="py-3.5 px-4">
-                            <span className="font-extrabold text-[#008000] font-mono">#RET-{ret.id}</span>
+                            <span className="font-extrabold text-[#409715] font-mono">#RET-{ret.id}</span>
                             <p className="text-[11px] text-stone-400 mt-0.5">{date}</p>
                           </td>
 
@@ -1419,7 +1419,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                           </td>
 
                           <td className="py-3.5 px-4">
-                            <span className="font-bold text-[#008000] font-mono">Order #{ret.order_id}</span>
+                            <span className="font-bold text-[#409715] font-mono">Order #{ret.order_id}</span>
                             <p className="text-xs font-bold text-stone-900 mt-0.5">{ret.reason}</p>
                             {ret.description && (
                               <p className="text-[11px] text-stone-500 line-clamp-1 italic mt-0.5">"{ret.description}"</p>
@@ -1435,7 +1435,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                                     key={idx}
                                     type="button"
                                     onClick={() => setProofLightboxImage(imgUrl)}
-                                    className="w-10 h-10 rounded-xl overflow-hidden border border-stone-200 hover:ring-2 hover:ring-[#008000] transition-all cursor-pointer shrink-0"
+                                    className="w-10 h-10 rounded-xl overflow-hidden border border-stone-200 hover:ring-2 hover:ring-[#409715] transition-all cursor-pointer shrink-0"
                                   >
                                     <img src={imgUrl} alt="Damage Proof" className="w-full h-full object-cover" />
                                   </button>
@@ -1623,7 +1623,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 placeholder="Search cart by customer, phone, email..."
                 value={abandonedSearchQuery}
                 onChange={(e) => setAbandonedSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
               />
             </div>
           </div>
@@ -1632,7 +1632,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
           <div className="bg-white rounded-3xl border border-stone-200 shadow-xs overflow-hidden">
             {filteredAbandonedCarts.length === 0 ? (
               <div className="p-12 text-center text-stone-400">
-                <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#008000]" />
+                <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#409715]" />
                 <p className="text-base font-bold text-stone-700">No Abandoned Checkouts</p>
                 <p className="text-xs text-stone-500 mt-1">All customers completed their checkout successfully!</p>
               </div>
@@ -1811,7 +1811,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 rows={6}
                 value={waCustomMessage}
                 onChange={(e) => setWaCustomMessage(e.target.value)}
-                className="w-full p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono text-stone-800 focus:outline-none focus:border-[#409715]"
               />
             </div>
 
@@ -1842,7 +1842,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-stone-200 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <div>
-                <span className="text-xs font-extrabold text-[#008000] uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-[#409715] uppercase tracking-wider">
                   Order Details
                 </span>
                 <h3 className="font-extrabold text-stone-900 text-lg">
@@ -1867,7 +1867,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
               <div>
                 <p className="font-bold text-stone-500 uppercase tracking-wider text-[10px]">District & Address</p>
                 <p className="text-stone-800 mt-1 leading-relaxed">
-                  <span className="font-bold text-[#008000] block">{selectedOrder.district || "Tirunelveli"}</span>
+                  <span className="font-bold text-[#409715] block">{selectedOrder.district || "Tirunelveli"}</span>
                   {selectedOrder.customer_address}
                 </p>
               </div>
@@ -1897,7 +1897,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
             </div>
 
             {/* Total and Payment */}
-            <div className="flex items-center justify-between p-4 bg-[#E7FFE4] rounded-2xl border border-[#CAFFC4] text-xs">
+            <div className="flex items-center justify-between p-4 bg-[#ECF9E5] rounded-2xl border border-[#D8F2CA] text-xs">
               <div>
                 <p className="text-[10px] uppercase font-bold text-emerald-800">Payment & Logistics</p>
                 <p className="font-bold text-emerald-950 mt-0.5">{selectedOrder.payment_method}</p>
@@ -1905,7 +1905,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
               </div>
               <div className="text-right">
                 <p className="text-[10px] uppercase font-bold text-emerald-800">Total Payable</p>
-                <p className="text-lg font-black text-[#008000] font-mono">
+                <p className="text-lg font-black text-[#409715] font-mono">
                   ₹{(selectedOrder.total_amount || 0).toLocaleString("en-IN")}
                 </p>
               </div>
@@ -2002,7 +2002,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                   <select
                     value={assignedPickupCourier}
                     onChange={(e) => setAssignedPickupCourier(e.target.value)}
-                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800 focus:outline-none focus:border-[#008000]"
+                    className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800 focus:outline-none focus:border-[#409715]"
                   >
                     {DELIVERY_PARTNERS.map((p) => (
                       <option key={p} value={p}>{p}</option>
@@ -2085,7 +2085,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 placeholder="Log package seal status, physical bottle condition, weight check..."
                 value={qcNotesInput}
                 onChange={(e) => setQcNotesInput(e.target.value)}
-                className="w-full p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
               />
             </div>
 
@@ -2136,7 +2136,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
               <select
                 value={refundMethodSelected}
                 onChange={(e) => setRefundMethodSelected(e.target.value)}
-                className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800 focus:outline-none focus:border-[#409715]"
               >
                 <option value="Store Credit">Store Credit / Platform Wallet</option>
                 <option value="Payment Gateway">Automated Payment Gateway (Razorpay Instant)</option>
@@ -2161,7 +2161,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 value={refundRefInput}
                 onChange={(e) => setRefundRefInput(e.target.value)}
                 placeholder="e.g. UTR-998810234 or rzp_ref_123"
-                className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-bold text-stone-800 focus:outline-none focus:border-[#409715]"
               />
             </div>
 
@@ -2244,7 +2244,7 @@ export default function OrdersView({ subTab = "all_orders", onTabChange, showToa
                 value={cartNotesInput}
                 onChange={(e) => setCartNotesInput(e.target.value)}
                 placeholder="e.g. Spoke with customer. They asked for 5L wood-pressed groundnut oil combo discount; promised to complete order by evening."
-                className="w-full p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#008000]"
+                className="w-full p-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:border-[#409715]"
               />
             </div>
 

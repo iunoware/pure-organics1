@@ -207,7 +207,7 @@ export default function ProductCard({ product, onAddToCart, isAdded: externalIsA
           </div>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-emerald-800 bg-gradient-to-br from-emerald-50/70 to-emerald-100/40 rounded-2xl">
-            <Droplets className="w-8 h-8 text-[#008000] stroke-[1.5] mb-1 group-hover:scale-110 transition-transform" />
+            <Droplets className="w-8 h-8 text-[#409715] stroke-[1.5] mb-1 group-hover:scale-110 transition-transform" />
             <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider">
               {product.category || "Organic"}
             </span>
@@ -236,7 +236,7 @@ export default function ProductCard({ product, onAddToCart, isAdded: externalIsA
 
           {/* English Product Title in Serif */}
           <h3
-            className="font-serif font-bold text-stone-900 text-lg sm:text-xl leading-snug line-clamp-1 mb-2.5 group-hover:text-[#008000] transition-colors"
+            className="font-serif font-bold text-stone-900 text-lg sm:text-xl leading-snug line-clamp-1 mb-2.5 group-hover:text-[#409715] transition-colors"
             title={product.name}
           >
             {displayName || product.name}
@@ -259,8 +259,8 @@ export default function ProductCard({ product, onAddToCart, isAdded: externalIsA
                     }}
                     className={`px-3 py-0.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#008000] text-white shadow-sm shadow-emerald-800/30 scale-105 border border-[#008000]"
-                        : "glass-pill text-emerald-950 hover:border-[#008000] hover:text-[#008000]"
+                        ? "bg-[#409715] text-white shadow-sm shadow-emerald-800/30 scale-105 border border-[#409715]"
+                        : "glass-pill text-emerald-950 hover:border-[#409715] hover:text-[#409715]"
                     }`}
                   >
                     {shortLabel}
@@ -283,7 +283,7 @@ export default function ProductCard({ product, onAddToCart, isAdded: externalIsA
           {/* Price & Savings Block */}
           <div className="flex flex-col">
             <div className="flex items-baseline gap-1.5 leading-none">
-              <span className="text-xl sm:text-2xl font-black text-[#008000] font-sans">
+              <span className="text-xl sm:text-2xl font-black text-[#409715] font-sans">
                 ₹{price}
               </span>
               {strikePrice > price && (
@@ -294,11 +294,11 @@ export default function ProductCard({ product, onAddToCart, isAdded: externalIsA
             </div>
             {discountPercent > 0 && (
               <div className="flex items-center gap-1.5 mt-1.5">
-                <span className="bg-[#E7FFE4]/90 backdrop-blur-md text-[#008000] border border-[#008000]/30 font-black text-[10px] px-2 py-0.5 rounded-md uppercase tracking-wider shadow-2xs">
+                <span className="bg-[#ECF9E5]/90 backdrop-blur-md text-[#409715] border border-[#409715]/30 font-black text-[10px] px-2 py-0.5 rounded-md uppercase tracking-wider shadow-2xs">
                   {discountPercent}% OFF
                 </span>
                 {savings > 0 && (
-                  <span className="text-[#008000] font-bold text-xs">
+                  <span className="text-[#409715] font-bold text-xs">
                     Save ₹{savings}
                   </span>
                 )}
@@ -311,7 +311,7 @@ export default function ProductCard({ product, onAddToCart, isAdded: externalIsA
             type="button"
             onClick={handleAdd}
             disabled={isOutOfStock}
-            className="inline-flex items-center justify-center gap-1 bg-[#008000] hover:bg-[#076D08] text-white px-5 py-2 rounded-full font-bold text-sm shadow-md shadow-emerald-700/30 hover:shadow-lg transition-all active:scale-95 cursor-pointer disabled:bg-stone-200 disabled:text-stone-400 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-1 bg-[#409715] hover:bg-[#337A10] text-white px-5 py-2 rounded-full font-bold text-sm shadow-md shadow-emerald-700/30 hover:shadow-lg transition-all active:scale-95 cursor-pointer disabled:bg-stone-200 disabled:text-stone-400 disabled:cursor-not-allowed"
           >
             {isAdded ? (
               <>

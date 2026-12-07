@@ -35,7 +35,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
         {/* Modal Header */}
         <div className="p-6 sm:p-8 bg-gradient-to-b from-[#E2F2E2] to-[#FBF9F5] border-b border-stone-200">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#008000] bg-white px-2.5 py-0.5 rounded-full border border-emerald-300 shadow-2xs">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#409715] bg-white px-2.5 py-0.5 rounded-full border border-emerald-300 shadow-2xs">
               Verified Purity Ledger
             </span>
             <span className="text-[10px] font-mono text-stone-500">
@@ -48,7 +48,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
             className="text-2xl sm:text-3xl font-medium text-stone-950 tracking-tight leading-tight"
           >
             Zero Adulteration.{" "}
-            <span className="text-[#008000] italic font-normal">
+            <span className="text-[#409715] italic font-normal">
               100% Certified Mara Chekku.
             </span>
           </h2>
@@ -64,13 +64,13 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
           {/* 1. NABL Lab Report */}
           <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#008000] flex items-center justify-center shrink-0 border border-emerald-200">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#409715] flex items-center justify-center shrink-0 border border-emerald-200">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
                 <h4 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
                   <span>NABL Accredited Lab Analysis</span>
-                  <CheckCircle2 className="w-4 h-4 text-[#008000]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#409715]" />
                 </h4>
                 <p className="text-xs text-stone-500 mt-0.5">
                   Zero mineral oil • Free fatty acids &lt; 1.2% • Peroxide value &lt; 5 meq/kg
@@ -79,13 +79,13 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
                   <span className="text-[9px] font-mono bg-stone-100 text-stone-700 px-2 py-0.5 rounded border border-stone-200">
                     Test Standard: FSSAI-2024
                   </span>
-                  <span className="text-[9px] font-mono bg-emerald-50 text-[#008000] px-2 py-0.5 rounded border border-emerald-200 font-bold">
+                  <span className="text-[9px] font-mono bg-emerald-50 text-[#409715] px-2 py-0.5 rounded border border-emerald-200 font-bold">
                     100% Negative for Argemone Oil
                   </span>
                 </div>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold text-[#008000] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
+            <span className="text-xs font-mono font-bold text-[#409715] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
               PASSED
             </span>
           </div>
@@ -99,7 +99,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
               <div>
                 <h4 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
                   <span>Sub-38°C True Cold Press Guarantee</span>
-                  <CheckCircle2 className="w-4 h-4 text-[#008000]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#409715]" />
                 </h4>
                 <p className="text-xs text-stone-500 mt-0.5">
                   Albizia lebbeck (Vaagai) wood absorbs heat during crushing.
@@ -115,7 +115,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
                 </div>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold text-[#008000] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
+            <span className="text-xs font-mono font-bold text-[#409715] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
               CERTIFIED
             </span>
           </div>
@@ -129,7 +129,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
               <div>
                 <h4 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
                   <span>FSSAI Licensed & Inspected Facility</span>
-                  <CheckCircle2 className="w-4 h-4 text-[#008000]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#409715]" />
                 </h4>
                 <p className="text-xs text-stone-500 mt-0.5">
                   License No: 12423008000451 • Tamil Nadu Food Safety and Standards Authority
@@ -144,7 +144,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
                 </div>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold text-[#008000] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
+            <span className="text-xs font-mono font-bold text-[#409715] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
               VERIFIED
             </span>
           </div>
@@ -158,7 +158,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
               <div>
                 <h4 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
                   <span>Direct Farmer Origin • Erode & Kangeyam</span>
-                  <CheckCircle2 className="w-4 h-4 text-[#008000]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#409715]" />
                 </h4>
                 <p className="text-xs text-stone-500 mt-0.5">
                   Native TMV-7 groundnuts and Karuppu Ellu directly sourced from regional farming clusters.
@@ -173,7 +173,7 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
                 </div>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold text-[#008000] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
+            <span className="text-xs font-mono font-bold text-[#409715] bg-[#E2F2E2] px-3 py-1 rounded-full whitespace-nowrap self-end sm:self-center">
               SINGLE ORIGIN
             </span>
           </div>
@@ -182,13 +182,13 @@ export default function PurityCertificateModal({ isOpen, onClose }) {
         {/* Footer with verification statement */}
         <div className="p-4 sm:p-6 bg-stone-100 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-600">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#008000]" />
+            <ShieldCheck className="w-4 h-4 text-[#409715]" />
             <span>Guaranteed 100% pure cold-pressed mara chekku oil.</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2 rounded-full bg-[#003403] hover:bg-[#008000] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+            className="w-full sm:w-auto px-5 py-2 rounded-full bg-[#1D4708] hover:bg-[#409715] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
           >
             Close Certificate
           </button>

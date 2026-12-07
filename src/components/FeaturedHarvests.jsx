@@ -51,10 +51,13 @@ export default function FeaturedHarvests({ featuredProducts = [], products: prop
         </div>
       </SectionHeading>
 
-      {/* Product Grid - Compact, centered, refined shop card sizing */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 justify-items-center max-w-4xl mx-auto">
+      {/* Product Cards: Horizontal swipe slider on mobile (<md), unchanged grid on tablet/laptop */}
+      <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-4 scrollbar-none md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:justify-items-center md:max-w-4xl md:mx-auto md:px-0 md:pt-0 md:pb-0 md:overflow-visible">
         {displayProducts.map((product) => (
-          <div key={product.id} className="w-full max-w-[280px] sm:max-w-[300px]">
+          <div
+            key={product.id}
+            className="w-[78vw] max-w-[290px] sm:w-[46vw] sm:max-w-[300px] shrink-0 snap-start md:w-full md:max-w-[300px] md:shrink flex [&>*]:w-full [&>*]:h-full"
+          >
             <ProductCard product={product} />
           </div>
         ))}

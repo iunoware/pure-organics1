@@ -193,18 +193,27 @@ export default function ShopOurBestSellers() {
             ))}
           </div>
 
-          {/* Product Cards Grid with Glassmorphic Green Product Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          {/* Product Cards: Horizontal swipe slider on mobile (<md), unchanged grid on tablet/laptop */}
+          <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-4 scrollbar-none md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:mx-0 md:px-0 md:pt-0 md:pb-0 md:overflow-visible">
             {bestSellerList.length > 0
               ? bestSellerList.map((product) => (
-                  <ProductCard
+                  <div
                     key={product.id}
-                    product={product}
-                    onAddToCart={addToCart}
-                  />
+                    className="w-[78vw] max-w-[290px] sm:w-[46vw] sm:max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink flex [&>*]:w-full [&>*]:h-full"
+                  >
+                    <ProductCard
+                      product={product}
+                      onAddToCart={addToCart}
+                    />
+                  </div>
                 ))
               : [1, 2, 3, 4].map((slot) => (
-                  <BestSellerSlotFrame key={slot} slotNumber={slot} />
+                  <div
+                    key={slot}
+                    className="w-[78vw] max-w-[290px] sm:w-[46vw] sm:max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink flex [&>*]:w-full [&>*]:h-full"
+                  >
+                    <BestSellerSlotFrame slotNumber={slot} />
+                  </div>
                 ))}
           </div>
 

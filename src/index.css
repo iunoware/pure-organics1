@@ -221,3 +221,12 @@ input[type="number"] {
 .animate-partner-scroll:hover {
   animation-play-state: paused !important;
 }
+
+/* Hide horizontal scrollbar cleanly on mobile swipe carousels */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

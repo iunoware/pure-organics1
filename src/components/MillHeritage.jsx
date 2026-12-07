@@ -28,7 +28,7 @@ const DEFAULT_STAGES = [
     tag: "Native Harvest",
     desc: "Native TMV-7 groundnuts and black sesame sun-dried on clean cotton mats under open Tamil Nadu sunlight to reach natural 6% seed moisture.",
     image: img3,
-    archClass: "md:translate-y-6 lg:translate-y-12",
+    archClass: "translate-y-3 sm:translate-y-5 md:translate-y-6 lg:translate-y-12",
   },
   {
     step: "02",
@@ -36,7 +36,7 @@ const DEFAULT_STAGES = [
     tag: "Sub-38°C Cold",
     desc: "Crushed slowly in solid Albizia lebbeck (Vaagai) wood mortars rotating at 14 RPM below 38°C to retain vital antioxidants and natural aroma.",
     image: img4,
-    archClass: "md:-translate-y-2 lg:-translate-y-4",
+    archClass: "-translate-y-1.5 sm:-translate-y-2 md:-translate-y-2 lg:-translate-y-4",
   },
   {
     step: "03",
@@ -44,7 +44,7 @@ const DEFAULT_STAGES = [
     tag: "4 Days Rest",
     desc: "No chemical bleaching or high-speed centrifuges. Natural gravity sedimentation for 48 hours in stillness preserves pure nutritional richness.",
     image: img2,
-    archClass: "md:-translate-y-2 lg:-translate-y-4",
+    archClass: "-translate-y-1.5 sm:-translate-y-2 md:-translate-y-2 lg:-translate-y-4",
   },
   {
     step: "04",
@@ -52,7 +52,7 @@ const DEFAULT_STAGES = [
     tag: "Fresh Batch",
     desc: "Poured by hand into UV-resistant glass bottles to shield living enzymes from oxidation and keep oil pure until it reaches your kitchen.",
     image: img1,
-    archClass: "md:translate-y-6 lg:translate-y-12",
+    archClass: "translate-y-3 sm:translate-y-5 md:translate-y-6 lg:translate-y-12",
   },
 ];
 
@@ -167,16 +167,16 @@ export default function MillHeritage() {
       ref={sectionRef}
       className="relative w-full bg-[#FAF9F5] border-y border-stone-200/90 pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-14 sm:pb-18 md:pb-24 lg:pb-28 overflow-hidden select-none font-sans"
     >
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 1. STATIONARY 4-CARD CANOPY ARCH (Responsive for Mobiles, Tablets, Laptops) */}
-        <div className="w-full flex justify-center pb-8 sm:pb-12 md:pb-14">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 md:gap-5 lg:gap-6 w-full max-w-5xl items-center justify-items-center">
+      <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
+        {/* 1. STATIONARY 4-CARD CANOPY ARCH (Consistent 4-card arched row across Mobiles, Tablets, Laptops) */}
+        <div className="w-full flex justify-center pt-2 pb-8 sm:pt-3 sm:pb-12 md:pt-0 md:pb-14">
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-3.5 md:gap-5 lg:gap-6 w-full max-w-5xl items-center justify-items-center">
             {stages.map((card, idx) => {
               return (
                 <div
                   key={card.step || idx}
                   onClick={() => setActiveModalCard(card)}
-                  className={`relative w-full max-w-[245px] h-64 sm:h-80 md:h-92 lg:h-[400px] rounded-[1.6rem] sm:rounded-[2.2rem] md:rounded-[2.6rem] overflow-hidden shadow-lg border border-stone-200/90 hover:border-[#008000]/60 bg-stone-100 group transition-all duration-500 ease-out hover:scale-[1.025] hover:shadow-2xl hover:ring-4 hover:ring-[#008000]/15 ${
+                  className={`relative w-full max-w-[245px] h-40 min-[400px]:h-48 sm:h-64 md:h-92 lg:h-[400px] rounded-2xl sm:rounded-3xl md:rounded-[2.6rem] overflow-hidden shadow-lg border border-stone-200/90 hover:border-[#008000]/60 bg-stone-100 group transition-all duration-500 ease-out hover:scale-[1.025] hover:shadow-2xl hover:ring-4 hover:ring-[#008000]/15 ${
                     card.archClass
                   } cursor-pointer`}
                 >
@@ -219,17 +219,17 @@ export default function MillHeritage() {
 
                   {/* Top-Right Green-Themed Badge for Video or Reel */}
                   {card.isVideo && (
-                    <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1 bg-[#008000] text-white text-[9px] font-mono font-bold px-2.5 py-1 rounded-full shadow-xs border border-white/20">
-                      <Play className="w-2.5 h-2.5 fill-white" />
+                    <div className="absolute top-1.5 right-1.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-0.5 sm:gap-1 bg-[#008000] text-white text-[7px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-xs border border-white/20">
+                      <Play className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-white" />
                       <span>VIDEO</span>
                     </div>
                   )}
 
                   {card.isReel && (
-                    <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 bg-[#008000] hover:bg-[#003403] text-white text-[9px] font-mono font-bold px-2.5 py-1 rounded-full shadow-md border border-white/20 group-hover:scale-105 transition-transform">
-                      <InstagramIcon className="w-3 h-3 text-white" />
+                    <div className="absolute top-1.5 right-1.5 sm:top-3.5 sm:right-3.5 z-20 flex items-center gap-1 sm:gap-1.5 bg-[#008000] hover:bg-[#003403] text-white text-[7px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md border border-white/20 group-hover:scale-105 transition-transform">
+                      <InstagramIcon className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
                       <span>REEL</span>
-                      <Play className="w-2.5 h-2.5 fill-white" />
+                      <Play className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-white" />
                     </div>
                   )}
 
@@ -237,19 +237,19 @@ export default function MillHeritage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/25 to-transparent pointer-events-none" />
 
                   {/* Floating Craft Stage Label (Green theme) */}
-                  <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 md:p-5 text-left text-white flex flex-col justify-end gap-1 pointer-events-none z-10">
+                  <div className="absolute inset-x-0 bottom-0 p-1.5 sm:p-3.5 md:p-5 text-left text-white flex flex-col justify-end gap-0.5 sm:gap-1 pointer-events-none z-10">
                     <div className="flex items-center justify-between gap-1 w-full">
-                      <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">
+                      <span className="text-[8px] sm:text-[10px] md:text-[11px] font-mono uppercase tracking-wider sm:tracking-widest text-emerald-400 font-bold block truncate">
                         STAGE {card.step}
                       </span>
-                      <span className="text-[8px] sm:text-[9px] md:text-[10px] font-mono text-stone-100 bg-white/20 backdrop-blur-xs px-2 py-0.5 rounded-full border border-white/20">
+                      <span className="hidden sm:inline-block text-[8px] md:text-[10px] font-mono text-stone-100 bg-white/20 backdrop-blur-xs px-2 py-0.5 rounded-full border border-white/20 truncate max-w-[110px]">
                         {card.tag}
                       </span>
                     </div>
 
                     <h3
                       style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-                      className="text-sm sm:text-base md:text-lg lg:text-xl font-medium text-white tracking-tight leading-snug"
+                      className="text-[10px] min-[400px]:text-[11px] sm:text-base md:text-lg lg:text-xl font-medium text-white tracking-tight leading-tight sm:leading-snug line-clamp-2"
                     >
                       {card.title}
                     </h3>

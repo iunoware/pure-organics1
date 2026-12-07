@@ -669,14 +669,14 @@ export default function GiftingAndLists() {
             </div>
           </div>
 
-          {/* Fully Responsive Grid: 1 col on mobile, 2 col on tablet, 3 col on desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+          {/* Combo Cards: Horizontal swipe slider on mobile (<md), unchanged grid on tablet/laptop */}
+          <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 -mx-3 px-3 sm:-mx-6 sm:px-6 pt-1 pb-4 scrollbar-none md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:items-stretch md:mx-0 md:px-0 md:pt-0 md:pb-0 md:overflow-visible">
             {displayedCombos.map((combo) => {
               const comboImg = combo.image ? resolveImageUrl(combo.image) : "";
               return (
                 <div
                   key={combo.id}
-                  className="bg-white border border-stone-200/90 hover:border-[#008000] rounded-2xl p-4 sm:p-5 transition-all text-left shadow-xs hover:shadow-md flex flex-col justify-between group overflow-hidden"
+                  className="w-[82vw] max-w-[330px] sm:w-[48vw] sm:max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink bg-white border border-stone-200/90 hover:border-[#008000] rounded-2xl p-4 sm:p-5 transition-all text-left shadow-xs hover:shadow-md flex flex-col justify-between group overflow-hidden"
                 >
                   <div className="space-y-3 sm:space-y-4">
                     <div

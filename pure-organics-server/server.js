@@ -43,6 +43,8 @@ app.disable("x-powered-by");
 const allowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5174",
   "http://localhost:3000",
   "http://127.0.0.1:3000",
   "http://localhost:5000",
@@ -86,6 +88,7 @@ function generateAdminToken(user) {
       username: user.username,
       role: user.role,
       name: user.name,
+      portal: user.portal || "organics",
     },
     JWT_SECRET,
     { expiresIn: "7d" }
@@ -111,6 +114,26 @@ function verifyAdminToken(req, res, next) {
   }
   next();
 }
+
+app.use("/api/admin", (req, res, next) => {
+  if (req.path === "/login") return next();
+  const authHeader = req.headers.authorization || req.headers["x-admin-token"];
+  if (!authHeader) return next();
+  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : String(authHeader).trim();
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    if (decoded.portal && decoded.portal !== "organics") {
+      return res.status(403).json({
+        success: false,
+        message: "Forbidden: Seafood token cannot access Organics admin endpoints.",
+      });
+    }
+    req.adminUser = decoded;
+    return next();
+  } catch {
+    return res.status(401).json({ success: false, message: "Invalid or expired admin session token." });
+  }
+});
 
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
@@ -1252,16 +1275,19 @@ app.post("/api/admin/login", loginRateLimiter, async (req, res) => {
           username: user.username,
           role: normalizedRole,
           name: user.name,
+          portal: "organics",
         });
 
         return res.json({
           success: true,
+          portal: "organics",
           token,
           user: {
             id: user.id,
             name: user.name,
             username: user.username,
             role: normalizedRole,
+            portal: "organics",
             permissions,
             badge: user.badge || `Role: ${normalizedRole}`,
             phone: user.phone || "9487882321",
@@ -1287,21 +1313,95 @@ app.post("/api/admin/login", loginRateLimiter, async (req, res) => {
         username: cleanUser,
         role: normalizedRole,
         name: fallback.name,
+        portal: "organics",
       });
 
       return res.json({
         success: true,
+        portal: "organics",
         token,
         user: {
           id: fallback.id || (cleanUser === "owner" ? 1 : 2),
           name: fallback.name,
           username: cleanUser,
           role: normalizedRole,
+          portal: "organics",
           permissions,
           badge: `Role: ${normalizedRole}`,
           phone: fallback.phone,
         },
       });
+    }
+
+    // 3. Check Valam Seafood admin table (seafood_admin_users)
+    try {
+      const [seaRows] = await db.promise().query(
+        `SELECT u.id, u.name, u.username, u.password_hash, u.role_id, u.is_active,
+                r.role_key, r.role_name
+         FROM seafood_admin_users u
+         LEFT JOIN seafood_roles r ON u.role_id = r.id
+         WHERE LOWER(u.username) = ? LIMIT 1`,
+        [cleanUser]
+      );
+
+      if (seaRows && seaRows.length > 0) {
+        const seaUser = seaRows[0];
+        if (seaUser.is_active === 0) {
+          return res.status(403).json({ success: false, message: "This Seafood admin account is disabled." });
+        }
+        const storedHash = seaUser.password_hash || "";
+        const isBcryptSea = typeof storedHash === "string" && storedHash.startsWith("$2");
+        let seaMatch = false;
+        if (isBcryptSea) {
+          seaMatch = await bcrypt.compare(cleanPass, storedHash);
+        } else {
+          seaMatch = storedHash === cleanPass;
+          if (seaMatch) {
+            try {
+              const hashedSea = await bcrypt.hash(cleanPass, 10);
+              await db.promise().query("UPDATE seafood_admin_users SET password_hash = ? WHERE id = ?", [hashedSea, seaUser.id]);
+            } catch {}
+          }
+        }
+
+        if (seaMatch) {
+          const seaRoleKey = seaUser.role_key || "SUPER_ADMIN";
+          const [permRows] = await db.promise().query(
+            `SELECT p.perm_key
+             FROM seafood_role_permissions rp
+             JOIN seafood_permissions p ON rp.permission_id = p.id
+             WHERE rp.role_id = ?`,
+            [seaUser.role_id]
+          );
+          const seaPerms = permRows.map((p) => p.perm_key);
+          const seaToken = generateAdminToken({
+            id: seaUser.id,
+            username: seaUser.username,
+            role: seaRoleKey,
+            name: seaUser.name,
+            portal: "seafood",
+          });
+
+          return res.json({
+            success: true,
+            portal: "seafood",
+            token: seaToken,
+            user: {
+              id: seaUser.id,
+              name: seaUser.name,
+              username: seaUser.username,
+              role: seaRoleKey,
+              role_id: seaUser.role_id,
+              role_name: seaUser.role_name || seaRoleKey,
+              portal: "seafood",
+              permissions: seaPerms,
+              badge: `Role: ${seaRoleKey}`,
+            },
+          });
+        }
+      }
+    } catch (seaErr) {
+      console.warn("Seafood login check notice:", seaErr.message);
     }
 
     return res.status(401).json({ success: false, message: "Invalid username or password." });
@@ -4130,6 +4230,11 @@ app.post("/api/coupons/validate", async (req, res) => {
     res.status(500).json({ valid: false, message: err.message });
   }
 });
+
+// -------------------------------------------------------------
+// 7b. VALAM SEAFOOD ISOLATED ROUTES (/api/seafood/*)
+// -------------------------------------------------------------
+require("./seafoodRoutes")(app, { db, JWT_SECRET });
 
 // -------------------------------------------------------------
 // 8. CENTRALIZED PRODUCTION ERROR HANDLER (NO STACK TRACES LEAKED)

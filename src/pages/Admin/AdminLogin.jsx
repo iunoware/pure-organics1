@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import {
   Lock,
   User,
@@ -10,13 +11,16 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useStore } from "../../context/storecontext";
-import AdminDashboard from "./Admindashboard";
 import { resolveImageUrl } from "../../utils/resolveImage";
+import adminLoginBg from "../../assets/image/admin login.png";
+import valamSeafoodLogo from "../../assets/image/valam seafood logo.jpeg";
 
 export default function AdminLogin() {
-  const { currentAdmin, loginAdmin, logoutAdmin, cmsData, settings } = useStore();
-  const rawLogo = cmsData?.navbar?.logo || settings?.logoUrl || "";
-  const logo = rawLogo ? resolveImageUrl(rawLogo) : "";
+  const navigate = useNavigate();
+  const { currentAdmin, loginAdmin, cmsData, settings } = useStore();
+
+  const rawOrganicLogo = cmsData?.navbar?.logo || settings?.logoUrl || "";
+  const organicLogo = rawOrganicLogo ? resolveImageUrl(rawOrganicLogo) : "";
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -24,15 +28,11 @@ export default function AdminLogin() {
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // If already logged in, navigate straight to Dashboard
+  // If already logged in, navigate straight to the user's portal dashboard
   if (currentAdmin) {
-    return (
-      <AdminDashboard
-        onLogout={() => {
-          logoutAdmin();
-        }}
-      />
-    );
+    const targetPath =
+      currentAdmin.portal === "seafood" ? "/admin/seafood" : "/admin/organics";
+    return <Navigate to={targetPath} replace />;
   }
 
   const handleLogin = async (e) => {
@@ -51,6 +51,9 @@ export default function AdminLogin() {
 
       if (result && result.success) {
         setLoading(false);
+        const targetPath =
+          result.portal === "seafood" ? "/admin/seafood" : "/admin/organics";
+        navigate(targetPath, { replace: true });
         return;
       }
 
@@ -67,38 +70,69 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#F4F8F4] via-[#ECF5EC] to-[#F4F8F4] text-[#070D09] flex items-center justify-center p-4 sm:p-6 font-sans select-none">
-      {/* Soft Ambient Sage & Pistachio Glow Orbs */}
-      <div className="absolute -top-36 -left-36 w-96 h-96 bg-emerald-200/45 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-36 -right-36 w-96 h-96 bg-emerald-100/60 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-emerald-300/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen relative overflow-hidden text-[#070D09] flex items-center justify-center p-4 sm:p-6 font-sans select-none">
+      {/* Merged Coconut Palms & Ocean Seafood Background Image */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.02]"
+        style={{ backgroundImage: `url(${adminLoginBg})` }}
+      />
+
+      {/* Subtle Scrim so the Frosted Card Stays Crisp Over Both Halves */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-slate-950/25 backdrop-blur-[2px] pointer-events-none"
+      />
 
       {/* Main Frosted Glass Card */}
-      <div className="relative z-10 w-full max-w-[440px] bg-white/85 backdrop-blur-xl border border-white/90 shadow-[0_25px_60px_-15px_rgba(20,60,30,0.08)] rounded-[2.5rem] p-8 sm:p-10 space-y-6 transition-all before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white before:to-transparent">
-        {/* Big Brand Logo Header */}
+      <div className="relative z-10 w-full max-w-[440px] bg-white/88 backdrop-blur-xl border border-white/90 shadow-[0_25px_60px_-15px_rgba(15,23,42,0.35)] rounded-[2.5rem] p-8 sm:p-10 space-y-6 transition-all before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white before:to-transparent">
+        {/* Dual Brand Logo Header: Valam Organic + Valam Seafood */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center p-3 sm:p-4 rounded-3xl bg-white/80 border border-white/90 shadow-2xs backdrop-blur-md mx-auto transition-transform hover:scale-[1.02] duration-300">
-            {logo ? (
+          <div className="flex items-center justify-center gap-3 sm:gap-4">
+            {/* Valam Organic Logo */}
+            <div className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-2xl bg-white/90 border border-emerald-900/10 shadow-xs transition-transform hover:scale-[1.03] duration-300">
+              {organicLogo ? (
+                <img
+                  src={organicLogo}
+                  alt="Valam Organic"
+                  className="h-12 sm:h-14 w-auto max-w-[135px] object-contain"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <div className="flex items-center gap-1.5 px-1">
+                  <ShieldCheck className="w-5 h-5 text-[#1D4708]" />
+                  <span className="text-xs font-extrabold text-[#1D4708]">
+                    Valam Organic
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <span className="text-xs font-bold text-stone-400 select-none">
+              &amp;
+            </span>
+
+            {/* Valam Seafood Logo */}
+            <div className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-2xl bg-white/90 border border-sky-900/10 shadow-xs transition-transform hover:scale-[1.03] duration-300">
               <img
-                src={logo}
-                alt="Valam"
-                className="h-16 sm:h-20 w-auto max-w-[240px] object-contain mix-blend-multiply transition-transform hover:scale-105 duration-300 drop-shadow-xs"
+                src={valamSeafoodLogo}
+                alt="Valam Seafood"
+                className="h-12 sm:h-14 w-auto max-w-[135px] object-contain"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
                 }}
               />
-            ) : (
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#409715] to-emerald-950 flex items-center justify-center text-white shadow-md">
-                <ShieldCheck className="w-7 h-7 text-emerald-300" />
-              </div>
-            )}
+            </div>
           </div>
+
           <div className="space-y-0.5">
             <h1 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
               Admin Sign In
             </h1>
-            <p className="text-xs text-stone-500 font-medium">
-              Store Operations & Governance Portal
+            <p className="text-xs text-stone-600 font-medium">
+              Valam Organic &amp; Valam Seafood Operations Portal
             </p>
           </div>
         </div>
@@ -131,7 +165,7 @@ export default function AdminLogin() {
                   setErrorMsg("");
                 }}
                 placeholder="Enter username"
-                className="w-full pl-11 pr-4 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#409715)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
+                className="w-full pl-11 pr-4 py-3.5 bg-stone-50/80 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#409715)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
               />
             </div>
           </div>
@@ -154,7 +188,7 @@ export default function AdminLogin() {
                   setErrorMsg("");
                 }}
                 placeholder="••••••••"
-                className="w-full pl-11 pr-11 py-3.5 bg-stone-50/70 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#409715)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
+                className="w-full pl-11 pr-11 py-3.5 bg-stone-50/80 border border-stone-200/90 rounded-2xl text-xs font-semibold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[var(--color-primary,#409715)] focus:ring-4 focus:ring-emerald-500/10 focus:outline-none transition-all shadow-inner"
               />
               <button
                 type="button"
@@ -190,7 +224,7 @@ export default function AdminLogin() {
 
         {/* Security Badge Footer */}
         <div className="pt-2 text-center">
-          <p className="text-[11px] text-stone-400 flex items-center justify-center gap-1.5 font-medium">
+          <p className="text-[11px] text-stone-500 flex items-center justify-center gap-1.5 font-medium">
             <ShieldCheck size={14} className="text-emerald-700" />
             <span>256-Bit SSL Encrypted Admin Portal</span>
           </p>

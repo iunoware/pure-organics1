@@ -216,6 +216,14 @@ export const StoreProvider = ({ children }) => {
 
   const [currentAdmin, setCurrentAdmin] = useState(() => {
     try {
+      const activePortal = localStorage.getItem("valam_active_admin_portal");
+      if (activePortal === "seafood") {
+        const seaSaved = localStorage.getItem("seafood_admin_user");
+        if (seaSaved) {
+          const parsedSea = JSON.parse(seaSaved);
+          if (parsedSea && parsedSea.role) return { ...parsedSea, portal: "seafood" };
+        }
+      }
       const saved = localStorage.getItem("pure_admin_user");
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -223,7 +231,7 @@ export const StoreProvider = ({ children }) => {
           if (!parsed.permissions || parsed.permissions.length === 0) {
             parsed.permissions = DEFAULT_ROLE_PERMISSIONS_MAP[parsed.role] || [];
           }
-          return parsed;
+          return { ...parsed, portal: parsed.portal || "organics" };
         }
       }
       return null;
@@ -247,7 +255,7 @@ export const StoreProvider = ({ children }) => {
             localStorage.setItem("pure_role_permissions", JSON.stringify(data.rolePermissions));
           }
           setCurrentAdmin((prev) => {
-            if (!prev) return prev;
+            if (!prev || prev.portal === "seafood") return prev;
             const updatedKeys = data.rolePermissions?.[prev.role] || prev.permissions || [];
             const updated = { ...prev, permissions: updatedKeys };
             localStorage.setItem("pure_admin_user", JSON.stringify(updated));
@@ -443,23 +451,40 @@ export const StoreProvider = ({ children }) => {
       if (res.ok) {
         const data = await res.json();
         if (data.success && data.user) {
-          if (data.token) {
-            localStorage.setItem("pure_admin_token", data.token);
-          }
+          const portal = data.portal || data.user.portal || "organics";
           const userWithPerms = {
             ...data.user,
+            portal,
             permissions:
-              data.user.permissions && data.user.permissions.length > 0
+              portal === "seafood"
+                ? Array.isArray(data.user.permissions)
+                  ? data.user.permissions
+                  : []
+                : data.user.permissions && data.user.permissions.length > 0
                 ? data.user.permissions
                 : rolePermissions[data.user.role] || DEFAULT_ROLE_PERMISSIONS_MAP[data.user.role] || [],
           };
+
+          if (portal === "seafood") {
+            if (data.token) localStorage.setItem("seafood_admin_token", data.token);
+            localStorage.setItem("seafood_admin_user", JSON.stringify(userWithPerms));
+            localStorage.setItem("valam_active_admin_portal", "seafood");
+            localStorage.removeItem("pure_admin_user");
+            localStorage.removeItem("pure_admin_token");
+          } else {
+            if (data.token) localStorage.setItem("pure_admin_token", data.token);
+            localStorage.setItem("pure_admin_user", JSON.stringify(userWithPerms));
+            localStorage.setItem("valam_active_admin_portal", "organics");
+            localStorage.removeItem("seafood_admin_user");
+            localStorage.removeItem("seafood_admin_token");
+          }
+
           setCurrentAdmin(userWithPerms);
-          localStorage.setItem("pure_admin_user", JSON.stringify(userWithPerms));
-          return { success: true, role: userWithPerms.role };
+          return { success: true, portal, role: userWithPerms.role, user: userWithPerms };
         }
       } else {
         const errData = await res.json().catch(() => null);
-        if (res.status === 401) {
+        if (res.status === 401 || res.status === 403) {
           return { success: false, message: errData?.message || "Invalid username or password." };
         }
       }
@@ -529,6 +554,9 @@ export const StoreProvider = ({ children }) => {
     setCurrentAdmin(null);
     localStorage.removeItem("pure_admin_user");
     localStorage.removeItem("pure_admin_token");
+    localStorage.removeItem("seafood_admin_user");
+    localStorage.removeItem("seafood_admin_token");
+    localStorage.removeItem("valam_active_admin_portal");
   };
 
   // 2. PAYMENT GATEWAY & MASTER COD CONTROL
